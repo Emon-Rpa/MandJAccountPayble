@@ -79,27 +79,68 @@ Prepayment report -> LC -> GRN -> new invoice (prepayment no + "M") -> match -> 
 - Status: verified live on GFL per stage. Untested: successful match + apply in one run,
   duplicate invoice suffix. Other units (CAL, CGL, CWPL, GWN) not run.
 
-### 7 Reconciliation (new, not built)
-For each cleared row: download GL for the bank's GL account (reuse Oracle_GL_Download
-with account/company/date args) and confirm the cleared amount + reference appear.
-Mismatch -> `Recon_Status` = not found, listed in the run report.
+### 7 Reconciliation (verified on live EBSDB 2026-10-31: 58/58 cleared rows found, 5 min)
+Two files:
+- `7_Reconciliation/Recon_Process.xaml`: callable. In: Input_File, Config_File, Save_Folder
+  (GL_File\Recon), Report_Name, Sheet_Names (CASH,TT,GRN), Account_Column (ACCOUNT),
+  Max_Wait_Minutes (30), Extra_Days (0), Write_Back (True). Out: Found, Differ, Missing, Skipped
+  (Int32), Result_Table (DataTable: Sheet, Excel_Row, Unit, INVOICE_NO, LC_NUMBER, ACCOUNT, AMOUNT,
+  INVOICE_DATE, DESCRIPTION, Recon_Status, Recon_GL_Ref, one row per cleared row), Summary (String).
+- `7_Reconciliation/Recon_Main.xaml`: no args (finished-Main style), same settings as variables,
+  invokes Recon_Process, logs Summary + problem rows.
+Works on any `Oracle Applications*` window (SOP or EBSDB). Oracle must be logged in on a
+responsibility that can submit "General Ledger - M&J Report" (View > Requests). The input
+workbook must be closed in Excel (otherwise: "No data sheet ... could be read ... open in Excel?").
+Rerun-safe: rows already "Found" are skipped; if nothing is left, no GL request is made.
+EXPENSE_TYPE = Payment rows without ACCOUNT -> "Not checked: payment only (no invoice ACCOUNT)".
+Company codes in Recon_Config Units: GFL 15, CGL 10, CWPL 40, CAL 20, GWN 50.
+1. Read sheets CASH/TT/GRN of the processed workbook; take rows with
+   `Clear_Transaction` = Success and `Recon_Status` <> Found.
+2. Group by company (BATCH_NAME -> `Excel/Recon_Config.xlsx` sheet Units) + natural account
+   (the invoice's `ACCOUNT` column, NOT the bank TO_ACCOUNT; rows without an 11-digit account ->
+   "No valid ACCOUNT"); date range = min..max INVOICE_DATE (+Extra_Days).
+   An account Oracle rejects (LOV opens) -> `Common/Oracle_Cancel_Submit_Request.xaml` closes the forms.
+3. Submit every request first: `Common/Oracle_GL_Request.xaml` (returns Request_ID).
+4. Then per request: `Common/Oracle_Request_Download.xaml` (find by ID, refresh until
+   Completed, fail on Error status, View Output, save GL_<Unit>_<Account>_<ReqID>.xls).
+5. Match each row in its GL file, 2 passes, each GL line used once: (1) Journal Line
+   Description = sheet DESCRIPTION and same transaction amount; (2) LC_NUMBER in the
+   description and same amount. Payment_Voucher_Number is NOT in the expense GL (it collides
+   with other invoices' Sub ledger Ref) - not used.
+   Recon_Status = Found | Found (by LC + amount) | Found, amount differs (...) | Not in GL |
+   GL not downloaded: ... | No company code ... | No valid ACCOUNT; Recon_GL_Ref = voucher / doc / date.
+6. Write sheets back + a `Recon_Requests` sheet (request list with ID, phase, status, file, error).
+Offline test (VB logic compiled with dotnet on the sample sheet + fake GL): 87 cleared rows ->
+3 requests; exact match Found, amount mismatch flagged, others Not in GL.
+`Common/Oracle_Request_Download.xaml` is a general copy of Apply's 3_Download (file name input).
+`GL_CHECK/GL_DOWNLOAD.xaml` (single request, no ID/status) is superseded.
 
 ## Cleanup candidates (not part of any division)
 `test.xaml`, `Main(Autosaved)`, `SCB_statement(Autosaved)`, `SelectAction(Autosaved)`,
 `SelectAction.uiform`, `Form/BankListForm.uiform` (check use), `hs_err_pid9736.log`,
 `replay_pid9736.log`, `Screenshot*.png`, `GL_CHECK/`.
 
-## Proposed folder layout
+## Folder layout (files moved 2026-10-31, restore point = commit 70c3653 "Before Wiring")
 ```
-Common/            shared login/Oracle helpers
-1_Prepare_Data/    Prepare_Main.xaml + readers
-2_Invoice/         Invoice_Main.xaml + entry/match
-3_Payment/         Payment_Main.xaml
-4_Clear/           Clear_Main.xaml
-5_JV/              JV_Main.xaml (GL download + JV)
-6_Apply/           Apply_Main.xaml (today Oracle/Apply)
-7_Reconciliation/  Recon_Main.xaml
-Main.xaml          thin dispatcher: mail keyword / argument -> division Main
+Common/            login, Oracle_Login, OpenJava, Navigator, WARNINGBOX, ok_pop_up,
+                   BatchControl, unit, mail_report_send, text_report, Mail_Trigger,
+                   GRN_NUMBER_QUERY (Invoice + Apply), Oracle_GL_Download (JV + Recon)
+1_Prepare_Data/    statement + advice workflows, EUR/BBLC/CmLC, Oracle_PO_Asset
+2_Invoice/         entry/match workflows
+3_Payment/         Go_To_Payment, Payments, Enter_Adjust_Invoice
+4_Clear/           Clear_Transaction
+5_JV/              Oracle_JV, Oracle_JV_From_GL
+6_Apply/           Oracle_Apply_* (entry: Oracle_Apply_Main.xaml)
+7_Reconciliation/  empty, to build
+Main.xaml          still the old all-in-one Main (paths updated); to become the daily
+                   runner 1 -> 2 -> 3 -> 4 -> 7
 ```
-Moving files changes every `WorkflowFileName` path; done with Studio closed,
-then `uip rpa build` to verify, with a git commit before the move.
+The old `Oracle/` folder is gone. Run examples in older handoffs that use
+`Oracle/Apply/...`, `Oracle/JV/...` or `Oracle/GL_Download/...` now point to
+`6_Apply/`, `5_JV/`, `Common/`.
+
+Build note: `uip rpa build` fails on analyzer rules UI-DBP-006 (186), UI-REL-001 (122),
+ST-DBP-003 (6). The counts are identical before and after the move, so the move did not cause them.
+They are old workflow-analyzer findings, not compile errors.
+
+Decisions: one daily run 1 -> 2 -> 3 -> 4 -> 7; JV and Apply run on their own.

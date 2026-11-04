@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="GL_DOWNLOAD" this:GL_DOWNLOAD.Ledger_Name="[&quot;General Ledger - M&amp;J Report&quot;+vbLf]" this:GL_DOWNLOAD.ACCOUNT_FROM="15604010010" this:GL_DOWNLOAD.ACCOUNT_TO="15604010010" this:GL_DOWNLOAD.COMPANY_FROM="15" this:GL_DOWNLOAD.COMPANY_TO="15" this:GL_DOWNLOAD.DATE_FROM="1-Mar-26" this:GL_DOWNLOAD.DATE_TO="31-Mar-26" this:GL_DOWNLOAD.Folder_Location="[Path.Combine(Directory.GetCurrentDirectory(),&quot;GL_File&quot;)]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="GL_DOWNLOAD" this:GL_DOWNLOAD.Ledger_Name="[&quot;General Ledger - M&amp;J Report&quot;+vbLf]" this:GL_DOWNLOAD.ACCOUNT_FROM="01118366301" this:GL_DOWNLOAD.ACCOUNT_TO="01118366301" this:GL_DOWNLOAD.COMPANY_FROM="15" this:GL_DOWNLOAD.COMPANY_TO="15" this:GL_DOWNLOAD.DATE_FROM="1-Mar-26" this:GL_DOWNLOAD.DATE_TO="31-Mar-26" this:GL_DOWNLOAD.Folder_Location="[Path.Combine(Directory.GetCurrentDirectory(),&quot;GL_File&quot;)]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="Ledger_Name" Type="InArgument(x:String)" />
     <x:Property Name="ACCOUNT_FROM" Type="InArgument(x:String)" />
@@ -130,13 +130,13 @@
       <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="GL_DOWNLOAD" sap:VirtualizedContainerService.HintSize="1116,1135" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="GL_DOWNLOAD" sap:VirtualizedContainerService.HintSize="1471,4538" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Oracle Applications - SOP" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="65f8d0a9-360f-48d1-b824-c73182154d88" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Oracle Applications - SOP" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="452,3459" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="65f8d0a9-360f-48d1-b824-c73182154d88" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
@@ -153,7 +153,7 @@
                 <uix:TargetAnchorable CVScreenId="99a094f3-526e-41bb-9217-cde692de5eab" ContentHash="pSnpzFlWNUmS-9TBA1bSaQ" DesignTimeRectangle="91, 45, 48, 31" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;java name='View ALT V' role='menu' javastate='enabled,visible,showing,selectable,focusable' /&gt;" Guid="db6ea96f-1afd-4b2b-a36e-890af9c1f883" InformativeScreenshot="6daca4a905616342c9856281c19f4ea0.png" Reference="x-dYtJ0CPEyJdZOvmMdbqQ/NKZzRVklUEi6rsAWbuTnXA" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications - SOP' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None" />
               </uix:NClick.Target>
               <uix:NClick.VerifyOptions>
-                <uix:VerifyExecutionOptions DisplayName="Verification target" Mode="Appears">
+                <uix:VerifyExecutionOptions Mode="Appears">
                   <uix:VerifyExecutionOptions.Retry>
                     <InArgument x:TypeArguments="x:Boolean" />
                   </uix:VerifyExecutionOptions.Retry>
@@ -250,12 +250,12 @@
       </uix:NApplicationCard.TargetApp>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </uix:NApplicationCard>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Download Tab" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="452,1055" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="d585122b-6e84-4ccb-8ef4-e12f1a75b8e2" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Download Tab" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="452,1056" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="d585122b-6e84-4ccb-8ef4-e12f1a75b8e2" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>

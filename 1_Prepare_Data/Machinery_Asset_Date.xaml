@@ -1,0 +1,228 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Machinery_Asset_Date" this:Machinery_Asset_Date.Input_File="statements\CITI_Machinery_Test.xlsx" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="Input_File" Type="InArgument(x:String)" />
+    <x:Property Name="user_name" Type="InArgument(x:String)" />
+    <x:Property Name="user_password" Type="InArgument(x:String)" />
+    <x:Property Name="Asset_Found" Type="OutArgument(x:Int32)" />
+    <x:Property Name="Asset_Missing" Type="OutArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Machinery_Asset_Date_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Security</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Machinery_Asset_Date - Asset Date from Oracle Assets for INVOICE_MACHINERY rows" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="Cash" />
+      <Variable x:TypeArguments="scg:List(sd:DataRow)" Name="Mach_Rows" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Default="[New Dictionary(Of String, String)]" Name="Cache" />
+      <Variable x:TypeArguments="x:String" Name="Found_Date" />
+      <Variable x:TypeArguments="x:String" Name="Lookup_Key" />
+      <Variable x:TypeArguments="x:Int32" Name="Found_Count" />
+      <Variable x:TypeArguments="x:Int32" Name="Missing_Count" />
+    </Sequence.Variables>
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[Cash]" DisplayName="Read CASH sheet" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="CASH" WorkbookPath="[Input_File]" />
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim list As New System.Collections.Generic.List(Of System.Data.DataRow)&#xA;For Each c As String In New String() {&quot;Asset_Date&quot;, &quot;Loan_Date&quot;, &quot;Tenor_Days&quot;, &quot;Tenor_Date&quot;, &quot;Asset_Value&quot;, &quot;Interest_Value&quot;, &quot;Asset_Account&quot;, &quot;Interest_Account&quot;, &quot;Report&quot;}&#xA;    If Not dt.Columns.Contains(c) Then dt.Columns.Add(c, GetType(String))&#xA;Next&#xA;If dt.Columns.Contains(&quot;Action&quot;) Then&#xA;    For Each r As System.Data.DataRow In dt.Rows&#xA;        If r(&quot;Action&quot;).ToString.Trim.ToUpper = &quot;INVOICE_MACHINERY&quot; AndAlso r(&quot;Asset_Date&quot;).ToString.Trim = &quot;&quot; AndAlso r(&quot;LC_NUMBER&quot;).ToString.Trim &lt;&gt; &quot;&quot; Then list.Add(r)&#xA;    Next&#xA;End If&#xA;rows = list" DisplayName="Machinery rows without Asset_Date" sap2010:WorkflowViewState.IdRef="InvokeCode_1"><ui:InvokeCode.Arguments><InArgument x:TypeArguments="sd:DataTable" x:Key="dt">[Cash]</InArgument><OutArgument x:TypeArguments="scg:List(sd:DataRow)" x:Key="rows">[Mach_Rows]</OutArgument></ui:InvokeCode.Arguments></ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log count" Level="Info" Message="[&quot;Machinery rows needing Asset Date: &quot; + Mach_Rows.Count.ToString]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
+    <If Condition="[Mach_Rows.Count &gt; 0]" DisplayName="If there are Machinery rows" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Look up each LC in Asset Workbench" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <TryCatch DisplayName="Open Asset Workbench (on failure: kill Java + Waterfox, fresh login, retry once)" sap2010:WorkflowViewState.IdRef="TryCatch_901">
+            <TryCatch.Try>
+              <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_901">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="OpenJava_Asset - Invoke Workflow File (OpenJava_Asset.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="1_Prepare_Data\OpenJava_Asset.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="Forms_Open" />
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_901">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_902">
+                    <ui:LogMessage DisplayName="Log retry" Level="Warn" Message="[&quot;Asset Workbench did not open (&quot; + exception.Message + &quot;) - fresh login and retry&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_901" />
+                    <ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill jp2launcher.exe" sap2010:WorkflowViewState.IdRef="KillProcess_901" ProcessName="jp2launcher.exe" />
+                    <ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill waterfox.exe" sap2010:WorkflowViewState.IdRef="KillProcess_902" ProcessName="waterfox.exe" />
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="login - Invoke Workflow File (login.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_902" UnSafe="False" WorkflowFileName="Common\login.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <OutArgument x:TypeArguments="x:Boolean" x:Key="isLogin" />
+                        <OutArgument x:TypeArguments="x:Boolean" x:Key="loginUIisPresent" />
+                        <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="pass">[user_password]</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="OpenJava_Asset retry - Invoke Workflow File (OpenJava_Asset.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_903" UnSafe="False" WorkflowFileName="1_Prepare_Data\OpenJava_Asset.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <OutArgument x:TypeArguments="x:Boolean" x:Key="Forms_Open" />
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+          <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each Machinery row" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[Mach_Rows]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Row" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Assign DisplayName="Lookup_Key = LC|unit" sap2010:WorkflowViewState.IdRef="Assign_1"><Assign.To><OutArgument x:TypeArguments="x:String">[Lookup_Key]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[row("LC_NUMBER").ToString.Trim + "|" + row("BATCH_NAME").ToString.Trim]</InArgument></Assign.Value></Assign>
+                  <If Condition="[Cache.ContainsKey(Lookup_Key)]" DisplayName="If this LC/unit was already looked up" sap2010:WorkflowViewState.IdRef="If_2">
+                    <If.Then>
+                      <Assign DisplayName="Found_Date from cache" sap2010:WorkflowViewState.IdRef="Assign_2"><Assign.To><OutArgument x:TypeArguments="x:String">[Found_Date]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[Cache(Lookup_Key)]</InArgument></Assign.Value></Assign>
+                    </If.Then>
+                    <If.Else>
+                      <TryCatch DisplayName="Try Oracle lookup" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                        <TryCatch.Try>
+                          <Sequence DisplayName="Lookup" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Oracle_PO_Asset - Invoke Workflow File (Oracle_PO_Asset.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="1_Prepare_Data\Oracle_PO_Asset.xaml">
+                              <ui:InvokeWorkflowFile.Arguments>
+                                <InArgument x:TypeArguments="x:String" x:Key="LC_Number">[row("LC_NUMBER").ToString.Trim]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="Book_Name">[row("BATCH_NAME").ToString.Trim]</InArgument>
+                                <OutArgument x:TypeArguments="x:String" x:Key="Date_In_Service">[Found_Date]</OutArgument>
+                              </ui:InvokeWorkflowFile.Arguments>
+                            </ui:InvokeWorkflowFile>
+                            <Assign DisplayName="Cache the result" sap2010:WorkflowViewState.IdRef="Assign_3"><Assign.To><OutArgument x:TypeArguments="x:String">[Cache(Lookup_Key)]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[If(Found_Date, "")]</InArgument></Assign.Value></Assign>
+                          </Sequence>
+                        </TryCatch.Try>
+                        <TryCatch.Catches>
+                          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                            <ActivityAction x:TypeArguments="s:Exception">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Lookup failed" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                                <ui:LogMessage DisplayName="Log lookup error" Level="Warn" Message="[&quot;Asset lookup failed for &quot; + Lookup_Key + &quot;: &quot; + exception.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+                                <Assign DisplayName="Found_Date = empty" sap2010:WorkflowViewState.IdRef="Assign_4"><Assign.To><OutArgument x:TypeArguments="x:String">[Found_Date]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value></Assign>
+                              </Sequence>
+                            </ActivityAction>
+                          </Catch>
+                        </TryCatch.Catches>
+                      </TryCatch>
+                    </If.Else>
+                  </If>
+                  <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim d As DateTime&#xA;Dim txt As String = found.Trim&#xA;If txt &lt;&gt; &quot;&quot; AndAlso DateTime.TryParseExact(txt, New String() {&quot;dd-MMM-yyyy&quot;, &quot;d-MMM-yyyy&quot;, &quot;dd-MMM-yy&quot;}, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, d) Then txt = d.ToString(&quot;dd-MMM-yy&quot;, System.Globalization.CultureInfo.InvariantCulture)&#xA;If txt &lt;&gt; &quot;&quot; Then&#xA;    r(&quot;Asset_Date&quot;) = txt&#xA;    ok = ok + 1&#xA;Else&#xA;    Dim rep As String = r(&quot;Report&quot;).ToString.Trim&#xA;    Dim note As String = &quot;Asset date not found in Oracle Assets (LC &quot; + r(&quot;LC_NUMBER&quot;).ToString.Trim + &quot;, book &quot; + r(&quot;BATCH_NAME&quot;).ToString.Trim + &quot;)&quot;&#xA;    If Not rep.Contains(&quot;Asset date not found&quot;) Then r(&quot;Report&quot;) = If(rep = &quot;&quot;, note, rep + &quot; | &quot; + note)&#xA;    miss = miss + 1&#xA;End If" DisplayName="Write Asset_Date on the row (or the not-found note)" sap2010:WorkflowViewState.IdRef="InvokeCode_2"><ui:InvokeCode.Arguments><InArgument x:TypeArguments="sd:DataRow" x:Key="r">[row]</InArgument><InArgument x:TypeArguments="x:String" x:Key="found">[If(Found_Date, "")]</InArgument><InOutArgument x:TypeArguments="x:Int32" x:Key="ok">[Found_Count]</InOutArgument><InOutArgument x:TypeArguments="x:Int32" x:Key="miss">[Missing_Count]</InOutArgument></ui:InvokeCode.Arguments></ui:InvokeCode>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim ic As System.Globalization.CultureInfo = System.Globalization.CultureInfo.InvariantCulture&#xA;Dim fmts As String() = {&quot;d-MMM-yy&quot;, &quot;dd-MMM-yy&quot;, &quot;d-MMM-yyyy&quot;, &quot;dd-MMM-yyyy&quot;, &quot;dd/MM/yyyy&quot;, &quot;d/M/yyyy&quot;, &quot;yyyy-MM-dd&quot;, &quot;M/d/yyyy&quot;}&#xA;Dim toDate As Func(Of Object, DateTime?) = Function(v As Object) As DateTime?&#xA;    Dim t As String = Convert.ToString(v).Trim&#xA;    If t = &quot;&quot; Then Return Nothing&#xA;    Dim d As DateTime&#xA;    If DateTime.TryParseExact(t, fmts, ic, System.Globalization.DateTimeStyles.AllowWhiteSpaces, d) Then Return d&#xA;    If DateTime.TryParse(t, ic, System.Globalization.DateTimeStyles.None, d) Then Return d&#xA;    Return Nothing&#xA;End Function&#xA;For Each r As System.Data.DataRow In dt.Rows&#xA;    If Not dt.Columns.Contains(&quot;Action&quot;) OrElse r(&quot;Action&quot;).ToString.Trim.ToUpper &lt;&gt; &quot;INVOICE_MACHINERY&quot; Then Continue For&#xA;    If r(&quot;Asset_Account&quot;).ToString.Trim = &quot;&quot; Then r(&quot;Asset_Account&quot;) = &quot;11401010001&quot;&#xA;    If r(&quot;Interest_Account&quot;).ToString.Trim = &quot;&quot; Then r(&quot;Interest_Account&quot;) = &quot;45101010012&quot;&#xA;    Dim ld As DateTime? = toDate(r(&quot;Loan_Date&quot;))&#xA;    Dim pd As DateTime? = If(dt.Columns.Contains(&quot;INVOICE_DATE&quot;), toDate(r(&quot;INVOICE_DATE&quot;)), Nothing)&#xA;    Dim ad As DateTime? = toDate(r(&quot;Asset_Date&quot;))&#xA;    If Not ld.HasValue OrElse Not pd.HasValue Then Continue For&#xA;    Dim tn As Integer = CInt((pd.Value.Date - ld.Value.Date).TotalDays)&#xA;    r(&quot;Tenor_Days&quot;) = tn.ToString(ic)&#xA;    r(&quot;Tenor_Date&quot;) = pd.Value.ToString(&quot;dd-MMM-yy&quot;, ic)&#xA;    Dim intCol As String = If(dt.Columns.Contains(&quot;Interest&quot;), &quot;Interest&quot;, &quot;INT_AMOUNT&quot;)&#xA;    Dim intr As Decimal&#xA;    If tn &gt; 0 AndAlso ad.HasValue AndAlso dt.Columns.Contains(intCol) AndAlso Decimal.TryParse(r(intCol).ToString.Replace(&quot;,&quot;, &quot;&quot;), System.Globalization.NumberStyles.Any, ic, intr) Then&#xA;        Dim av As Decimal = Math.Round(intr * CDec((ad.Value.Date - ld.Value.Date).TotalDays) / CDec(tn), 2)&#xA;        av = Math.Max(0D, Math.Min(intr, av))&#xA;        r(&quot;Asset_Value&quot;) = av.ToString(&quot;0.00&quot;, ic)&#xA;        r(&quot;Interest_Value&quot;) = (intr - av).ToString(&quot;0.00&quot;, ic)&#xA;    End If&#xA;Next" DisplayName="Machinery: accounts; Tenor_Days = INVOICE_DATE - Loan_Date; Asset_Value / Interest_Value split by Asset_Date" sap2010:WorkflowViewState.IdRef="InvokeCode_3"><ui:InvokeCode.Arguments><InArgument x:TypeArguments="sd:DataTable" x:Key="dt">[Cash]</InArgument></ui:InvokeCode.Arguments></ui:InvokeCode>
+    <If Condition="[Cash.Columns.Contains(&quot;Action&quot;) AndAlso Cash.AsEnumerable().Any(Function(x) x(&quot;Action&quot;).ToString.Trim.ToUpper = &quot;INVOICE_MACHINERY&quot;)]" DisplayName="If there are Machinery rows: write CASH back" sap2010:WorkflowViewState.IdRef="If_3">
+      <If.Then>
+        <ui:WriteRange StartingCell="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[Cash]" DisplayName="Write CASH sheet" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="CASH" WorkbookPath="[Input_File]" />
+      </If.Then>
+    </If>
+    <Assign DisplayName="Asset_Found" sap2010:WorkflowViewState.IdRef="Assign_5"><Assign.To><OutArgument x:TypeArguments="x:Int32">[Asset_Found]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[Found_Count]</InArgument></Assign.Value></Assign>
+    <Assign DisplayName="Asset_Missing" sap2010:WorkflowViewState.IdRef="Assign_6"><Assign.To><OutArgument x:TypeArguments="x:Int32">[Asset_Missing]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[Missing_Count]</InArgument></Assign.Value></Assign>
+    <ui:LogMessage DisplayName="Log result" Level="Info" Message="[&quot;Asset Date found: &quot; + Found_Count.ToString + &quot;, not found: &quot; + Missing_Count.ToString]" sap2010:WorkflowViewState.IdRef="LogMessage_3" />
+  </Sequence>
+</Activity>
