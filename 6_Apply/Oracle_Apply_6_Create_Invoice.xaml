@@ -135,7 +135,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:Comment DisplayName="Comment" sap:VirtualizedContainerService.HintSize="732,303" sap2010:WorkflowViewState.IdRef="Comment_1" Text="Creates the related invoice for one prepayment row and applies the prepayment (tASKcAPTURE/APPLY.ssp steps 55-163): Invoice Batches (BatchControl, batch UNIT_RPA) &gt; Invoice Workbench new invoice (Standard, bank as trading partner, site LC OPENING CHAR, prepayment invoice number + M, LC/TT No., BDT amount, payment method Advice, description) &gt; Match miscellaneous charge to the GRN receipt (cost factor LC Opening Charges) &gt; Validate &gt; Apply prepayment &gt; Validate &gt; Initiate Approval." />
+    <ui:Comment DisplayName="Comment" sap:VirtualizedContainerService.HintSize="732,303" sap2010:WorkflowViewState.IdRef="Comment_1" Text="Creates the related invoice for one prepayment row and applies the prepayment (tASKcAPTURE/APPLY.ssp steps 55-163): Invoice Batches (BatchControl, batch UNIT_RPA) &gt; Invoice Workbench new invoice (Standard, bank as trading partner, site LC OPENING CHAR, prepayment invoice number + M, LC/TT No., BDT amount, payment method Advice, description) &gt; Match miscellaneous charge to the GRN receipt (cost factor by event: LC opening/amendment = LC Opening Charges, acceptance commission = DC Acceptance, interest on UPAS/EDF = Import Bill Settlement Charges; user 2026-12-10) &gt; Validate &gt; Apply prepayment &gt; Validate &gt; Initiate Approval." />
     <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_201">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[Status]</OutArgument>
@@ -368,7 +368,7 @@
               <InArgument x:TypeArguments="x:String" x:Key="SupplierName">[Supplier_Name]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="MatchingType">["Miscellaneous"]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="Description">[Description]</InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="CostFactorName">["LC Opening Charges"]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="CostFactorName">[If(System.Text.RegularExpressions.Regex.IsMatch(Description.ToUpper, &quot;ACCEPT&quot;), &quot;DC Acceptance&quot;, If(System.Text.RegularExpressions.Regex.IsMatch(Description.ToUpper, &quot;INTEREST|\bINT\b|UPAS|EDF&quot;), &quot;Import Bill Settlement Charges&quot;, &quot;LC Opening Charges&quot;))]</InArgument>
               <OutArgument x:TypeArguments="x:String" x:Key="Result">[Match_Result]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="grnEx" /></ActivityAction.Argument><Assign><Assign.To><OutArgument x:TypeArguments="x:String">[Match_Result]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">["GRN match Failed: " + grnEx.Message]</InArgument></Assign.Value></Assign></ActivityAction></Catch></TryCatch.Catches></TryCatch>

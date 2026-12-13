@@ -95,6 +95,7 @@
       <AssemblyReference>System.Drawing</AssemblyReference>
       <AssemblyReference>System.Drawing.Common</AssemblyReference>
       <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
       <AssemblyReference>System.Linq</AssemblyReference>
       <AssemblyReference>System.Net.Mail</AssemblyReference>
       <AssemblyReference>System.ObjectModel</AssemblyReference>
@@ -173,7 +174,9 @@
     <Sequence.Variables>
       <Variable x:TypeArguments="si:FileInfo" Default="[New FileInfo(Input_File)]" Name="CurrentFile" />
       <Variable x:TypeArguments="sd:DataTable" Name="Payment_Table" />
+      <Variable x:TypeArguments="x:String" Default="%Dummy A/C%RPA%" Name="EUR_Payment_Bank_Account" />
       <Variable x:TypeArguments="scg:List(x:String)" Default="[New List(Of String) From {&quot;CASH&quot;,&quot;TT&quot;,&quot;GRN&quot;}]" Name="sheetList" />
+      <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="workbookSheets" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -286,7 +289,8 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
         </ui:InvokeWorkflowFile>
-        <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="562,1359" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[sheetList]">
+        <ui:GetSheets DisplayName="Get sheets of the workbook (only CASH/TT/GRN that exist are paid)" sap2010:WorkflowViewState.IdRef="GetSheets_1" WorkbookPath="[CurrentFile.FullName]" Result="[workbookSheets]" />
+        <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="562,1359" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[sheetList.Where(Function(sn) workbookSheets.Contains(sn)).ToList]">
           <ui:ForEach.Body>
             <ActivityAction x:TypeArguments="x:String">
               <ActivityAction.Argument>
@@ -363,6 +367,12 @@
                           </Sequence>
                         </TryCatch.Finally>
                       </TryCatch>
+                      <ui:InvokeCode ContinueOnError="{x:Null}" Code="If t Is Nothing OrElse Not t.Columns.Contains(&quot;Action&quot;) Then Return&#xA;For Each n As String In New String() {&quot;Pay_Part&quot;, &quot;Pay_Parent&quot;, &quot;TT_Payment_Number&quot;, &quot;COMMISION_TT_Payment_Number&quot;, &quot;EUR_Payment_Number&quot;, &quot;Report&quot;, &quot;Invoice_Status&quot;, &quot;Payment_Number&quot;, &quot;INVOICE_NO&quot;, &quot;AMOUNT&quot;, &quot;TO_ACCOUNT&quot;, &quot;EXPENSE_TYPE&quot;, &quot;COUNTRY_ORIGIN&quot;, &quot;CURRENCY&quot;}&#xA;    If Not t.Columns.Contains(n) Then t.Columns.Add(n, GetType(String))&#xA;Next&#xA;Dim g As Func(Of DataRow, String, String) = Function(r As DataRow, c As String) If(r.Table.Columns.Contains(c) AndAlso Not IsDBNull(r(c)) AndAlso r(c) IsNot Nothing, r(c).ToString.Trim, &quot;&quot;)&#xA;Dim parents As New List(Of DataRow)&#xA;For Each r As DataRow In t.Rows&#xA;    If g(r, &quot;Action&quot;).ToUpper = &quot;INVOICE_TT&quot; AndAlso g(r, &quot;Pay_Part&quot;) = &quot;&quot; Then parents.Add(r)&#xA;Next&#xA;Dim made As Integer = 0&#xA;For Each p As DataRow In parents&#xA;    Dim parts As New List(Of String())&#xA;    ' part, invoice no, amount, parent payment column, bank account, expense type (site rule), country/site, currency&#xA;    If g(p, &quot;TT_Invoice_Voucher_No&quot;) &lt;&gt; &quot;&quot; AndAlso g(p, &quot;TT_INVOICE_NO&quot;) &lt;&gt; &quot;&quot; Then parts.Add(New String() {&quot;TT&quot;, g(p, &quot;TT_INVOICE_NO&quot;), g(p, &quot;TT_Amount&quot;), &quot;TT_Payment_Number&quot;, g(p, &quot;TO_ACCOUNT&quot;), If(g(p, &quot;TT_Amount_Expense_Type&quot;) = &quot;&quot;, &quot;PAYMENT OF IMPORT BILL&quot;, g(p, &quot;TT_Amount_Expense_Type&quot;)), If(g(p, &quot;Is_EUR&quot;).ToUpper = &quot;Y&quot; AndAlso g(p, &quot;EUR_Supplier_Site_Name&quot;) &lt;&gt; &quot;&quot;, &quot;Foreign,&quot; + g(p, &quot;EUR_Supplier_Site_Name&quot;), g(p, &quot;COUNTRY_ORIGIN&quot;)), g(p, &quot;CURRENCY&quot;)})&#xA;    If g(p, &quot;COMMISION_TT_Invoice_Voucher_No&quot;) &lt;&gt; &quot;&quot; AndAlso g(p, &quot;COMMISION_TT_INVOICE_NO&quot;) &lt;&gt; &quot;&quot; Then parts.Add(New String() {&quot;COM&quot;, g(p, &quot;COMMISION_TT_INVOICE_NO&quot;), g(p, &quot;COMMISION_TT&quot;), &quot;COMMISION_TT_Payment_Number&quot;, g(p, &quot;TO_ACCOUNT&quot;), If(g(p, &quot;COMMISION_TT_Expense_Type&quot;) = &quot;&quot;, &quot;OTHER CHARGES&quot;, g(p, &quot;COMMISION_TT_Expense_Type&quot;)), g(p, &quot;COUNTRY_ORIGIN&quot;), g(p, &quot;CURRENCY&quot;)})&#xA;    If g(p, &quot;Is_EUR&quot;).ToUpper = &quot;Y&quot; AndAlso g(p, &quot;EUR_INVOICE_NO&quot;) &lt;&gt; &quot;&quot; AndAlso g(p, &quot;EUR_Amount&quot;) &lt;&gt; &quot;&quot; Then parts.Add(New String() {&quot;EUR&quot;, g(p, &quot;EUR_INVOICE_NO&quot;), g(p, &quot;EUR_Amount&quot;), &quot;EUR_Payment_Number&quot;, eurBank, &quot;PAYMENT OF IMPORT BILL&quot;, If(g(p, &quot;EUR_Supplier_Site_Name&quot;) &lt;&gt; &quot;&quot;, &quot;Foreign,&quot; + g(p, &quot;EUR_Supplier_Site_Name&quot;), g(p, &quot;COUNTRY_ORIGIN&quot;)), &quot;EUR&quot;})&#xA;    For Each pt As String() In parts&#xA;        Dim c As DataRow = t.NewRow()&#xA;        c.ItemArray = p.ItemArray&#xA;        c(&quot;Pay_Part&quot;) = pt(0)&#xA;        c(&quot;Pay_Parent&quot;) = t.Rows.IndexOf(p).ToString&#xA;        c(&quot;INVOICE_NO&quot;) = pt(1)&#xA;        c(&quot;AMOUNT&quot;) = pt(2).Replace(&quot;,&quot;, &quot;&quot;)&#xA;        c(&quot;TO_ACCOUNT&quot;) = pt(4)&#xA;        c(&quot;EXPENSE_TYPE&quot;) = pt(5)&#xA;        c(&quot;COUNTRY_ORIGIN&quot;) = pt(6)&#xA;        c(&quot;CURRENCY&quot;) = pt(7)&#xA;        c(&quot;Payment_Number&quot;) = g(p, pt(3))&#xA;        c(&quot;Invoice_Status&quot;) = &quot;Validated&quot;&#xA;        c(&quot;Report&quot;) = &quot;&quot;&#xA;        t.Rows.Add(c)&#xA;        made += 1&#xA;    Next&#xA;Next&#xA;If made &gt; 0 Then Console.WriteLine(&quot;Payment split: &quot; + made.ToString + &quot; TT/COM/EUR payment rows from &quot; + parents.Count.ToString + &quot; INVOICE_TT rows&quot;)" DisplayName="Split INVOICE_TT rows into TT / COM / EUR payment rows" sap2010:WorkflowViewState.IdRef="InvokeCode_PaySplit">
+                        <ui:InvokeCode.Arguments>
+                          <InOutArgument x:TypeArguments="sd:DataTable" x:Key="t">[Payment_Table]</InOutArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="eurBank">[EUR_Payment_Bank_Account]</InArgument>
+                        </ui:InvokeCode.Arguments>
+                      </ui:InvokeCode>
                       <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="490,800" sap2010:WorkflowViewState.IdRef="TryCatch_52">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -387,7 +397,7 @@
                                       <x:Boolean x:Key="IsPinned">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <If Condition="[String.IsNullOrWhiteSpace(PaymentRow(&quot;Payment_Number&quot;).ToString) And PaymentRow(&quot;BATCH_NAME&quot;).ToString &lt;&gt; &quot;&quot; And (PaymentRow(&quot;Invoice_Status&quot;).toString =&quot;Unpaid&quot; Or PaymentRow(&quot;Invoice_Status&quot;).toString =&quot;Validated&quot;)]" sap:VirtualizedContainerService.HintSize="452,377" sap2010:WorkflowViewState.IdRef="If_6">
+                                  <If Condition="[String.IsNullOrWhiteSpace(PaymentRow(&quot;Payment_Number&quot;).ToString) And PaymentRow(&quot;BATCH_NAME&quot;).ToString &lt;&gt; &quot;&quot; And (PaymentRow(&quot;Invoice_Status&quot;).toString =&quot;Unpaid&quot; Or PaymentRow(&quot;Invoice_Status&quot;).toString =&quot;Validated&quot;) AndAlso (Not PaymentRow.Table.Columns.Contains(&quot;Approval&quot;) OrElse PaymentRow(&quot;Approval&quot;).ToString.Trim.ToUpper = &quot;APPROVED&quot;)]" sap:VirtualizedContainerService.HintSize="452,377" sap2010:WorkflowViewState.IdRef="If_6">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -436,12 +446,12 @@
                                                     <InArgument x:TypeArguments="x:String" x:Key="Trading_Partner">[If(PaymentRow(7).ToString="PAYMENT OF IMPORT BILL", PaymentRow("SUPPLIER_SITE_NAME").ToString, PaymentRow("TRADING_PARTNER").ToString)]</InArgument>
                                                     <InArgument x:TypeArguments="x:String" x:Key="Supplier">[If(PaymentRow(7).ToString="PAYMENT OF IMPORT BILL", PaymentRow("COUNTRY_ORIGIN").ToString.Split(",").Last.ToString.Trim , If(PaymentRow(7).ToString="Payment","Bills Payable",PaymentRow(7).ToString))]</InArgument>
                                                     <InArgument x:TypeArguments="x:String" x:Key="Payment_Date">[PaymentRow(8).ToString]</InArgument>
-                                                    <InArgument x:TypeArguments="x:String" x:Key="Bank_Account">["%"+PaymentRow(1).ToString.Substring(0, 2) &amp; "-" &amp; PaymentRow(1).ToString.Substring(2, 7) &amp; "-" &amp; PaymentRow(1).ToString.Substring(9, 2)+"%"]</InArgument>
-                                                    <InArgument x:TypeArguments="x:String" x:Key="Bank_Advice_No">[PaymentRow(6).ToString]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Bank_Account">[If(PaymentRow(1).ToString.Contains(&quot;%&quot;), PaymentRow(1).ToString.Trim, If(PaymentRow(1).ToString.Trim.Length = 11, "%" + PaymentRow(1).ToString.Trim.Substring(0, 2) + "-" + PaymentRow(1).ToString.Trim.Substring(2, 7) + "-" + PaymentRow(1).ToString.Trim.Substring(9, 2) + "%", If(PaymentRow(1).ToString.Trim.Contains("-"), "%" + String.Join("%", PaymentRow(1).ToString.Trim.Split("-"c)) + "%", If(PaymentRow(1).ToString.Trim.Length = 13, "%" + PaymentRow(1).ToString.Trim.Substring(0, 3) + "%" + PaymentRow(1).ToString.Trim.Substring(3, 3) + "%" + PaymentRow(1).ToString.Trim.Substring(6).TrimStart("0"c) + "%", "%" + String.Join("%", Enumerable.Range(0, CInt(Math.Ceiling(PaymentRow(1).ToString.Trim.Length / 3.0))).Select(Function(gi) PaymentRow(1).ToString.Trim.Substring(gi * 3, Math.Min(3, PaymentRow(1).ToString.Trim.Length - gi * 3)))) + "%"))))]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Bank_Advice_No">[If(PaymentRow(6).ToString.Trim &lt;&gt; "", PaymentRow(6).ToString.Trim, If(PaymentRow("LC_NUMBER").ToString.Trim &lt;&gt; "", PaymentRow("LC_NUMBER").ToString.Trim, "NA"))]</InArgument>
                                                     <OutArgument x:TypeArguments="x:String" x:Key="Payment_Number">[Payment_Number]</OutArgument>
                                                     <InArgument x:TypeArguments="x:String" x:Key="Amount">[PaymentRow("AMOUNT").ToString.Trim.Replace(",'","")]</InArgument>
                                                     <OutArgument x:TypeArguments="x:Boolean" x:Key="GL_PERIOD">[PAYMENT_GL_PERIOD]</OutArgument>
-                                                    <InArgument x:TypeArguments="x:String" x:Key="Description" xml:space="preserve">[if (currentText="GRN",  PaymentRow("DESCRIPTION").ToString.Replace("INT ON UPAS","UPAS LIABILITY"),PaymentRow("DESCRIPTION").ToString)]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Description" xml:space="preserve">[If ((currentText="GRN" OrElse (PaymentRow.Table.Columns.Contains("GRN_Kind") AndAlso PaymentRow("GRN_Kind").ToString.Trim.ToUpper = "MACHINERY" AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "") OrElse (PaymentRow.Table.Columns.Contains("EXPENSE_TYPE") AndAlso PaymentRow("EXPENSE_TYPE").ToString.ToUpper.Contains("EDF") AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "")),  PaymentRow("DESCRIPTION").ToString.Replace("INT ON UPAS","UPAS LIABILITY"),PaymentRow("DESCRIPTION").ToString)]</InArgument>
                                                   </ui:InvokeWorkflowFile.Arguments>
                                                   <sap:WorkflowViewStateService.ViewState>
                                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -525,19 +535,166 @@
                                             </Sequence>
                                           </TryCatch.Try>
                                           <TryCatch.Catches>
-                                            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_19">
-                                              <ActivityAction x:TypeArguments="s:Exception">
-                                                <ActivityAction.Argument>
-                                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
-                                                </ActivityAction.Argument>
-                                                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_215">
+<Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_92"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="payEx" /></ActivityAction.Argument><Sequence DisplayName="Payment entry failed: restart Waterfox/Oracle and retry this row once" sap2010:WorkflowViewState.IdRef="Sequence_995"><ui:InvokeCode ContinueOnError="True" Code="Try&#xA;    Dim b As System.Drawing.Rectangle = System.Windows.Forms.Screen.PrimaryScreen.Bounds&#xA;    System.IO.Directory.CreateDirectory(dir)&#xA;    Using bmp As New System.Drawing.Bitmap(b.Width, b.Height)&#xA;        Using g As System.Drawing.Graphics = System.Drawing.Graphics.FromImage(bmp)&#xA;            g.CopyFromScreen(b.Location, System.Drawing.Point.Empty, b.Size)&#xA;        End Using&#xA;        bmp.Save(System.IO.Path.Combine(dir, name &amp; &quot;.png&quot;))&#xA;    End Using&#xA;Catch ex As System.Exception&#xA;End Try" DisplayName="Screenshot at payment entry failure (Screens folder)" sap2010:WorkflowViewState.IdRef="InvokeCode_993"><ui:InvokeCode.Arguments><InArgument x:TypeArguments="x:String" x:Key="dir">[System.IO.Path.Combine(System.Environment.CurrentDirectory, &quot;Screens&quot;)]</InArgument><InArgument x:TypeArguments="x:String" x:Key="name">[&quot;Payment_fail_&quot; + PaymentRow(&quot;INVOICE_NO&quot;).ToString + &quot;_&quot; + Now.ToString(&quot;yyyyMMdd_HHmmss&quot;)]</InArgument></ui:InvokeCode.Arguments></ui:InvokeCode><ui:LogMessage DisplayName="Log payment entry failure" sap2010:WorkflowViewState.IdRef="LogMessage_992" Level="Warn" Message="[&quot;Payment entry failed for &quot; + PaymentRow(&quot;INVOICE_NO&quot;).ToString + &quot; - restarting Waterfox/Oracle and retrying once: &quot; + payEx.Message]" /><ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill jp2launcher.exe" sap2010:WorkflowViewState.IdRef="KillProcess_990" ProcessName="jp2launcher.exe" /><ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill waterfox.exe" sap2010:WorkflowViewState.IdRef="KillProcess_991" ProcessName="waterfox.exe" /><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="login - Invoke Workflow File (login.xaml)" sap:VirtualizedContainerService.HintSize="562,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_55_rt" UnSafe="False" WorkflowFileName="Common\login.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="isLogin" />
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="loginUIisPresent" />
+            <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="pass">[user_password]</InArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:InvokeWorkflowFile>
+        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Go_To_Payment - Invoke Workflow File (Go_To_Payment.xaml)" sap:VirtualizedContainerService.HintSize="562,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_49_rt" UnSafe="False" WorkflowFileName="3_Payment\Go_To_Payment.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <scg:Dictionary x:TypeArguments="x:String, Argument" />
+          </ui:InvokeWorkflowFile.Arguments>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:InvokeWorkflowFile>
+        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="WARNINGBOX - Invoke Workflow File (WARNINGBOX.xaml)" sap:VirtualizedContainerService.HintSize="562,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_56_rt" UnSafe="False" WorkflowFileName="Common\WARNINGBOX.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <scg:Dictionary x:TypeArguments="x:String, Argument" />
+          </ui:InvokeWorkflowFile.Arguments>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:InvokeWorkflowFile><TryCatch DisplayName="Retry payment entry once" sap2010:WorkflowViewState.IdRef="TryCatch_92"><TryCatch.Try>
+                                            <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_216_rt">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <Sequence sap:VirtualizedContainerService.HintSize="450,76" sap2010:WorkflowViewState.IdRef="Sequence_217_rt">
+                                                <Sequence.Variables>
+                                                  <Variable x:TypeArguments="x:Boolean" Name="PAYMENT_GL_PERIOD" />
+                                                </Sequence.Variables>
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Payments - Invoke Workflow File (Payments.xaml)" sap:VirtualizedContainerService.HintSize="452,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_59_rt" UnSafe="False" WorkflowFileName="3_Payment\Payments.xaml">
+                                                  <ui:InvokeWorkflowFile.Arguments>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Operating_Unit">[payment_unit_dictionary(PaymentRow("BATCH_NAME").ToString)]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Trading_Partner">[If(PaymentRow(7).ToString="PAYMENT OF IMPORT BILL", PaymentRow("SUPPLIER_SITE_NAME").ToString, PaymentRow("TRADING_PARTNER").ToString)]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Supplier">[If(PaymentRow(7).ToString="PAYMENT OF IMPORT BILL", PaymentRow("COUNTRY_ORIGIN").ToString.Split(",").Last.ToString.Trim , If(PaymentRow(7).ToString="Payment","Bills Payable",PaymentRow(7).ToString))]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Payment_Date">[PaymentRow(8).ToString]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Bank_Account">[If(PaymentRow(1).ToString.Contains(&quot;%&quot;), PaymentRow(1).ToString.Trim, If(PaymentRow(1).ToString.Trim.Length = 11, "%" + PaymentRow(1).ToString.Trim.Substring(0, 2) + "-" + PaymentRow(1).ToString.Trim.Substring(2, 7) + "-" + PaymentRow(1).ToString.Trim.Substring(9, 2) + "%", If(PaymentRow(1).ToString.Trim.Contains("-"), "%" + String.Join("%", PaymentRow(1).ToString.Trim.Split("-"c)) + "%", If(PaymentRow(1).ToString.Trim.Length = 13, "%" + PaymentRow(1).ToString.Trim.Substring(0, 3) + "%" + PaymentRow(1).ToString.Trim.Substring(3, 3) + "%" + PaymentRow(1).ToString.Trim.Substring(6).TrimStart("0"c) + "%", "%" + String.Join("%", Enumerable.Range(0, CInt(Math.Ceiling(PaymentRow(1).ToString.Trim.Length / 3.0))).Select(Function(gi) PaymentRow(1).ToString.Trim.Substring(gi * 3, Math.Min(3, PaymentRow(1).ToString.Trim.Length - gi * 3)))) + "%"))))]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Bank_Advice_No">[If(PaymentRow(6).ToString.Trim &lt;&gt; "", PaymentRow(6).ToString.Trim, If(PaymentRow("LC_NUMBER").ToString.Trim &lt;&gt; "", PaymentRow("LC_NUMBER").ToString.Trim, "NA"))]</InArgument>
+                                                    <OutArgument x:TypeArguments="x:String" x:Key="Payment_Number">[Payment_Number]</OutArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Amount">[PaymentRow("AMOUNT").ToString.Trim.Replace(",'","")]</InArgument>
+                                                    <OutArgument x:TypeArguments="x:Boolean" x:Key="GL_PERIOD">[PAYMENT_GL_PERIOD]</OutArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="Description" xml:space="preserve">[If ((currentText="GRN" OrElse (PaymentRow.Table.Columns.Contains("GRN_Kind") AndAlso PaymentRow("GRN_Kind").ToString.Trim.ToUpper = "MACHINERY" AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "") OrElse (PaymentRow.Table.Columns.Contains("EXPENSE_TYPE") AndAlso PaymentRow("EXPENSE_TYPE").ToString.ToUpper.Contains("EDF") AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "")),  PaymentRow("DESCRIPTION").ToString.Replace("INT ON UPAS","UPAS LIABILITY"),PaymentRow("DESCRIPTION").ToString)]</InArgument>
+                                                  </ui:InvokeWorkflowFile.Arguments>
                                                   <sap:WorkflowViewStateService.ViewState>
                                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                                     </scg:Dictionary>
                                                   </sap:WorkflowViewStateService.ViewState>
-                                                  <Assign sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_37">
+                                                </ui:InvokeWorkflowFile>
+                                                <If Condition="[PAYMENT_GL_PERIOD]" sap:VirtualizedContainerService.HintSize="452,814" sap2010:WorkflowViewState.IdRef="If_48_rt">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                  <If.Then>
+                                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,458" sap2010:WorkflowViewState.IdRef="Sequence_306_rt">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_67_rt">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:Object">[PaymentRow("Report")]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:Object">["Invalid GL Period"]</InArgument>
+                                                        </Assign.Value>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </Assign>
+                                                      <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_68_rt">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:Object">[PaymentRow("Payment_Number")]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:Object">["Not Paid!"]</InArgument>
+                                                        </Assign.Value>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </Assign>
+                                                      <ui:Continue sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Continue_28_rt" />
+                                                    </Sequence>
+                                                  </If.Then>
+                                                  <If.Else>
+                                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_307_rt">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_66_rt">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:Object">[PaymentRow("Payment_Number")]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:Object">[Payment_Number]</InArgument>
+                                                        </Assign.Value>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </Assign>
+                                                    </Sequence>
+                                                  </If.Else>
+                                                </If>
+                                              </Sequence>
+                                            </Sequence>
+                                          </TryCatch.Try><TryCatch.Catches>
+                                            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_19_rt">
+                                              <ActivityAction x:TypeArguments="s:Exception">
+                                                <ActivityAction.Argument>
+                                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                                </ActivityAction.Argument>
+                                                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_215_rt">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                  <Assign sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_37_rt">
                                                     <Assign.To>
                                                       <OutArgument x:TypeArguments="x:Object">[PaymentRow("Payment_Number")]</OutArgument>
                                                     </Assign.To>
@@ -551,7 +708,7 @@
                                                       </scg:Dictionary>
                                                     </sap:WorkflowViewStateService.ViewState>
                                                   </Assign>
-                                                  <Assign sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_73">
+                                                  <Assign sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_73_rt">
                                                     <Assign.To>
                                                       <OutArgument x:TypeArguments="x:Object">[PaymentRow("Report")]</OutArgument>
                                                     </Assign.To>
@@ -565,11 +722,12 @@
                                                       </scg:Dictionary>
                                                     </sap:WorkflowViewStateService.ViewState>
                                                   </Assign>
-                                                  <ui:Continue sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="Continue_17" />
+                                                  <ui:Continue sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="Continue_17_rt" />
                                                 </Sequence>
                                               </ActivityAction>
                                             </Catch>
-                                          </TryCatch.Catches>
+                                          </TryCatch.Catches></TryCatch></Sequence></ActivityAction></Catch>
+</TryCatch.Catches>
                                           <TryCatch.Finally>
                                             <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_218">
                                               <sap:WorkflowViewStateService.ViewState>
@@ -580,14 +738,17 @@
                                             </Sequence>
                                           </TryCatch.Finally>
                                         </TryCatch>
+                                        <TryCatch DisplayName="Try Catch - Enter/Adjust invoice (a UI failure must not stop the other rows)" sap2010:WorkflowViewState.IdRef="TryCatch_91">
+                                          <TryCatch.Try>
+                                            <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_993">
                                         <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Enter_Adjust_Invoice - Invoke Workflow File (Enter_Adjust_Invoice.xaml)" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_24" UnSafe="False" WorkflowFileName="3_Payment\Enter_Adjust_Invoice.xaml">
                                           <ui:InvokeWorkflowFile.Arguments>
-                                            <InArgument x:TypeArguments="x:String" x:Key="Match_Invoice_Amount">[If (currentText="GRN", If(PaymentRow.Table.Columns.Contains("INT_AMOUNT"), PaymentRow("INT_AMOUNT"), PaymentRow("Interest")).ToString.Replace(",",""), "" )]</InArgument>
+                                            <InArgument x:TypeArguments="x:String" x:Key="Match_Invoice_Amount">[If ((currentText="GRN" OrElse (PaymentRow.Table.Columns.Contains("GRN_Kind") AndAlso PaymentRow("GRN_Kind").ToString.Trim.ToUpper = "MACHINERY" AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "") OrElse (PaymentRow.Table.Columns.Contains("EXPENSE_TYPE") AndAlso PaymentRow("EXPENSE_TYPE").ToString.ToUpper.Contains("EDF") AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "")), If(PaymentRow.Table.Columns.Contains("INT_AMOUNT"), PaymentRow("INT_AMOUNT"), PaymentRow("Interest")).ToString.Replace(",",""), "" )]</InArgument>
                                             <InArgument x:TypeArguments="x:String" x:Key="account">[PaymentRow("ACCOUNT").ToString]</InArgument>
-                                            <InArgument x:TypeArguments="x:String" x:Key="Invoice_Number">[If (currentText="GRN", PaymentRow("Match_Invoice_No").ToString.Trim, PaymentRow("INVOICE_NO").ToString.Trim)]</InArgument>
-                                            <InArgument x:TypeArguments="x:String" x:Key="Amount">[If (currentText="GRN", PaymentRow("REMITTED_AMOUNT").ToString.Replace(",",""), PaymentRow("AMOUNT").ToString.Replace(",","") )]</InArgument>
+                                            <InArgument x:TypeArguments="x:String" x:Key="Invoice_Number">[If ((currentText="GRN" OrElse (PaymentRow.Table.Columns.Contains("GRN_Kind") AndAlso PaymentRow("GRN_Kind").ToString.Trim.ToUpper = "MACHINERY" AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "") OrElse (PaymentRow.Table.Columns.Contains("EXPENSE_TYPE") AndAlso PaymentRow("EXPENSE_TYPE").ToString.ToUpper.Contains("EDF") AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "")), PaymentRow("Match_Invoice_No").ToString.Trim, PaymentRow("INVOICE_NO").ToString.Trim)]</InArgument>
+                                            <InArgument x:TypeArguments="x:String" x:Key="Amount">[If ((currentText="GRN" OrElse (PaymentRow.Table.Columns.Contains("GRN_Kind") AndAlso PaymentRow("GRN_Kind").ToString.Trim.ToUpper = "MACHINERY" AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "") OrElse (PaymentRow.Table.Columns.Contains("EXPENSE_TYPE") AndAlso PaymentRow("EXPENSE_TYPE").ToString.ToUpper.Contains("EDF") AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "")), PaymentRow("REMITTED_AMOUNT").ToString.Replace(",",""), PaymentRow("AMOUNT").ToString.Replace(",","") )]</InArgument>
                                             <OutArgument x:TypeArguments="x:Boolean" x:Key="Invoice_Match">[Invoice_Match]</OutArgument>
-                                            <InArgument x:TypeArguments="x:String" x:Key="Match_Invoice">[If (currentText="GRN", PaymentRow("INVOICE_NO").ToString.Trim, "")]</InArgument>
+                                            <InArgument x:TypeArguments="x:String" x:Key="Match_Invoice">[If ((currentText="GRN" OrElse (PaymentRow.Table.Columns.Contains("GRN_Kind") AndAlso PaymentRow("GRN_Kind").ToString.Trim.ToUpper = "MACHINERY" AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "") OrElse (PaymentRow.Table.Columns.Contains("EXPENSE_TYPE") AndAlso PaymentRow("EXPENSE_TYPE").ToString.ToUpper.Contains("EDF") AndAlso PaymentRow.Table.Columns.Contains("Match_Invoice_No") AndAlso PaymentRow("Match_Invoice_No").ToString.Trim &lt;&gt; "")), PaymentRow("INVOICE_NO").ToString.Trim, "")]</InArgument>
                                             <OutArgument x:TypeArguments="x:String" x:Key="payment_voucher">[payment_voucher]</OutArgument>
                                           </ui:InvokeWorkflowFile.Arguments>
                                           <sap:WorkflowViewStateService.ViewState>
@@ -651,6 +812,29 @@
                                             </Sequence>
                                           </If.Else>
                                         </If>
+                                            </Sequence>
+                                          </TryCatch.Try>
+                                          <TryCatch.Catches>
+                                            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_91">
+                                              <ActivityAction x:TypeArguments="s:Exception">
+                                                <ActivityAction.Argument>
+                                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                                </ActivityAction.Argument>
+                                                <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_994">
+                                                  <ui:LogMessage DisplayName="Log Enter/Adjust failure" sap2010:WorkflowViewState.IdRef="LogMessage_991" Level="Warn" Message="[&quot;Enter/Adjust invoice failed for &quot; + PaymentRow(&quot;INVOICE_NO&quot;).ToString + &quot; (payment &quot; + PaymentRow(&quot;Payment_Number&quot;).ToString + &quot;): &quot; + exception.Message]" />
+                                                  <Assign DisplayName="Report = invoice not applied" sap2010:WorkflowViewState.IdRef="Assign_991">
+                                                    <Assign.To>
+                                                      <OutArgument x:TypeArguments="x:Object">[PaymentRow(&quot;Report&quot;)]</OutArgument>
+                                                    </Assign.To>
+                                                    <Assign.Value>
+                                                      <InArgument x:TypeArguments="x:Object">[&quot;Payment &quot; + PaymentRow(&quot;Payment_Number&quot;).ToString + &quot; entered but invoice not applied (Enter/Adjust failed) - check in Oracle: &quot; + exception.Message]</InArgument>
+                                                    </Assign.Value>
+                                                  </Assign>
+                                                </Sequence>
+                                              </ActivityAction>
+                                            </Catch>
+                                          </TryCatch.Catches>
+                                        </TryCatch>
                                       </Sequence>
                                     </If.Then>
                                     <If.Else>
@@ -703,6 +887,11 @@
                           </Sequence>
                         </TryCatch.Finally>
                       </TryCatch>
+                      <ui:InvokeCode ContinueOnError="{x:Null}" Code="If t Is Nothing OrElse Not t.Columns.Contains(&quot;Pay_Part&quot;) Then Return&#xA;Dim g As Func(Of DataRow, String, String) = Function(r As DataRow, c As String) If(r.Table.Columns.Contains(c) AndAlso Not IsDBNull(r(c)) AndAlso r(c) IsNot Nothing, r(c).ToString.Trim, &quot;&quot;)&#xA;Dim kids As List(Of DataRow) = t.Rows.Cast(Of DataRow).Where(Function(r) g(r, &quot;Pay_Part&quot;) &lt;&gt; &quot;&quot;).ToList&#xA;For Each k As DataRow In kids&#xA;    Dim p As DataRow = t.Rows(CInt(g(k, &quot;Pay_Parent&quot;)))&#xA;    Dim part As String = g(k, &quot;Pay_Part&quot;)&#xA;    Dim col As String = If(part = &quot;TT&quot;, &quot;TT_Payment_Number&quot;, If(part = &quot;COM&quot;, &quot;COMMISION_TT_Payment_Number&quot;, &quot;EUR_Payment_Number&quot;))&#xA;    Dim pn As String = g(k, &quot;Payment_Number&quot;)&#xA;    p(col) = pn&#xA;    Dim note As String = part + &quot; pay: &quot; + If(pn = &quot;&quot;, &quot;not run&quot;, pn)&#xA;    If g(k, &quot;Payment_Voucher_Number&quot;) &lt;&gt; &quot;&quot; Then note += &quot; / voucher &quot; + g(k, &quot;Payment_Voucher_Number&quot;)&#xA;    If g(k, &quot;Report&quot;) &lt;&gt; &quot;&quot; Then note += &quot; (&quot; + g(k, &quot;Report&quot;) + &quot;)&quot;&#xA;    Dim rep As String = g(p, &quot;Report&quot;)&#xA;    Dim kept As List(Of String) = rep.Split(&quot;|&quot;c).Select(Function(x) x.Trim).Where(Function(x) x &lt;&gt; &quot;&quot; AndAlso Not x.StartsWith(part + &quot; pay:&quot;)).ToList&#xA;    kept.Add(note)&#xA;    p(&quot;Report&quot;) = String.Join(&quot; | &quot;, kept)&#xA;Next&#xA;For Each k As DataRow In kids&#xA;    t.Rows.Remove(k)&#xA;Next&#xA;t.Columns.Remove(&quot;Pay_Part&quot;)&#xA;t.Columns.Remove(&quot;Pay_Parent&quot;)" DisplayName="Merge TT / COM / EUR payment results into the INVOICE_TT row" sap2010:WorkflowViewState.IdRef="InvokeCode_PayMerge">
+                        <ui:InvokeCode.Arguments>
+                          <InOutArgument x:TypeArguments="sd:DataTable" x:Key="t">[Payment_Table]</InOutArgument>
+                        </ui:InvokeCode.Arguments>
+                      </ui:InvokeCode>
                       <ui:WriteRange StartingCell="{x:Null}" WorkbookPathResource="{x:Null}" DataTable="[Payment_Table]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="490,48" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="[currentText]" WorkbookPath="[CurrentFile.FullName]">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">

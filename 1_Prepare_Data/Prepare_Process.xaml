@@ -1,335 +1,325 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="_1_Prepare_Data_Prepare_Process" this:_1_Prepare_Data_Prepare_Process.Input_File="C:\Users\Emon\Documents\UiPath\Live\AccountsPayableProd\statements\CITI_Machinery_Test.xlsx" this:_1_Prepare_Data_Prepare_Process.user_name="rpa_user" this:_1_Prepare_Data_Prepare_Process.user_password="123456" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <x:Members>
-    <x:Property Name="Input_File" Type="InArgument(x:String)" />
-    <x:Property Name="user_name" Type="InArgument(x:String)" />
-    <x:Property Name="user_password" Type="InArgument(x:String)" />
-    <x:Property Name="Skip_Login" Type="InArgument(x:Boolean)" />
-  </x:Members>
-  <VisualBasic.Settings>
-    <x:Null />
-  </VisualBasic.Settings>
-  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
-  <TextExpression.NamespacesForImplementation>
-    <sco:Collection x:TypeArguments="x:String">
-      <x:String>System.Activities</x:String>
-      <x:String>System.Activities.Statements</x:String>
-      <x:String>System.Activities.Expressions</x:String>
-      <x:String>System.Activities.Validation</x:String>
-      <x:String>System.Activities.XamlIntegration</x:String>
-      <x:String>Microsoft.VisualBasic</x:String>
-      <x:String>Microsoft.VisualBasic.Activities</x:String>
-      <x:String>System</x:String>
-      <x:String>System.Collections</x:String>
-      <x:String>System.Collections.Generic</x:String>
-      <x:String>System.Collections.ObjectModel</x:String>
-      <x:String>System.Data</x:String>
-      <x:String>System.Diagnostics</x:String>
-      <x:String>System.Drawing</x:String>
-      <x:String>System.IO</x:String>
-      <x:String>System.Linq</x:String>
-      <x:String>System.Net.Mail</x:String>
-      <x:String>System.Xml</x:String>
-      <x:String>System.Xml.Linq</x:String>
-      <x:String>UiPath.Core</x:String>
-      <x:String>UiPath.Core.Activities</x:String>
-      <x:String>System.Windows.Markup</x:String>
-      <x:String>GlobalVariablesNamespace</x:String>
-      <x:String>GlobalConstantsNamespace</x:String>
-      <x:String>System.Runtime.Serialization</x:String>
-      <x:String>UiPath.UIAutomationNext.Enums</x:String>
-      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
-      <x:String>UiPath.UIAutomationNext.Models</x:String>
-      <x:String>UiPath.UIAutomationNext.Activities</x:String>
-      <x:String>UiPath.Shared.Activities</x:String>
-      <x:String>UiPath.Platform.ObjectLibrary</x:String>
-      <x:String>UiPath.Platform.SyncObjects</x:String>
-      <x:String>System.Security</x:String>
-      <x:String>System.ComponentModel</x:String>
-      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
-      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
-      <x:String>System.Linq.Expressions</x:String>
-      <x:String>UiPath.Activities.System.Text</x:String>
-      <x:String>System.Reflection</x:String>
-      <x:String>RSalamow.Pdf</x:String>
-      <x:String>System.Xml.Serialization</x:String>
-      <x:String>UiPath.Excel.Activities</x:String>
-      <x:String>UiPath.Excel</x:String>
-      <x:String>UiPath.Platform.ResourceHandling</x:String>
-      <x:String>UiPath.DataTableUtilities</x:String>
-      <x:String>System.Activities.Runtime.Collections</x:String>
-      <x:String>System.Numerics</x:String>
-      <x:String>UiPath.Shared.Activities.Business</x:String>
-      <x:String>UiPath.Platform</x:String>
-      <x:String>System.Text.RegularExpressions</x:String>
-      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
-      <x:String>System.Globalization</x:String>
-      <x:String>UiPath.Persistence.Activities.Model.TaskTimer</x:String>
-      <x:String>UiPath.Persistence.Activities.Model.Task</x:String>
-      <x:String>UiPath.Persistence.Activities.Tasks</x:String>
-      <x:String>UiPath.Persistence.Activities.FormTask</x:String>
-      <x:String>UiPath.Persistence.Activities.BaseTask</x:String>
-      <x:String>UiPath.Persistence.Activities</x:String>
-      <x:String>UiPath.Studio.Forms.Runtime</x:String>
-      <x:String>UiPath.Forms.Activities</x:String>
-      <x:String>UiPath.Platform.GlobalVariables</x:String>
-      <x:String>UiPath.Forms.Activities.Base</x:String>
-      <x:String>Newtonsoft.Json.Linq</x:String>
-      <x:String>Newtonsoft.Json</x:String>
-      <x:String>System.Dynamic</x:String>
-      <x:String>System.Collections.Specialized</x:String>
-      <x:String>Newtonsoft.Json.Linq</x:String>
-      <x:String>Newtonsoft.Json</x:String>
-      <x:String>System.Dynamic</x:String>
-      <x:String>System.Collections.Specialized</x:String>
-      <x:String>UiPath.Shared.Telemetry</x:String>
-    </sco:Collection>
-  </TextExpression.NamespacesForImplementation>
-  <TextExpression.ReferencesForImplementation>
-    <sco:Collection x:TypeArguments="AssemblyReference">
-      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
-      <AssemblyReference>mscorlib</AssemblyReference>
-      <AssemblyReference>PresentationCore</AssemblyReference>
-      <AssemblyReference>PresentationFramework</AssemblyReference>
-      <AssemblyReference>System</AssemblyReference>
-      <AssemblyReference>System.Activities</AssemblyReference>
-      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
-      <AssemblyReference>System.Core</AssemblyReference>
-      <AssemblyReference>System.Data</AssemblyReference>
-      <AssemblyReference>System.Data.Common</AssemblyReference>
-      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
-      <AssemblyReference>System.Drawing</AssemblyReference>
-      <AssemblyReference>System.Drawing.Common</AssemblyReference>
-      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
-      <AssemblyReference>System.Linq</AssemblyReference>
-      <AssemblyReference>System.Net.Mail</AssemblyReference>
-      <AssemblyReference>System.ObjectModel</AssemblyReference>
-      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
-      <AssemblyReference>System.Xaml</AssemblyReference>
-      <AssemblyReference>System.Xml</AssemblyReference>
-      <AssemblyReference>System.Xml.Linq</AssemblyReference>
-      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
-      <AssemblyReference>WindowsBase</AssemblyReference>
-      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
-      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
-      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
-      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
-      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
-      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
-      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
-      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Platform</AssemblyReference>
-      <AssemblyReference>System.Security.Permissions</AssemblyReference>
-      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
-      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
-      <AssemblyReference>System.ComponentModel</AssemblyReference>
-      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
-      <AssemblyReference>System.Console</AssemblyReference>
-      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
-      <AssemblyReference>System.Memory</AssemblyReference>
-      <AssemblyReference>System.Private.Uri</AssemblyReference>
-      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
-      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
-      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
-      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
-      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
-      <AssemblyReference>System.Memory.Data</AssemblyReference>
-      <AssemblyReference>NPOI.Core</AssemblyReference>
-      <AssemblyReference>System.Linq.Async</AssemblyReference>
-      <AssemblyReference>System.Collections</AssemblyReference>
-      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
-      <AssemblyReference>System.CodeDom</AssemblyReference>
-      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
-      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
-      <AssemblyReference>RSalamow.Pdf.Activities</AssemblyReference>
-      <AssemblyReference>System.Private.Xml</AssemblyReference>
-      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Excel</AssemblyReference>
-      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
-      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
-      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
-      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
-      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
-      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
-      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
-      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
-      <AssemblyReference>System.IO.Packaging</AssemblyReference>
-      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
-      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
-      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
-      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
-      <AssemblyReference>UiPath.Persistence.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Studio.Forms.Runtime</AssemblyReference>
-      <AssemblyReference>UiPath.Forms.Activities</AssemblyReference>
-      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
-      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
-    </sco:Collection>
-  </TextExpression.ReferencesForImplementation>
-  <sap:WorkflowViewStateService.ViewState>
-    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
-      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
-    </scg:Dictionary>
-  </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="Prepare_Process" sap:VirtualizedContainerService.HintSize="1490,856" sap2010:WorkflowViewState.IdRef="Sequence_518">
-    <Sequence.Variables>
-      <Variable x:TypeArguments="si:FileInfo" Default="[New FileInfo(Input_File)]" Name="CurrentFile" />
-    </Sequence.Variables>
-    <sap:WorkflowViewStateService.ViewState>
-      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-        <x:Boolean x:Key="IsPinned">False</x:Boolean>
-      </scg:Dictionary>
-    </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Sequence Excel" sap:VirtualizedContainerService.HintSize="650,833" sap2010:WorkflowViewState.IdRef="Sequence_513">
-      <Sequence.Variables>
-        <Variable x:TypeArguments="x:String" Name="BankName" />
-      </Sequence.Variables>
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          <x:Boolean x:Key="IsPinned">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-      <If Condition="[Not Skip_Login]" DisplayName="Login unless Skip_Login (Skip_Login = use the Oracle session that is already open)" sap2010:WorkflowViewState.IdRef="If_960"><If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_960"><ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="616,57" sap2010:WorkflowViewState.IdRef="KillProcess_6" ProcessName="Excel">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:KillProcess>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="login - Invoke Workflow File (login.xaml)" sap:VirtualizedContainerService.HintSize="616,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_118" UnSafe="False" WorkflowFileName="Common\login.xaml">
-        <ui:InvokeWorkflowFile.Arguments>
-          <OutArgument x:TypeArguments="x:Boolean" x:Key="isLogin" />
-          <OutArgument x:TypeArguments="x:Boolean" x:Key="loginUIisPresent" />
-          <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
-          <InArgument x:TypeArguments="x:String" x:Key="pass">[user_password]</InArgument>
-        </ui:InvokeWorkflowFile.Arguments>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:InvokeWorkflowFile></Sequence></If.Then></If>
-      <ui:CommentOut DisplayName="Comment Out SCB Statement" sap:VirtualizedContainerService.HintSize="616,57" sap2010:WorkflowViewState.IdRef="CommentOut_110">
-        <ui:CommentOut.Body>
-          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="684,543" sap2010:WorkflowViewState.IdRef="Sequence_562">
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                <x:Boolean x:Key="IsPinned">True</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-            <Sequence sap:VirtualizedContainerService.HintSize="650,483" sap2010:WorkflowViewState.IdRef="Sequence_561">
-              <sap:WorkflowViewStateService.ViewState>
-                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                </scg:Dictionary>
-              </sap:WorkflowViewStateService.ViewState>
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Detect_Bank - Invoke Workflow File (Detect_Bank.xaml)" sap:VirtualizedContainerService.HintSize="616,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_124" UnSafe="False" WorkflowFileName="1_Prepare_Data\Detect_Bank.xaml">
-                <ui:InvokeWorkflowFile.Arguments>
-                  <InArgument x:TypeArguments="x:String" x:Key="in_ExcelFilePath">[CurrentFile.FullName]</InArgument>
-                  <OutArgument x:TypeArguments="x:String" x:Key="out_BankName">[BankName]</OutArgument>
-                </ui:InvokeWorkflowFile.Arguments>
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-              </ui:InvokeWorkflowFile>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_59" Message="[BankName]">
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-              </ui:LogMessage>
-              <ui:Continue sap:VirtualizedContainerService.HintSize="616,48" sap2010:WorkflowViewState.IdRef="Continue_49" />
-            </Sequence>
-          </Sequence>
-        </ui:CommentOut.Body>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:CommentOut>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Bank_Statement - Invoke Workflow File (Bank_Statement.xaml)" sap:VirtualizedContainerService.HintSize="616,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_123" UnSafe="False" WorkflowFileName="1_Prepare_Data\Bank_Statement.xaml">
-        <ui:InvokeWorkflowFile.Arguments>
-          <InArgument x:TypeArguments="x:String" x:Key="statement_path">[CurrentFile.FullName]</InArgument>
-          <InArgument x:TypeArguments="x:String" x:Key="account_number" />
-          <InArgument x:TypeArguments="x:String" x:Key="account_currency" />
-          <OutArgument x:TypeArguments="x:String" x:Key="out_BankName">[BankName]</OutArgument>
-          <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DataPreparation" />
-        </ui:InvokeWorkflowFile.Arguments>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:InvokeWorkflowFile>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Advice_pdf - Invoke Workflow File (Advice_pdf.xaml)" sap:VirtualizedContainerService.HintSize="616,234" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="1_Prepare_Data\Advice_pdf.xaml">
-        <ui:InvokeWorkflowFile.Arguments>
-          <InArgument x:TypeArguments="x:String" x:Key="Trading_Partner" />
-          <InArgument x:TypeArguments="x:String" x:Key="filepath" />
-          <InArgument x:TypeArguments="x:String" x:Key="benifiecery" />
-          <InArgument x:TypeArguments="x:String" x:Key="ExpensesType" />
-          <InArgument x:TypeArguments="sd:DataTable" x:Key="Data_Processing" />
-          <InArgument x:TypeArguments="x:String" x:Key="statement_file">[CurrentFile.FullName]</InArgument>
-          <InArgument x:TypeArguments="x:String" x:Key="bankName">[BankName]</InArgument>
-        </ui:InvokeWorkflowFile.Arguments>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:InvokeWorkflowFile>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Machinery_Loan_Invoice - Invoke Workflow File (Machinery_Loan_Invoice.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_902" UnSafe="False" WorkflowFileName="1_Prepare_Data\Machinery_Loan_Invoice.xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="_1_Prepare_Data_Prepare_Process" this:_1_Prepare_Data_Prepare_Process.oracle_url="http://testebs5.mj-group.com:8010/" this:_1_Prepare_Data_Prepare_Process.Input_File="C:\Users\Emon\Documents\UiPath\Live\AccountsPayableProd\statements\CITI_Machinery_Test.xlsx" this:_1_Prepare_Data_Prepare_Process.user_name="rpa_user" this:_1_Prepare_Data_Prepare_Process.user_password="123456" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="Input_File" Type="InArgument(x:String)" />
+    <x:Property Name="user_name" Type="InArgument(x:String)" />
+    <x:Property Name="user_password" Type="InArgument(x:String)" />
+    <x:Property Name="bblc_user" Type="InArgument(x:String)" />
+    <x:Property Name="bblc_password" Type="InArgument(x:String)" />
+    <x:Property Name="Skip_Login" Type="InArgument(x:Boolean)" /><x:Property Name="oracle_url" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Activities.System.Text</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>RSalamow.Pdf</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>UiPath.Platform</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>UiPath.Persistence.Activities.Model.TaskTimer</x:String>
+      <x:String>UiPath.Persistence.Activities.Model.Task</x:String>
+      <x:String>UiPath.Persistence.Activities.Tasks</x:String>
+      <x:String>UiPath.Persistence.Activities.FormTask</x:String>
+      <x:String>UiPath.Persistence.Activities.BaseTask</x:String>
+      <x:String>UiPath.Persistence.Activities</x:String>
+      <x:String>UiPath.Studio.Forms.Runtime</x:String>
+      <x:String>UiPath.Forms.Activities</x:String>
+      <x:String>UiPath.Platform.GlobalVariables</x:String>
+      <x:String>UiPath.Forms.Activities.Base</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>UiPath.Shared.Telemetry</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>RSalamow.Pdf.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Persistence.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Forms.Runtime</AssemblyReference>
+      <AssemblyReference>UiPath.Forms.Activities</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Prepare_Process" sap:VirtualizedContainerService.HintSize="1490,856" sap2010:WorkflowViewState.IdRef="Sequence_518">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="si:FileInfo" Default="[New FileInfo(Input_File)]" Name="CurrentFile" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence DisplayName="Sequence Excel" sap:VirtualizedContainerService.HintSize="650,833" sap2010:WorkflowViewState.IdRef="Sequence_513">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="BankName" />
+        <Variable x:TypeArguments="x:String" Name="pdfExcel" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If Condition="[CurrentFile.Extension.ToLower = &quot;.pdf&quot;]" DisplayName="PDF statement (Dhaka Bank)? Make its Excel first and use that" sap2010:WorkflowViewState.IdRef="If_DbPdf_Prep"><If.Then><Sequence DisplayName="Convert the PDF" sap2010:WorkflowViewState.IdRef="Sequence_DbPdf_Prep"><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DB_Pdf_Statement - Invoke Workflow File (DB_Pdf_Statement.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DbPdf_Prep" UnSafe="False" WorkflowFileName="1_Prepare_Data\DB_Pdf_Statement.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="x:String" x:Key="in_PdfPath">[CurrentFile.FullName]</InArgument><OutArgument x:TypeArguments="x:String" x:Key="out_ExcelPath">[pdfExcel]</OutArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile><If Condition="[String.IsNullOrEmpty(pdfExcel)]" DisplayName="Not a Dhaka Bank statement?" sap2010:WorkflowViewState.IdRef="If_DbPdf_Prep2"><If.Then><Throw DisplayName="Only Dhaka Bank PDF statements are read" Exception="[New System.Exception(&quot;This PDF is not a Dhaka Bank statement, nothing prepared: &quot; + CurrentFile.FullName)]" sap2010:WorkflowViewState.IdRef="Throw_DbPdf_Prep" /></If.Then></If><Assign DisplayName="Use the Excel made from the PDF" sap2010:WorkflowViewState.IdRef="Assign_DbPdf_Prep"><Assign.To><OutArgument x:TypeArguments="si:FileInfo">[CurrentFile]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="si:FileInfo">[New FileInfo(pdfExcel)]</InArgument></Assign.Value></Assign></Sequence></If.Then></If>
+      <If Condition="[Not Skip_Login]" DisplayName="Login unless Skip_Login (Skip_Login = use the Oracle session that is already open)" sap2010:WorkflowViewState.IdRef="If_960"><If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_960"><Sequence.Variables><Variable x:TypeArguments="x:Boolean" Name="lcReady" /></Sequence.Variables><ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="616,57" sap2010:WorkflowViewState.IdRef="KillProcess_6" ProcessName="Excel">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:KillProcess>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Open_LC_Live - login to oracle_url and open BBLC tab 1 + Commercial LC tab 2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_118" UnSafe="False" WorkflowFileName="1_Prepare_Data\Open_LC_Live.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="x:String" x:Key="lc_user">[If(String.IsNullOrWhiteSpace(bblc_user), "rpa_user", bblc_user)]</InArgument><InArgument x:TypeArguments="x:String" x:Key="lc_password">[If(String.IsNullOrWhiteSpace(bblc_user), "123456", bblc_password)]</InArgument><InArgument x:TypeArguments="x:String" x:Key="base_url">[If(String.IsNullOrWhiteSpace(oracle_url), &quot;http://testebs5.mj-group.com:8010/&quot;, oracle_url.TrimEnd(&quot;/&quot;c) + &quot;/&quot;)]</InArgument><InArgument x:TypeArguments="x:String" x:Key="bblc_url">[If(String.IsNullOrWhiteSpace(oracle_url), &quot;http://testebs5.mj-group.com:8010/&quot;, oracle_url.TrimEnd(&quot;/&quot;c) + &quot;/&quot;) + &quot;OA_HTML/RF.jsp?function_id=54720&quot;]</InArgument><InArgument x:TypeArguments="x:String" x:Key="cmlc_url">[If(String.IsNullOrWhiteSpace(oracle_url), &quot;http://testebs5.mj-group.com:8010/&quot;, oracle_url.TrimEnd(&quot;/&quot;c) + &quot;/&quot;) + &quot;OA_HTML/RF.jsp?function_id=54368&quot;]</InArgument><OutArgument x:TypeArguments="x:Boolean" x:Key="lc_ready">[lcReady]</OutArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile></Sequence></If.Then></If>
+      <ui:CommentOut DisplayName="Comment Out SCB Statement" sap:VirtualizedContainerService.HintSize="616,57" sap2010:WorkflowViewState.IdRef="CommentOut_110">
+        <ui:CommentOut.Body>
+          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="684,543" sap2010:WorkflowViewState.IdRef="Sequence_562">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence sap:VirtualizedContainerService.HintSize="650,483" sap2010:WorkflowViewState.IdRef="Sequence_561">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Detect_Bank - Invoke Workflow File (Detect_Bank.xaml)" sap:VirtualizedContainerService.HintSize="616,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_124" UnSafe="False" WorkflowFileName="1_Prepare_Data\Detect_Bank.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_ExcelFilePath">[CurrentFile.FullName]</InArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="out_BankName">[BankName]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:InvokeWorkflowFile>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_59" Message="[BankName]">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:LogMessage>
+              <ui:Continue sap:VirtualizedContainerService.HintSize="616,48" sap2010:WorkflowViewState.IdRef="Continue_49" />
+            </Sequence>
+          </Sequence>
+        </ui:CommentOut.Body>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:CommentOut>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Bank_Statement - Invoke Workflow File (Bank_Statement.xaml)" sap:VirtualizedContainerService.HintSize="616,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_123" UnSafe="False" WorkflowFileName="1_Prepare_Data\Bank_Statement.xaml">
         <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="statement_path">[CurrentFile.FullName]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="account_number" />
+          <InArgument x:TypeArguments="x:String" x:Key="account_currency" />
+          <OutArgument x:TypeArguments="x:String" x:Key="out_BankName">[BankName]</OutArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DataPreparation" />
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Advice_pdf - Invoke Workflow File (Advice_pdf.xaml)" sap:VirtualizedContainerService.HintSize="616,234" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="1_Prepare_Data\Advice_pdf.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="Trading_Partner" />
+          <InArgument x:TypeArguments="x:String" x:Key="filepath" />
+          <InArgument x:TypeArguments="x:String" x:Key="benifiecery" />
+          <InArgument x:TypeArguments="x:String" x:Key="ExpensesType" />
+          <InArgument x:TypeArguments="sd:DataTable" x:Key="Data_Processing" />
+          <InArgument x:TypeArguments="x:String" x:Key="statement_file">[CurrentFile.FullName]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="bankName">[BankName]</InArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile><If Condition="[Not Skip_Login]" DisplayName="Fresh Oracle login for the search steps (oracle_url; empty = SOP homepage), unless Skip_Login" sap2010:WorkflowViewState.IdRef="If_961"><If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_961"><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="login - Invoke Workflow File (login.xaml) on oracle_url" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_961" UnSafe="False" WorkflowFileName="Common\login.xaml"><ui:InvokeWorkflowFile.Arguments><OutArgument x:TypeArguments="x:Boolean" x:Key="isLogin" /><OutArgument x:TypeArguments="x:Boolean" x:Key="loginUIisPresent" /><InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument><InArgument x:TypeArguments="x:String" x:Key="pass">[user_password]</InArgument><InArgument x:TypeArguments="x:String" x:Key="start_url">[oracle_url]</InArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile></Sequence></If.Then></If>
+      <TryCatch DisplayName="Try Machinery_Loan_Invoice (an Oracle/UI failure is logged, Prepare goes on)" sap2010:WorkflowViewState.IdRef="TryCatch_PrepOra1"><TryCatch.Try><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Machinery_Loan_Invoice - Invoke Workflow File (Machinery_Loan_Invoice.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_902" UnSafe="False" WorkflowFileName="1_Prepare_Data\Machinery_Loan_Invoice.xaml">
+        <ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="x:String" x:Key="oracle_url">[oracle_url]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="bankName">[BankName]</InArgument>
           <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
           <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
           <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
           <OutArgument x:TypeArguments="x:Int32" x:Key="Loan_Found" />
           <OutArgument x:TypeArguments="x:Int32" x:Key="Loan_Missing" />
         </ui:InvokeWorkflowFile.Arguments>
-      </ui:InvokeWorkflowFile>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Machinery_Asset_Date - Invoke Workflow File (Machinery_Asset_Date.xaml)" sap:VirtualizedContainerService.HintSize="616,48" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_901" UnSafe="False" WorkflowFileName="1_Prepare_Data\Machinery_Asset_Date.xaml">
-        <ui:InvokeWorkflowFile.Arguments>
-          <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
-          <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
-          <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
-          <OutArgument x:TypeArguments="x:Int32" x:Key="Asset_Found" />
-          <OutArgument x:TypeArguments="x:Int32" x:Key="Asset_Missing" />
-        </ui:InvokeWorkflowFile.Arguments>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:InvokeWorkflowFile>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Payment_Invoice_Search - Invoke Workflow File (Payment_Invoice_Search.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_930" UnSafe="False" WorkflowFileName="1_Prepare_Data\Payment_Invoice_Search.xaml">
-        <ui:InvokeWorkflowFile.Arguments>
-          <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
-          <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
-          <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
-          <InArgument x:TypeArguments="x:String" x:Key="Expense_Site">["Bills Payable"]</InArgument>
-          <InArgument x:TypeArguments="x:String" x:Key="Partner_Query">[""]</InArgument>
-          <OutArgument x:TypeArguments="x:Int32" x:Key="Pay_Found" />
-          <OutArgument x:TypeArguments="x:Int32" x:Key="Pay_Missing" />
-        </ui:InvokeWorkflowFile.Arguments>
-      </ui:InvokeWorkflowFile>
-    </Sequence>
-  </Sequence>
+      </ui:InvokeWorkflowFile></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_PrepOra1"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exception" /></ActivityAction.Argument><ui:LogMessage DisplayName="Log Machinery_Loan_Invoice failure" sap2010:WorkflowViewState.IdRef="LogMessage_PrepOra1" Level="Error" Message="[&quot;Machinery_Loan_Invoice failed, Prepare continues (Loan Date stays empty for Machinery rows): &quot; &amp; exception.Message]" /></ActivityAction></Catch></TryCatch.Catches></TryCatch>
+      <TryCatch DisplayName="Try Machinery_Asset_Date (an Oracle/UI failure is logged, Prepare goes on)" sap2010:WorkflowViewState.IdRef="TryCatch_PrepOra2"><TryCatch.Try><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Machinery_Asset_Date - Invoke Workflow File (Machinery_Asset_Date.xaml)" sap:VirtualizedContainerService.HintSize="616,48" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_901" UnSafe="False" WorkflowFileName="1_Prepare_Data\Machinery_Asset_Date.xaml">
+        <ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="x:String" x:Key="oracle_url">[oracle_url]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
+          <OutArgument x:TypeArguments="x:Int32" x:Key="Asset_Found" />
+          <OutArgument x:TypeArguments="x:Int32" x:Key="Asset_Missing" />
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_PrepOra2"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exception" /></ActivityAction.Argument><ui:LogMessage DisplayName="Log Machinery_Asset_Date failure" sap2010:WorkflowViewState.IdRef="LogMessage_PrepOra2" Level="Error" Message="[&quot;Machinery_Asset_Date failed, Prepare continues (Asset Date stays empty for Machinery rows): &quot; &amp; exception.Message]" /></ActivityAction></Catch></TryCatch.Catches></TryCatch>
+      <TryCatch DisplayName="Try Oracle_Queries (an Oracle/UI failure is logged, Prepare goes on)" sap2010:WorkflowViewState.IdRef="TryCatch_PrepOra3"><TryCatch.Try><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Oracle_Queries - Invoke Workflow File (Oracle_Queries.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Oracle_Queries" UnSafe="False" WorkflowFileName="1_Prepare_Data\Oracle_Queries.xaml">
+        <ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="x:String" x:Key="oracle_url">[oracle_url]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="bankName">[BankName]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="Payment_Site">["Bills Payable"]</InArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_PrepOra3"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exception" /></ActivityAction.Argument><ui:LogMessage DisplayName="Log Oracle_Queries failure" sap2010:WorkflowViewState.IdRef="LogMessage_PrepOra3" Level="Error" Message="[&quot;Oracle_Queries failed, Prepare continues (Oracle query columns stay empty): &quot; &amp; exception.Message]" /></ActivityAction></Catch></TryCatch.Catches></TryCatch>
+    </Sequence>
+  </Sequence>
 </Activity>

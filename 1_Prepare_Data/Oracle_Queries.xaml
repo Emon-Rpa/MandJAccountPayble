@@ -1,0 +1,537 @@
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="Oracle_Queries" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="Input_File" Type="InArgument(x:String)" />
+    <x:Property Name="bankName" Type="InArgument(x:String)" />
+    <x:Property Name="user_name" Type="InArgument(x:String)" />
+    <x:Property Name="user_password" Type="InArgument(x:String)" />
+    <x:Property Name="Payment_Site" Type="InArgument(x:String)" />
+    <x:Property Name="oracle_url" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Payment_Invoice_Search_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Security</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Oracle_Queries - per unit, one switch: payment invoice, EUR invoice, GRN number and bank invoice on the one output sheet (best effort, never blocks)" sap:VirtualizedContainerService.HintSize="1490,1406" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="Sheet" />
+      <Variable x:TypeArguments="sd:DataTable" Name="Store_Table" />
+      <Variable x:TypeArguments="x:Int32" Name="Stored_Count" />
+      <Variable x:TypeArguments="sd:DataTable" Name="Rules_Table" />
+      <Variable x:TypeArguments="x:String" Default="CASH" Name="Out_Sheet" />
+      <Variable x:TypeArguments="x:String" Name="Lc_Suffix">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:String" Value="" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="scg:List(x:String)" Name="Plan" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="Units" />
+      <Variable x:TypeArguments="x:Boolean" Name="Wb_Open" />
+      <Variable x:TypeArguments="x:Boolean" Name="Java_Open" />
+      <Variable x:TypeArguments="x:Int32" Name="Found_Count" />
+      <Variable x:TypeArguments="x:Int32" Name="Missing_Count" />
+      <Variable x:TypeArguments="x:Int32" Name="Q_Row" />
+      <Variable x:TypeArguments="x:String" Name="Q_Kind" />
+      <Variable x:TypeArguments="x:String" Name="Q_Tp" />
+      <Variable x:TypeArguments="x:String" Name="Q_Site" />
+      <Variable x:TypeArguments="x:String" Name="Q_Cur" />
+      <Variable x:TypeArguments="x:String" Name="Q_Amt" />
+      <Variable x:TypeArguments="x:String" Name="Q_Lc" />
+      <Variable x:TypeArguments="x:Boolean" Name="Q_Skip_Grn" />
+      <Variable x:TypeArguments="x:String" Name="Q_Unit" />
+      <Variable x:TypeArguments="x:String" Name="R_Date" />
+      <Variable x:TypeArguments="x:String" Name="R_Num" />
+      <Variable x:TypeArguments="x:String" Name="R_Site" />
+      <Variable x:TypeArguments="x:String" Name="R_Grn" />
+      <Variable x:TypeArguments="x:String" Name="R_Note" />
+      <Variable x:TypeArguments="x:String" Name="R_Site_Name" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="Read LC_Suffix and Output_Sheet from the bank rules sheet" sap:VirtualizedContainerService.HintSize="450,201" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[Rules_Table]" DisplayName="Read the bank rules sheet" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="[If(String.IsNullOrWhiteSpace(bankName), &quot;SCB&quot;, bankName.Trim.ToUpper) + &quot;_Rules&quot;]" WorkbookPath="Excel\Cash_Management_Entry.xlsx" />
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="If tbl Is Nothing OrElse Not tbl.Columns.Contains(&quot;Key&quot;) Then Return&#xA;For Each r As System.Data.DataRow In tbl.Rows&#xA;    Dim k As String = r(&quot;Key&quot;).ToString.Trim&#xA;    If k = &quot;LC_Suffix&quot; Then sfx = r(&quot;Value&quot;).ToString.Trim&#xA;    If k = &quot;Output_Sheet&quot; AndAlso r(&quot;Value&quot;).ToString.Trim &lt;&gt; &quot;&quot; Then sh = r(&quot;Value&quot;).ToString.Trim&#xA;Next" DisplayName="Get LC_Suffix (SCB: -L) and Output_Sheet" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="tbl">[Rules_Table]</InArgument>
+              <InOutArgument x:TypeArguments="x:String" x:Key="sfx">[Lc_Suffix]</InOutArgument>
+              <InOutArgument x:TypeArguments="x:String" x:Key="sh">[Out_Sheet]</InOutArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <ui:LogMessage DisplayName="Log rules not read" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Oracle_Queries: rules sheet not read for bank '&quot; + bankName + &quot;' (no LC suffix, sheet CASH): &quot; + exception.Message]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[Sheet]" DisplayName="Read the output sheet" sap:VirtualizedContainerService.HintSize="450,227" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[Out_Sheet]" WorkbookPath="[Input_File]" />
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="plan = New System.Collections.Generic.List(Of String)&#xA;units = New System.Collections.Generic.List(Of String)&#xA;For Each c As String In New String() {&quot;Report&quot;, &quot;INVOICE_NO&quot;, &quot;GRN_NUMBER&quot;, &quot;Match_Invoice_No&quot;, &quot;EUR_INVOICE_NO&quot;, &quot;EUR_Supplier_Site_Name&quot;, &quot;EUR_Invoice_Status&quot;}&#xA;    If Not dt.Columns.Contains(c) Then dt.Columns.Add(c, GetType(String))&#xA;Next&#xA;If Not dt.Columns.Contains(&quot;Action&quot;) Then Return&#xA;Dim g As System.Func(Of System.Data.DataRow, String, String) = Function(rr As System.Data.DataRow, c As String) If(rr.Table.Columns.Contains(c), rr(c).ToString.Trim, &quot;&quot;)&#xA;Dim num As System.Func(Of String, String) = Function(s As String)&#xA;    Dim d As Decimal&#xA;    If Decimal.TryParse(s.Replace(&quot;,&quot;, &quot;&quot;).Trim, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, d) AndAlso d &gt; 0 Then Return d.ToString(&quot;0.00&quot;, System.Globalization.CultureInfo.InvariantCulture)&#xA;    Return &quot;&quot;&#xA;End Function&#xA;Dim t As String = ControlChars.Tab&#xA;For i As Integer = 0 To dt.Rows.Count - 1&#xA;    Dim r As System.Data.DataRow = dt.Rows(i)&#xA;    Dim act As String = g(r, &quot;Action&quot;).ToUpper&#xA;    If act = &quot;PAYMENT&quot; Then&#xA;        Dim pu As String = g(r, &quot;BATCH_NAME&quot;)&#xA;        Dim plc As String = g(r, &quot;LC_NUMBER&quot;)&#xA;        If plc &lt;&gt; &quot;&quot; AndAlso sfx &lt;&gt; &quot;&quot; AndAlso Not plc.ToUpper.EndsWith(sfx.ToUpper) Then plc = plc + sfx&#xA;        Dim pamt As String = num(g(r, &quot;AMOUNT&quot;))&#xA;        Dim pcur As String = g(r, &quot;CURRENCY&quot;).ToUpper&#xA;        If pcur = &quot;&quot; Then pcur = &quot;BDT&quot;&#xA;        If pu &lt;&gt; &quot;&quot; AndAlso plc &lt;&gt; &quot;&quot; AndAlso pamt &lt;&gt; &quot;&quot; Then&#xA;            plan.Add(String.Join(t, New String() {i.ToString, &quot;PAY&quot;, g(r, &quot;TRADING_PARTNER&quot;), paySite, pcur, pamt, plc, &quot;1&quot;, pu}))&#xA;            If Not units.Contains(pu) Then units.Add(pu)&#xA;        ElseIf plc = &quot;&quot; OrElse pamt = &quot;&quot; Then&#xA;            Dim nt As String = If(plc = &quot;&quot;, &quot;PAY search skipped: no LC number&quot;, &quot;PAY search skipped: no amount&quot;)&#xA;            Dim rep As String = g(r, &quot;Report&quot;)&#xA;            If Not rep.Contains(nt) Then r(&quot;Report&quot;) = If(rep = &quot;&quot;, nt, rep + &quot; | &quot; + nt)&#xA;        End If&#xA;        Continue For&#xA;    End If&#xA;    Dim isGrn As Boolean = (act = &quot;INVOICE_GRN&quot; OrElse act = &quot;INVOICE_MACHINERY&quot;)&#xA;    Dim isTt As Boolean = (act = &quot;INVOICE_TT&quot;)&#xA;    If Not (isGrn OrElse isTt) Then Continue For&#xA;    Dim u As String = g(r, &quot;BATCH_NAME&quot;)&#xA;    Dim lc As String = g(r, &quot;LC_NUMBER&quot;)&#xA;    If u = &quot;&quot; OrElse lc = &quot;&quot; Then Continue For&#xA;    Dim lcq As String = lc + sfx&#xA;    Dim eurAmt As String = num(g(r, &quot;EUR_Amount&quot;))&#xA;    Dim isEur As Boolean = (eurAmt &lt;&gt; &quot;&quot;)&#xA;    Dim cur As String = g(r, &quot;CURRENCY&quot;).ToUpper&#xA;    If cur = &quot;&quot; Then cur = &quot;USD&quot;&#xA;    Dim amt As String = num(g(r, &quot;REMITTED_AMOUNT&quot;))&#xA;    If amt = &quot;&quot; Then amt = num(g(r, &quot;AMOUNT&quot;))&#xA;    Dim n As Integer = plan.Count&#xA;    'EUR TT (user 2026-12-10): the robot creates the EUR prepayment invoice in the Invoice step, so only EUR GRN rows search it&#xA;    If isEur AndAlso isGrn AndAlso g(r, &quot;EUR_INVOICE_NO&quot;) = &quot;&quot; Then plan.Add(String.Join(t, New String() {i.ToString, &quot;EUR&quot;, g(r, &quot;SUPPLIER_SITE_NAME&quot;), &quot;&quot;, &quot;EUR&quot;, eurAmt, lcq, If(isGrn, &quot;0&quot;, &quot;1&quot;), u}))&#xA;    If isGrn AndAlso Not isEur AndAlso g(r, &quot;GRN_NUMBER&quot;) = &quot;&quot; AndAlso amt &lt;&gt; &quot;&quot; Then plan.Add(String.Join(t, New String() {i.ToString, &quot;GRN&quot;, g(r, &quot;SUPPLIER_SITE_NAME&quot;), &quot;&quot;, cur, amt, lcq, &quot;0&quot;, u}))&#xA;    If isGrn AndAlso Not isEur AndAlso g(r, &quot;Match_Invoice_No&quot;) = &quot;&quot; AndAlso amt &lt;&gt; &quot;&quot; Then plan.Add(String.Join(t, New String() {i.ToString, &quot;BANK&quot;, g(r, &quot;TRADING_PARTNER&quot;), g(r, &quot;EXPENSE_TYPE&quot;), cur, amt, lcq, &quot;1&quot;, u}))&#xA;    If plan.Count &gt; n AndAlso Not units.Contains(u) Then units.Add(u)&#xA;Next" DisplayName="Build the search plan (PAY / EUR / GRN / BANK) and the units" sap:VirtualizedContainerService.HintSize="450,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dt">[Sheet]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="sfx">[Lc_Suffix]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="paySite">[If(String.IsNullOrWhiteSpace(Payment_Site), "Bills Payable", Payment_Site)]</InArgument>
+        <OutArgument x:TypeArguments="scg:List(x:String)" x:Key="plan">[Plan]</OutArgument>
+        <OutArgument x:TypeArguments="scg:List(x:String)" x:Key="units">[Units]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <TryCatch DisplayName="Read the Oracle store (Local_Store.xlsx sheet ORACLE)">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try">
+          <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[Store_Table]" DisplayName="Read Local_Store ORACLE" SheetName="ORACLE" WorkbookPath="Excel\Local_Store.xlsx" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch">
+              <ui:LogMessage DisplayName="Log no store" Level="Warn" Message="[&quot;Oracle_Queries: Oracle store not read (every search goes to Oracle): &quot; + exception.Message]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="kept = New System.Collections.Generic.List(Of String)&#xA;us = New System.Collections.Generic.List(Of String)&#xA;used = 0&#xA;Dim idx As New System.Collections.Generic.Dictionary(Of String, System.Data.DataRow)&#xA;If store IsNot Nothing AndAlso store.Columns.Contains(&quot;Key&quot;) Then&#xA;    For Each sr As System.Data.DataRow In store.Rows&#xA;        Dim k As String = sr(&quot;Key&quot;).ToString.Trim.ToUpper&#xA;        If k &lt;&gt; &quot;&quot; AndAlso sr(&quot;Invoice_Num&quot;).ToString.Trim &lt;&gt; &quot;&quot; Then idx(k) = sr&#xA;    Next&#xA;End If&#xA;For Each q As String In plan&#xA;    Dim p As String() = q.Split(ControlChars.Tab)&#xA;    Dim key As String = (p(1) + &quot;|&quot; + p(2).ToUpper + &quot;|&quot; + p(3).ToUpper + &quot;|&quot; + p(4).ToUpper + &quot;|&quot; + p(5) + &quot;|&quot; + p(6).ToUpper).ToUpper&#xA;    If useStore AndAlso idx.ContainsKey(key) Then&#xA;        Dim sr As System.Data.DataRow = idx(key)&#xA;        Dim r As System.Data.DataRow = dt.Rows(CInt(p(0)))&#xA;        Dim num As String = sr(&quot;Invoice_Num&quot;).ToString.Trim&#xA;        Dim grn As String = sr(&quot;GRN&quot;).ToString.Trim&#xA;        Select Case p(1)&#xA;            Case &quot;EUR&quot;&#xA;                r(&quot;EUR_INVOICE_NO&quot;) = num&#xA;                r(&quot;EUR_Supplier_Site_Name&quot;) = sr(&quot;Supplier_Site&quot;).ToString.Trim&#xA;                r(&quot;EUR_Invoice_Status&quot;) = &quot;Found (stored)&quot;&#xA;                If p(7) = &quot;0&quot; AndAlso grn &lt;&gt; &quot;&quot; AndAlso r(&quot;GRN_NUMBER&quot;).ToString.Trim = &quot;&quot; Then r(&quot;GRN_NUMBER&quot;) = grn&#xA;            Case &quot;GRN&quot;&#xA;                If grn &lt;&gt; &quot;&quot; Then r(&quot;GRN_NUMBER&quot;) = grn&#xA;            Case &quot;BANK&quot;&#xA;                r(&quot;Match_Invoice_No&quot;) = num&#xA;            Case &quot;PAY&quot;&#xA;                r(&quot;INVOICE_NO&quot;) = num&#xA;        End Select&#xA;        used = used + 1&#xA;    Else&#xA;        kept.Add(q)&#xA;        If Not us.Contains(p(8)) Then us.Add(p(8))&#xA;    End If&#xA;Next" DisplayName="Use stored results; only the rest goes to Oracle (units recomputed)">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dt">[Sheet]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="store">[Store_Table]</InArgument>
+        <InArgument x:TypeArguments="scg:List(x:String)" x:Key="plan">[Plan]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="useStore">True</InArgument>
+        <OutArgument x:TypeArguments="scg:List(x:String)" x:Key="kept">[Plan]</OutArgument>
+        <OutArgument x:TypeArguments="scg:List(x:String)" x:Key="us">[Units]</OutArgument>
+        <OutArgument x:TypeArguments="x:Int32" x:Key="used">[Stored_Count]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log plan" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Oracle_Queries: bank &quot; + bankName + &quot;, LC suffix '&quot; + Lc_Suffix + &quot;', sheet &quot; + Out_Sheet + &quot;, from store: &quot; + Stored_Count.ToString + &quot;, Oracle searches: &quot; + Plan.Count.ToString + &quot;, units: &quot; + String.Join(&quot;,&quot;, Units)]" />
+    <If Condition="[Plan.Count &gt; 0]" DisplayName="If there is anything to search" sap:VirtualizedContainerService.HintSize="450,211" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_17">
+          <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each unit" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[Units]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:String" Name="unit" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                  <TryCatch DisplayName="Try unit" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+                    <TryCatch.Try>
+                      <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                        <ui:LogMessage DisplayName="Log unit" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Oracle_Queries: unit &quot; + unit]" />
+                        <ui:UiElementExists DisplayName="Element Exists Invoice Workbench for this unit" Exists="[Wb_Open]" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+                          <ui:UiElementExists.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="16c886f8-a703-4633-8560-1d2d7fae4e78" Selector="[&quot;&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench (&quot; + unit + &quot;* Payable Invoice)*' role='internal frame' /&gt;&quot;]" TimeoutMS="3000">
+                              <ui:Target.WaitForReady>
+                                <InArgument x:TypeArguments="ui:WaitForReady" />
+                              </ui:Target.WaitForReady>
+                            </ui:Target>
+                          </ui:UiElementExists.Target>
+                        </ui:UiElementExists>
+                        <ui:UiElementExists DisplayName="Element Exists Oracle Applications (Java already open?)" Exists="[Java_Open]" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+                          <ui:UiElementExists.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e3f51d9b-9ab8-4fcd-9b2e-54e08ff11304" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" TimeoutMS="3000">
+                              <ui:Target.WaitForReady>
+                                <InArgument x:TypeArguments="ui:WaitForReady" />
+                              </ui:Target.WaitForReady>
+                            </ui:Target>
+                          </ui:UiElementExists.Target>
+                        </ui:UiElementExists>
+                        <If Condition="[Not Wb_Open AndAlso Java_Open]" DisplayName="If Oracle is open but on another unit: Switch Responsibility (no new login)" sap2010:WorkflowViewState.IdRef="If_2">
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                              <TryCatch DisplayName="Try Switch Responsibility" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                                <TryCatch.Try>
+                                  <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                                    <ui:LogMessage DisplayName="Log switch" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Oracle_Queries: Switch Responsibility to &quot; + unit]" />
+                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Oracle_Apply_4_Open_Unit - Invoke Workflow File (Switch Responsibility + Invoices)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="6_Apply\Oracle_Apply_4_Open_Unit.xaml">
+                                      <ui:InvokeWorkflowFile.Arguments>
+                                        <InArgument x:TypeArguments="x:String" x:Key="Unit">[unit]</InArgument>
+                                      </ui:InvokeWorkflowFile.Arguments>
+                                    </ui:InvokeWorkflowFile>
+                                    <ui:UiElementExists DisplayName="Wait for Invoice Workbench after the switch (up to 60 s)" Exists="[Wb_Open]" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
+                                      <ui:UiElementExists.Target>
+                                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e49c7e9d-90cf-4805-8808-56ec4fe789d6" Selector="[&quot;&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench (&quot; + unit + &quot;* Payable Invoice)*' role='internal frame' /&gt;&quot;]" TimeoutMS="60000">
+                                          <ui:Target.WaitForReady>
+                                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                                          </ui:Target.WaitForReady>
+                                        </ui:Target>
+                                      </ui:UiElementExists.Target>
+                                    </ui:UiElementExists>
+                                  </Sequence>
+                                </TryCatch.Try>
+                                <TryCatch.Catches>
+                                  <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                                    <ActivityAction x:TypeArguments="s:Exception">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                                        <ui:LogMessage DisplayName="Log switch failed" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Warn" Message="[&quot;Oracle_Queries: Switch Responsibility to &quot; + unit + &quot; failed, falling back to a new login: &quot; + exception.Message]" />
+                                        <Assign DisplayName="Wb_Open = False" sap2010:WorkflowViewState.IdRef="Assign_1">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Boolean">[Wb_Open]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </Catch>
+                                </TryCatch.Catches>
+                              </TryCatch>
+                            </Sequence>
+                          </If.Then>
+                        </If>
+                        <If Condition="[Not Wb_Open]" DisplayName="Fallback - still no workbench (Java closed or switch failed): login + OpenJava_Invoice" sap2010:WorkflowViewState.IdRef="If_4">
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                              <ui:KillProcess Process="{x:Null}" AppliesTo="All" ContinueOnError="True" DisplayName="Kill jp2launcher.exe" sap2010:WorkflowViewState.IdRef="KillProcess_1" ProcessName="jp2launcher.exe" />
+                              <ui:KillProcess Process="{x:Null}" AppliesTo="All" ContinueOnError="True" DisplayName="Kill waterfox.exe" sap2010:WorkflowViewState.IdRef="KillProcess_2" ProcessName="waterfox.exe" />
+                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="login - Invoke Workflow File (login.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Common\login.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <OutArgument x:TypeArguments="x:Boolean" x:Key="isLogin" />
+                                  <OutArgument x:TypeArguments="x:Boolean" x:Key="loginUIisPresent" />
+                                  <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="pass">[user_password]</InArgument><InArgument x:TypeArguments="x:String" x:Key="start_url">[oracle_url]</InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="OpenJava_Invoice - Invoke Workflow File (OpenJava_Invoice.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="2_Invoice\OpenJava_Invoice.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="x:String" x:Key="UNIT">[unit]</InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="True" DisplayName="WARNINGBOX - Invoke Workflow File (WARNINGBOX.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Common\WARNINGBOX.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                              <ui:UiElementExists DisplayName="Wait for Invoice Workbench (up to 3 min)" Exists="[Wb_Open]" sap2010:WorkflowViewState.IdRef="UiElementExists_4">
+                                <ui:UiElementExists.Target>
+                                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5296187e-4ef2-4f10-95bc-12c7a0b8c93d" Selector="[&quot;&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench (&quot; + unit + &quot;* Payable Invoice)*' role='internal frame' /&gt;&quot;]" TimeoutMS="180000">
+                                    <ui:Target.WaitForReady>
+                                      <InArgument x:TypeArguments="ui:WaitForReady" />
+                                    </ui:Target.WaitForReady>
+                                  </ui:Target>
+                                </ui:UiElementExists.Target>
+                              </ui:UiElementExists>
+                              <If Condition="[Not Wb_Open]" DisplayName="If it did not open" sap2010:WorkflowViewState.IdRef="If_3">
+                                <If.Then>
+                                  <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                    <Throw DisplayName="Throw workbench not open" Exception="[New System.Exception(&quot;Invoice Workbench did not open for unit &quot; + unit)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                                  </Sequence>
+                                </If.Then>
+                              </If>
+                            </Sequence>
+                          </If.Then>
+                        </If>
+                        <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each search in the plan" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[Plan]">
+                          <ui:ForEach.Body>
+                            <ActivityAction x:TypeArguments="x:String">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:String" Name="q" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim p As String() = s.Split(ControlChars.Tab)&#xA;ri = CInt(p(0))&#xA;kind = p(1)&#xA;tp = p(2)&#xA;site = p(3)&#xA;cur = p(4)&#xA;amt = p(5)&#xA;lc = p(6)&#xA;skipGrn = (p(7) = &quot;1&quot;)&#xA;un = p(8)" DisplayName="Unpack the search" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+                                  <ui:InvokeCode.Arguments>
+                                    <InArgument x:TypeArguments="x:String" x:Key="s">[q]</InArgument>
+                                    <OutArgument x:TypeArguments="x:Int32" x:Key="ri">[Q_Row]</OutArgument>
+                                    <OutArgument x:TypeArguments="x:String" x:Key="kind">[Q_Kind]</OutArgument>
+                                    <OutArgument x:TypeArguments="x:String" x:Key="tp">[Q_Tp]</OutArgument>
+                                    <OutArgument x:TypeArguments="x:String" x:Key="site">[Q_Site]</OutArgument>
+                                    <OutArgument x:TypeArguments="x:String" x:Key="cur">[Q_Cur]</OutArgument>
+                                    <OutArgument x:TypeArguments="x:String" x:Key="amt">[Q_Amt]</OutArgument>
+                                    <OutArgument x:TypeArguments="x:String" x:Key="lc">[Q_Lc]</OutArgument>
+                                    <OutArgument x:TypeArguments="x:Boolean" x:Key="skipGrn">[Q_Skip_Grn]</OutArgument>
+                                    <OutArgument x:TypeArguments="x:String" x:Key="un">[Q_Unit]</OutArgument>
+                                  </ui:InvokeCode.Arguments>
+                                </ui:InvokeCode>
+                                <If Condition="[Q_Unit = unit]" DisplayName="If the search is in this unit" sap2010:WorkflowViewState.IdRef="If_6">
+                                  <If.Then>
+                                    <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                      <TryCatch DisplayName="Try search" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                                        <TryCatch.Try>
+                                          <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                            <ui:LogMessage DisplayName="Log search" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Oracle_Queries: &quot; + Q_Kind + &quot; | &quot; + Q_Tp + &quot; | site '&quot; + Q_Site + &quot;' | &quot; + Q_Cur + &quot; &quot; + Q_Amt + &quot; | LC &quot; + Q_Lc]" />
+                                            <Assign DisplayName="Clear R_Site_Name" sap2010:WorkflowViewState.IdRef="Assign_2">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[R_Site_Name]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign DisplayName="Clear R_Num" sap2010:WorkflowViewState.IdRef="Assign_3">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[R_Num]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Oracle_Invoice_Loan_Date (search)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="1_Prepare_Data\Oracle_Invoice_Loan_Date.xaml">
+                                              <ui:InvokeWorkflowFile.Arguments>
+                                                <InArgument x:TypeArguments="x:String" x:Key="LC_Number">[Q_Lc]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="Supplier_Site">[Q_Tp]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="Site_Query">[Q_Site]</InArgument>
+                                                <InArgument x:TypeArguments="x:Boolean" x:Key="Skip_Grn">[Q_Skip_Grn]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="Amount">[Q_Amt]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="Currency">[Q_Cur]</InArgument>
+                                                <OutArgument x:TypeArguments="x:String" x:Key="Loan_Date">[R_Date]</OutArgument>
+                                                <OutArgument x:TypeArguments="x:String" x:Key="Invoice_Num">[R_Num]</OutArgument>
+                                                <OutArgument x:TypeArguments="x:String" x:Key="Found_Site">[R_Site]</OutArgument>
+                                                <OutArgument x:TypeArguments="x:String" x:Key="GRN_Number">[R_Grn]</OutArgument>
+                                                <OutArgument x:TypeArguments="x:String" x:Key="Match_Count_Note">[R_Note]</OutArgument>
+                                                <OutArgument x:TypeArguments="x:String" x:Key="Supplier_Site_Name">[R_Site_Name]</OutArgument>
+                                              </ui:InvokeWorkflowFile.Arguments>
+                                            </ui:InvokeWorkflowFile>
+                                            <If Condition="[String.IsNullOrWhiteSpace(R_Num)]" DisplayName="If nothing found: wait and search once more" sap2010:WorkflowViewState.IdRef="If_5">
+                                              <If.Then>
+                                                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                                  <Delay DisplayName="Wait 2 s" Duration="00:00:02" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Oracle_Invoice_Loan_Date (retry)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="1_Prepare_Data\Oracle_Invoice_Loan_Date.xaml">
+                                                    <ui:InvokeWorkflowFile.Arguments>
+                                                      <InArgument x:TypeArguments="x:String" x:Key="LC_Number">[Q_Lc]</InArgument>
+                                                      <InArgument x:TypeArguments="x:String" x:Key="Supplier_Site">[Q_Tp]</InArgument>
+                                                      <InArgument x:TypeArguments="x:String" x:Key="Site_Query">[Q_Site]</InArgument>
+                                                      <InArgument x:TypeArguments="x:Boolean" x:Key="Skip_Grn">[Q_Skip_Grn]</InArgument>
+                                                      <InArgument x:TypeArguments="x:String" x:Key="Amount">[Q_Amt]</InArgument>
+                                                      <InArgument x:TypeArguments="x:String" x:Key="Currency">[Q_Cur]</InArgument>
+                                                      <OutArgument x:TypeArguments="x:String" x:Key="Loan_Date">[R_Date]</OutArgument>
+                                                      <OutArgument x:TypeArguments="x:String" x:Key="Invoice_Num">[R_Num]</OutArgument>
+                                                      <OutArgument x:TypeArguments="x:String" x:Key="Found_Site">[R_Site]</OutArgument>
+                                                      <OutArgument x:TypeArguments="x:String" x:Key="GRN_Number">[R_Grn]</OutArgument>
+                                                      <OutArgument x:TypeArguments="x:String" x:Key="Match_Count_Note">[R_Note]</OutArgument>
+                                                      <OutArgument x:TypeArguments="x:String" x:Key="Supplier_Site_Name">[R_Site_Name]</OutArgument>
+                                                    </ui:InvokeWorkflowFile.Arguments>
+                                                  </ui:InvokeWorkflowFile>
+                                                </Sequence>
+                                              </If.Then>
+                                            </If>
+                                            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim r As System.Data.DataRow = dt.Rows(ri)&#xA;Dim note As System.Action(Of String) = Sub(nt As String)&#xA;    Dim rep As String = r(&quot;Report&quot;).ToString.Trim&#xA;    If Not rep.Contains(nt) Then r(&quot;Report&quot;) = If(rep = &quot;&quot;, nt, rep + &quot; | &quot; + nt)&#xA;End Sub&#xA;Dim what As String = &quot; (&quot; + tp + If(site = &quot;&quot;, &quot;&quot;, &quot;, &quot; + site) + &quot;, &quot; + cur + &quot; &quot; + amt + &quot;, LC &quot; + lc + &quot;)&quot;&#xA;num = num.Trim : grn = grn.Trim : fsite = fsite.Trim : cnt = cnt.Trim&#xA;If num = &quot;&quot; Then&#xA;    miss = miss + 1&#xA;    If kind = &quot;EUR&quot; Then r(&quot;EUR_Invoice_Status&quot;) = &quot;EUR invoice not found&quot;&#xA;    note(kind + &quot; search: not found&quot; + what)&#xA;    Return&#xA;End If&#xA;ok = ok + 1&#xA;If cnt &lt;&gt; &quot;&quot; Then note(kind + &quot; search: &quot; + cnt)&#xA;If store IsNot Nothing AndAlso store.Columns.Contains(&quot;Key&quot;) Then&#xA;    Dim sr As System.Data.DataRow = store.NewRow()&#xA;    sr(&quot;Key&quot;) = (kind + &quot;|&quot; + tp.ToUpper + &quot;|&quot; + site.ToUpper + &quot;|&quot; + cur.ToUpper + &quot;|&quot; + amt + &quot;|&quot; + lc.ToUpper).ToUpper&#xA;    sr(&quot;Kind&quot;) = kind : sr(&quot;Trading_Partner&quot;) = tp : sr(&quot;Site&quot;) = site : sr(&quot;Currency&quot;) = cur : sr(&quot;Amount&quot;) = amt : sr(&quot;LC&quot;) = lc&#xA;    sr(&quot;Invoice_Num&quot;) = num : sr(&quot;Supplier_Site&quot;) = fsite : sr(&quot;GRN&quot;) = grn : sr(&quot;Saved_On&quot;) = DateTime.Now.ToString(&quot;yyyy-MM-dd&quot;)&#xA;    store.Rows.Add(sr)&#xA;End If&#xA;Select Case kind&#xA;    Case &quot;EUR&quot;&#xA;        r(&quot;EUR_INVOICE_NO&quot;) = num&#xA;        r(&quot;EUR_Supplier_Site_Name&quot;) = fsite&#xA;        r(&quot;EUR_Invoice_Status&quot;) = (&quot;Found &quot; + cnt).Trim&#xA;        If Not skipGrn Then&#xA;            If grn &lt;&gt; &quot;&quot; Then&#xA;                If r(&quot;GRN_NUMBER&quot;).ToString.Trim = &quot;&quot; Then r(&quot;GRN_NUMBER&quot;) = grn&#xA;            Else&#xA;                note(&quot;EUR invoice &quot; + num + &quot; has no receipt (GRN) number&quot;)&#xA;            End If&#xA;        End If&#xA;    Case &quot;GRN&quot;&#xA;        If grn &lt;&gt; &quot;&quot; Then&#xA;            r(&quot;GRN_NUMBER&quot;) = grn&#xA;        Else&#xA;            note(&quot;GRN search: invoice &quot; + num + &quot; found but no receipt (GRN) number&quot;)&#xA;        End If&#xA;    Case &quot;BANK&quot;&#xA;        r(&quot;Match_Invoice_No&quot;) = num&#xA;    Case &quot;PAY&quot;&#xA;        r(&quot;INVOICE_NO&quot;) = num&#xA;End Select" DisplayName="Write the result to the row (miss: note in Report)" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
+                                              <ui:InvokeCode.Arguments>
+                                                <InArgument x:TypeArguments="sd:DataTable" x:Key="dt">[Sheet]</InArgument>
+                                                <InArgument x:TypeArguments="x:Int32" x:Key="ri">[Q_Row]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="kind">[Q_Kind]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="tp">[Q_Tp]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="site">[Q_Site]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="cur">[Q_Cur]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="amt">[Q_Amt]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="lc">[Q_Lc]</InArgument>
+                                                <InArgument x:TypeArguments="x:Boolean" x:Key="skipGrn">[Q_Skip_Grn]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="num">[If(R_Num, "")]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="grn">[If(R_Grn, "")]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="fsite">[If(R_Site_Name, "")]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="cnt">[If(R_Note, "")]</InArgument>
+                                                <InOutArgument x:TypeArguments="x:Int32" x:Key="ok">[Found_Count]</InOutArgument>
+                                                <InOutArgument x:TypeArguments="x:Int32" x:Key="miss">[Missing_Count]</InOutArgument>
+                                                <InArgument x:TypeArguments="sd:DataTable" x:Key="store">[Store_Table]</InArgument>
+                                              </ui:InvokeCode.Arguments>
+                                            </ui:InvokeCode>
+                                          </Sequence>
+                                        </TryCatch.Try>
+                                        <TryCatch.Catches>
+                                          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                                            <ActivityAction x:TypeArguments="s:Exception">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                              </ActivityAction.Argument>
+                                              <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                                <ui:LogMessage DisplayName="Log search error" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Warn" Message="[&quot;Oracle_Queries: &quot; + Q_Kind + &quot; search failed for LC &quot; + Q_Lc + &quot;: &quot; + exception.Message]" />
+                                                <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim r As System.Data.DataRow = dt.Rows(ri)&#xA;Dim rep As String = r(&quot;Report&quot;).ToString.Trim&#xA;If Not rep.Contains(nt) Then r(&quot;Report&quot;) = If(rep = &quot;&quot;, nt, rep + &quot; | &quot; + nt)&#xA;miss = miss + 1" DisplayName="Note search error" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
+                                                  <ui:InvokeCode.Arguments>
+                                                    <InArgument x:TypeArguments="sd:DataTable" x:Key="dt">[Sheet]</InArgument>
+                                                    <InArgument x:TypeArguments="x:Int32" x:Key="ri">[Q_Row]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="nt">[Q_Kind + " search error: " + exception.Message]</InArgument>
+                                                    <InOutArgument x:TypeArguments="x:Int32" x:Key="miss">[Missing_Count]</InOutArgument>
+                                                  </ui:InvokeCode.Arguments>
+                                                </ui:InvokeCode>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </Catch>
+                                        </TryCatch.Catches>
+                                      </TryCatch>
+                                    </Sequence>
+                                  </If.Then>
+                                </If>
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:ForEach.Body>
+                        </ui:ForEach>
+                      </Sequence>
+                    </TryCatch.Try>
+                    <TryCatch.Catches>
+                      <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+                        <ActivityAction x:TypeArguments="s:Exception">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                            <ui:LogMessage DisplayName="Log unit error" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Warn" Message="[&quot;Oracle_Queries: unit &quot; + unit + &quot; skipped: &quot; + exception.Message]" />
+                            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim t As String = ControlChars.Tab&#xA;For Each s As String In plan&#xA;    Dim p As String() = s.Split(ControlChars.Tab)&#xA;    If p(8) &lt;&gt; un Then Continue For&#xA;    Dim r As System.Data.DataRow = dt.Rows(CInt(p(0)))&#xA;    Dim rep As String = r(&quot;Report&quot;).ToString.Trim&#xA;    If Not rep.Contains(nt) Then r(&quot;Report&quot;) = If(rep = &quot;&quot;, nt, rep + &quot; | &quot; + nt)&#xA;Next" DisplayName="Note unit error on its rows" sap2010:WorkflowViewState.IdRef="InvokeCode_6">
+                              <ui:InvokeCode.Arguments>
+                                <InArgument x:TypeArguments="sd:DataTable" x:Key="dt">[Sheet]</InArgument>
+                                <InArgument x:TypeArguments="scg:List(x:String)" x:Key="plan">[Plan]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="un">[unit]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="nt">["Oracle search error (unit " + unit + "): " + exception.Message]</InArgument>
+                              </ui:InvokeCode.Arguments>
+                            </ui:InvokeCode>
+                          </Sequence>
+                        </ActivityAction>
+                      </Catch>
+                    </TryCatch.Catches>
+                  </TryCatch>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+          <ui:KillProcess Process="{x:Null}" AppliesTo="All" ContinueOnError="True" DisplayName="Kill jp2launcher.exe" sap2010:WorkflowViewState.IdRef="KillProcess_3" ProcessName="jp2launcher.exe" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_18" />
+      </If.Else>
+    </If>
+    <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[Sheet]" DisplayName="Write the output sheet" SheetName="[Out_Sheet]" WorkbookPath="[Input_File]" />
+    <If Condition="[Store_Table IsNot Nothing]" DisplayName="Save the Oracle store">
+      <If.Then>
+        <Sequence DisplayName="Then">
+          <TryCatch DisplayName="Try save store">
+            <TryCatch.Try>
+              <Sequence DisplayName="Try">
+                <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[Store_Table]" DisplayName="Write Local_Store ORACLE" SheetName="ORACLE" WorkbookPath="Excel\Local_Store.xlsx" />
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Catch">
+                    <ui:LogMessage DisplayName="Log store not saved" Level="Warn" Message="[&quot;Oracle_Queries: Oracle store not saved: &quot; + exception.Message]" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:LogMessage DisplayName="Log result" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Oracle_Queries: found &quot; + Found_Count.ToString + &quot;, not found / error &quot; + Missing_Count.ToString]" />
+  </Sequence>
+</Activity>

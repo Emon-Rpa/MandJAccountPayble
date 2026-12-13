@@ -1,43 +1,49 @@
-# UiPath Studio local/generated state
-.local/
-.screenshots/
-*.nupkg
-.storage/
+# Allow-list: ignore everything, then keep only the final project.
+/*
 
-# Autosaved copies
+# Project definition
+!/.gitignore
+!/project.json
+!/project.uiproj
+!/entry-points.json
+!/Main.xaml
+
+# Studio project metadata and Object Repository
+!/.objects/
+!/.project/
+!/.settings/
+!/.tmh/
+!/.entities/
+!/.templates/
+
+# Workflow divisions
+!/Common/
+!/1_Prepare_Data/
+!/2_Invoice/
+!/3_Payment/
+!/4_Clear/
+!/5_JV/
+!/6_Apply/
+!/7_Reconciliation/
+
+# Config workbooks the robot reads
+!/Excel/
+/Excel/*
+!/Excel/Bank_Maps.xlsx
+!/Excel/Cash_Management_Entry.xlsx
+!/Excel/Recon_Config.xlsx
+!/Excel/Local_Store.xlsx
+
+# Apply supplier map (read by 6_Apply)
+!/Apply_File/
+/Apply_File/*
+!/Apply_File/LC_Supplier_Map.tsv
+
+# Inside kept folders: scratch, autosave, temp, logs
+_scratch_*.xaml
 *(Autosaved)
 *(Autosaved)/
-
-# Java crash/replay logs
-hs_err_pid*.log
-replay_pid*.log
-
-# Execution logs
-*.log
-Logs/
-.logs/
-
-# OS / editor
-Thumbs.db
-Desktop.ini
-.DS_Store
-.vs/
-.vscode/
-*.swp
-*.tmp
 ~$*
-~
-
-# Runtime input/output (real bank data, downloaded advices)
-pdf/
-statements/
-Account Payable.pdf
-
-# Office lock files and editor temp copies
-Excel/~$*
 ~*.xaml
-
-# Task capture and Postman
-tASKcAPTURE/
-postman/
-.postman/
+*.tmp
+*.log

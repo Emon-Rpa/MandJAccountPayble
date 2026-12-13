@@ -1,688 +1,974 @@
-﻿<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <TextExpression.NamespacesForImplementation>
-    <sco:Collection x:TypeArguments="x:String">
-      <x:String>System.Activities</x:String>
-      <x:String>System.Activities.Statements</x:String>
-      <x:String>System.Activities.Expressions</x:String>
-      <x:String>System.Activities.Validation</x:String>
-      <x:String>System.Activities.XamlIntegration</x:String>
-      <x:String>Microsoft.VisualBasic</x:String>
-      <x:String>Microsoft.VisualBasic.Activities</x:String>
-      <x:String>System</x:String>
-      <x:String>System.Collections</x:String>
-      <x:String>System.Collections.Generic</x:String>
-      <x:String>System.Collections.ObjectModel</x:String>
-      <x:String>System.Data</x:String>
-      <x:String>System.Diagnostics</x:String>
-      <x:String>System.Drawing</x:String>
-      <x:String>System.IO</x:String>
-      <x:String>System.Linq</x:String>
-      <x:String>System.Net.Mail</x:String>
-      <x:String>System.Xml</x:String>
-      <x:String>System.Xml.Linq</x:String>
-      <x:String>UiPath.Core</x:String>
-      <x:String>UiPath.Core.Activities</x:String>
-      <x:String>System.Windows.Markup</x:String>
-      <x:String>GlobalVariablesNamespace</x:String>
-      <x:String>GlobalConstantsNamespace</x:String>
-      <x:String>System.Runtime.Serialization</x:String>
-      <x:String>UiPath.UIAutomationNext.Enums</x:String>
-      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
-      <x:String>UiPath.UIAutomationNext.Models</x:String>
-      <x:String>UiPath.UIAutomationNext.Activities</x:String>
-      <x:String>UiPath.Shared.Activities</x:String>
-      <x:String>UiPath.Platform.ObjectLibrary</x:String>
-      <x:String>UiPath.Platform.SyncObjects</x:String>
-      <x:String>System.Security</x:String>
-      <x:String>System.ComponentModel</x:String>
-      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
-      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
-      <x:String>System.Linq.Expressions</x:String>
-      <x:String>UiPath.Activities.System.Text</x:String>
-      <x:String>System.Reflection</x:String>
-      <x:String>RSalamow.Pdf</x:String>
-      <x:String>System.Xml.Serialization</x:String>
-      <x:String>UiPath.Excel.Activities</x:String>
-      <x:String>UiPath.Excel</x:String>
-      <x:String>UiPath.Platform.ResourceHandling</x:String>
-      <x:String>UiPath.DataTableUtilities</x:String>
-      <x:String>System.Activities.Runtime.Collections</x:String>
-      <x:String>System.Numerics</x:String>
-      <x:String>UiPath.Shared.Activities.Business</x:String>
-      <x:String>UiPath.Platform</x:String>
-      <x:String>System.Text.RegularExpressions</x:String>
-      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
-      <x:String>System.Globalization</x:String>
-      <x:String>UiPath.Persistence.Activities.Model.TaskTimer</x:String>
-      <x:String>UiPath.Persistence.Activities.Model.Task</x:String>
-      <x:String>UiPath.Persistence.Activities.Tasks</x:String>
-      <x:String>UiPath.Persistence.Activities.FormTask</x:String>
-      <x:String>UiPath.Persistence.Activities.BaseTask</x:String>
-      <x:String>UiPath.Persistence.Activities</x:String>
-      <x:String>UiPath.Studio.Forms.Runtime</x:String>
-      <x:String>UiPath.Forms.Activities</x:String>
-      <x:String>UiPath.Platform.GlobalVariables</x:String>
-      <x:String>UiPath.Forms.Activities.Base</x:String>
-      <x:String>Newtonsoft.Json.Linq</x:String>
-      <x:String>Newtonsoft.Json</x:String>
-      <x:String>System.Dynamic</x:String>
-      <x:String>System.Collections.Specialized</x:String>
-      <x:String>Newtonsoft.Json.Linq</x:String>
-      <x:String>Newtonsoft.Json</x:String>
-      <x:String>System.Dynamic</x:String>
-      <x:String>System.Collections.Specialized</x:String>
-      <x:String>UiPath.Shared.Telemetry</x:String>
-    </sco:Collection>
-  </TextExpression.NamespacesForImplementation>
-  <TextExpression.ReferencesForImplementation>
-    <sco:Collection x:TypeArguments="AssemblyReference">
-      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
-      <AssemblyReference>mscorlib</AssemblyReference>
-      <AssemblyReference>PresentationCore</AssemblyReference>
-      <AssemblyReference>PresentationFramework</AssemblyReference>
-      <AssemblyReference>System</AssemblyReference>
-      <AssemblyReference>System.Activities</AssemblyReference>
-      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
-      <AssemblyReference>System.Core</AssemblyReference>
-      <AssemblyReference>System.Data</AssemblyReference>
-      <AssemblyReference>System.Data.Common</AssemblyReference>
-      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
-      <AssemblyReference>System.Drawing</AssemblyReference>
-      <AssemblyReference>System.Drawing.Common</AssemblyReference>
-      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
-      <AssemblyReference>System.Linq</AssemblyReference>
-      <AssemblyReference>System.Net.Mail</AssemblyReference>
-      <AssemblyReference>System.ObjectModel</AssemblyReference>
-      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
-      <AssemblyReference>System.Xaml</AssemblyReference>
-      <AssemblyReference>System.Xml</AssemblyReference>
-      <AssemblyReference>System.Xml.Linq</AssemblyReference>
-      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
-      <AssemblyReference>WindowsBase</AssemblyReference>
-      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
-      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
-      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
-      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
-      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
-      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
-      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
-      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Platform</AssemblyReference>
-      <AssemblyReference>System.Security.Permissions</AssemblyReference>
-      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
-      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
-      <AssemblyReference>System.ComponentModel</AssemblyReference>
-      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
-      <AssemblyReference>System.Console</AssemblyReference>
-      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
-      <AssemblyReference>System.Memory</AssemblyReference>
-      <AssemblyReference>System.Private.Uri</AssemblyReference>
-      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
-      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
-      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
-      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
-      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
-      <AssemblyReference>System.Memory.Data</AssemblyReference>
-      <AssemblyReference>NPOI.Core</AssemblyReference>
-      <AssemblyReference>System.Linq.Async</AssemblyReference>
-      <AssemblyReference>System.Collections</AssemblyReference>
-      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
-      <AssemblyReference>System.CodeDom</AssemblyReference>
-      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
-      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
-      <AssemblyReference>RSalamow.Pdf.Activities</AssemblyReference>
-      <AssemblyReference>System.Private.Xml</AssemblyReference>
-      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Excel</AssemblyReference>
-      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
-      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
-      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
-      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
-      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
-      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
-      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
-      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
-      <AssemblyReference>System.IO.Packaging</AssemblyReference>
-      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
-      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
-      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
-      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
-      <AssemblyReference>UiPath.Persistence.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Studio.Forms.Runtime</AssemblyReference>
-      <AssemblyReference>UiPath.Forms.Activities</AssemblyReference>
-      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
-      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
-    </sco:Collection>
-  </TextExpression.ReferencesForImplementation>
-  <sap:WorkflowViewStateService.ViewState>
-    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
-      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
-    </scg:Dictionary>
-  </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1125,2773" sap2010:WorkflowViewState.IdRef="Sequence_1">
-    <Sequence.Variables>
-      <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="x" />
-      <Variable x:TypeArguments="x:String" Name="y" />
-      <Variable x:TypeArguments="scg:List(x:String)" Name="extract_from_pdf" />
-      <Variable x:TypeArguments="sd:DataTable" Name="InputTable" />
-      <Variable x:TypeArguments="x:String" Name="Result" />
-      <Variable x:TypeArguments="x:Int32" Name="RI" />
-      <Variable x:TypeArguments="x:Boolean" Name="reciept_window" />
-      <Variable x:TypeArguments="x:String" Name="Invoice_Status" />
-      <Variable x:TypeArguments="sd:DataTable" Name="Payment_Table" />
-      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Int32)]" Name="myDictionaryModule" />
-      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Int32)]" Name="myGRNDictionaryModule" />
-      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Int32)]" Name="myTTDictionaryModule" />
-      <Variable x:TypeArguments="scg:List(x:String)" Name="sheetList" />
-      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Int32)]" Name="myPaymentDictionary" />
-      <Variable x:TypeArguments="x:String" Default="joyanta_paul" Name="user_name" />
-      <Variable x:TypeArguments="x:String" Default="12345@" Name="user_password" />
-      <Variable x:TypeArguments="x:String" Name="SelectFile" />
-      <Variable x:TypeArguments="sd:DataTable" Name="userForm" />
-      <Variable x:TypeArguments="sd:DataTable" Name="fileGrid" />
-    </Sequence.Variables>
-    <sap:WorkflowViewStateService.ViewState>
-      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-      </scg:Dictionary>
-    </sap:WorkflowViewStateService.ViewState>
-    <ui:BuildDataTable DataTable="[fileGrid]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="826,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;fileName&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;bankName&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;invoiceType&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;makeCheck&quot; msdata:Caption=&quot;&quot; type=&quot;xs:boolean&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;invoiceCheck&quot; msdata:Caption=&quot;&quot; type=&quot;xs:boolean&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;paymentCheck&quot; msdata:Caption=&quot;&quot; type=&quot;xs:boolean&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;clearCheck&quot; msdata:Caption=&quot;&quot; type=&quot;xs:boolean&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;">
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsPinned">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </ui:BuildDataTable>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="826,57" sap2010:WorkflowViewState.IdRef="CommentOut_105">
-      <ui:CommentOut.Body>
-        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,108" sap2010:WorkflowViewState.IdRef="Sequence_556">
-          <sap:WorkflowViewStateService.ViewState>
-            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            </scg:Dictionary>
-          </sap:WorkflowViewStateService.ViewState>
-          <ui:ForEachFileX DisplayName="For Each File in Folder" Folder="C:\Users\Emon\Desktop\Accounts Payable\Input" sap:VirtualizedContainerService.HintSize="616,48" sap2010:WorkflowViewState.IdRef="ForEachFileX_3" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
-            <ui:ForEachFileX.Body>
-              <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
-                <ActivityAction.Argument1>
-                  <DelegateInArgument x:TypeArguments="si:FileInfo" Name="CurrentFile" />
-                </ActivityAction.Argument1>
-                <ActivityAction.Argument2>
-                  <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
-                </ActivityAction.Argument2>
-                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,272" sap2010:WorkflowViewState.IdRef="Sequence_554">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                  <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {CurrentFile.Name, &quot;&quot;, &quot;&quot;, False, False, False, False}]" DataTable="[fileGrid]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="616,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
-                    <sap:WorkflowViewStateService.ViewState>
-                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                      </scg:Dictionary>
-                    </sap:WorkflowViewStateService.ViewState>
-                  </ui:AddDataRow>
-                </Sequence>
-              </ActivityAction>
-            </ui:ForEachFileX.Body>
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-          </ui:ForEachFileX>
-        </Sequence>
-      </ui:CommentOut.Body>
-    </ui:CommentOut>
-    <ui:InterruptibleWhile CurrentIndex="{x:Null}" DisplayName="While" sap:VirtualizedContainerService.HintSize="826,2601" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
-      <ui:InterruptibleWhile.Body>
-        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="824,2479" sap2010:WorkflowViewState.IdRef="Sequence_325">
-          <Sequence.Variables>
-            <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="selectBoxes" />
-            <Variable x:TypeArguments="x:String" Name="Action" />
-            <Variable x:TypeArguments="x:String" Name="sender" />
-            <Variable x:TypeArguments="x:String" Default="" Name="mail_body" />
-            <Variable x:TypeArguments="x:Boolean" Name="mail_found" />
-          </Sequence.Variables>
-          <sap:WorkflowViewStateService.ViewState>
-            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              <x:Boolean x:Key="IsPinned">True</x:Boolean>
-            </scg:Dictionary>
-          </sap:WorkflowViewStateService.ViewState>
-          <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="790,57" sap2010:WorkflowViewState.IdRef="MultipleAssign_4">
-            <ui:MultipleAssign.AssignOperations>
-              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
-                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_18">
-                  <ui:AssignOperation.To>
-                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[myDictionaryModule]</OutArgument>
-                  </ui:AssignOperation.To>
-                  <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[New Dictionary(Of String, Int32)]</InArgument>
-                  </ui:AssignOperation.Value>
-                </ui:AssignOperation>
-                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_19">
-                  <ui:AssignOperation.To>
-                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[myGRNDictionaryModule]</OutArgument>
-                  </ui:AssignOperation.To>
-                  <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[New Dictionary(Of String, Int32)]</InArgument>
-                  </ui:AssignOperation.Value>
-                </ui:AssignOperation>
-                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_20">
-                  <ui:AssignOperation.To>
-                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[myTTDictionaryModule]</OutArgument>
-                  </ui:AssignOperation.To>
-                  <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[New Dictionary(Of String, Int32)]</InArgument>
-                  </ui:AssignOperation.Value>
-                </ui:AssignOperation>
-                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_21">
-                  <ui:AssignOperation.To>
-                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[myPaymentDictionary]</OutArgument>
-                  </ui:AssignOperation.To>
-                  <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[New Dictionary(Of String, Int32)]</InArgument>
-                  </ui:AssignOperation.Value>
-                </ui:AssignOperation>
-                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_22">
-                  <ui:AssignOperation.To>
-                    <OutArgument x:TypeArguments="scg:List(x:String)">[sheetList]</OutArgument>
-                  </ui:AssignOperation.To>
-                  <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String) From {"CASH","TT","GRN"}]</InArgument>
-                  </ui:AssignOperation.Value>
-                </ui:AssignOperation>
-              </scg:List>
-            </ui:MultipleAssign.AssignOperations>
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-          </ui:MultipleAssign>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Mail_Trigger - Invoke Workflow File (Mail_Trigger.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_85" UnSafe="False" WorkflowFileName="Common\Mail_Trigger.xaml"><ui:InvokeWorkflowFile.Arguments><OutArgument x:TypeArguments="x:String" x:Key="sender">[sender]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="mail_body">[mail_body]</OutArgument><InArgument x:TypeArguments="x:String" x:Key="mail_subject">AUTOMATION</InArgument><OutArgument x:TypeArguments="x:Boolean" x:Key="mail_found">[mail_found]</OutArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile>
-          <If Condition="[Not mail_found]" DisplayName="If no unread AUTOMATION mail: stop" sap2010:WorkflowViewState.IdRef="If_NoMail"><If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_NoMail"><ui:LogMessage DisplayName="Log no more mail" Level="Info" Message="[&quot;No unread AUTOMATION mail left&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_NoMail" /><ui:Break sap2010:WorkflowViewState.IdRef="Break_NoMail" /></Sequence></If.Then></If>
-          <ui:LogMessage DisplayName="Log mail" Level="Info" Message="[&quot;AUTOMATION mail from &quot; + sender + &quot;, stages: &quot; + String.Join(&quot;,&quot;, New String() {&quot;MAKE&quot;, &quot;INVOICE&quot;, &quot;PAYMENT&quot;, &quot;CLEAR&quot;, &quot;RECON&quot;}.Where(Function(k) System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\b&quot; + k + &quot;\b&quot;)))]" sap2010:WorkflowViewState.IdRef="LogMessage_Mail" />
-          <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="*.xlsx" Folder="[Path.Combine(Environment.CurrentDirectory, &quot;statements&quot;)]" sap:VirtualizedContainerService.HintSize="790,2200" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
-            <ui:ForEachFileX.Body>
-              <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
-                <ActivityAction.Argument1>
-                  <DelegateInArgument x:TypeArguments="si:FileInfo" Name="CurrentFile" />
-                </ActivityAction.Argument1>
-                <ActivityAction.Argument2>
-                  <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
-                </ActivityAction.Argument2>
-                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="756,1903" sap2010:WorkflowViewState.IdRef="Sequence_323">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                  <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="722,1843" sap2010:WorkflowViewState.IdRef="TryCatch_30">
-                    <TryCatch.Variables>
-                      <Variable x:TypeArguments="x:Boolean" Name="Err_Exception" />
-                      <Variable x:TypeArguments="x:String" Name="Err_Exception_Msg" />
-                      <Variable x:TypeArguments="upr:ILocalResource" Name="Error_Image" />
-                      <Variable x:TypeArguments="x:String" Default="" Name="Recon_Summary" />
-                      <Variable x:TypeArguments="sd:DataTable" Name="Recon_Table" />
-                    </TryCatch.Variables>
-                    <sap:WorkflowViewStateService.ViewState>
-                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                      </scg:Dictionary>
-                    </sap:WorkflowViewStateService.ViewState>
-                    <TryCatch.Try>
-                      <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="720,1210" sap2010:WorkflowViewState.IdRef="Sequence_328">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <If Condition="[System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bMAKE\b&quot;)]" DisplayName="If MAKE" sap:VirtualizedContainerService.HintSize="686,703" sap2010:WorkflowViewState.IdRef="If_80">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <If.Then>
-                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_MAKE">
-                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Prepare_Process - Invoke Workflow File (Prepare_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_MAKE" UnSafe="False" WorkflowFileName="1_Prepare_Data\Prepare_Process.xaml">
-                                <ui:InvokeWorkflowFile.Arguments>
-                                  <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
-                                  <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
-                                  <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
-                                </ui:InvokeWorkflowFile.Arguments>
-                              </ui:InvokeWorkflowFile>
-                              <Delay Duration="00:01:00" DisplayName="Wait 1 min after MAKE" sap2010:WorkflowViewState.IdRef="Delay_4" />
-                            </Sequence>
-                          </If.Then>
-                          <If.Else>
-                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="684,25" sap2010:WorkflowViewState.IdRef="Sequence_519">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                            </Sequence>
-                          </If.Else>
-                        </If>
-                        
-                        <If Condition="[System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bINVOICE\b&quot;)]" DisplayName="If INVOICE" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="If_71">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <If.Then>
-                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_INVOICE">
-                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoice_Process - Invoke Workflow File (Invoice_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_INVOICE" UnSafe="False" WorkflowFileName="2_Invoice\Invoice_Process.xaml">
-                                <ui:InvokeWorkflowFile.Arguments>
-                                  <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
-                                  <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
-                                  <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
-                                </ui:InvokeWorkflowFile.Arguments>
-                              </ui:InvokeWorkflowFile>
-                              <Delay Duration="00:01:00" DisplayName="Wait 1 min after INVOICE" sap2010:WorkflowViewState.IdRef="Delay_5" />
-                            </Sequence>
-                          </If.Then>
-                          <If.Else>
-                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="762,25" sap2010:WorkflowViewState.IdRef="Sequence_486">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                            </Sequence>
-                          </If.Else>
-                        </If>
-                        
-                        <If Condition="[System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bPAYMENT\b&quot;)]" DisplayName="If PAYMENT" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="If_72">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <If.Then>
-                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_PAYMENT">
-                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Payment_Process - Invoke Workflow File (Payment_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_PAYMENT" UnSafe="False" WorkflowFileName="3_Payment\Payment_Process.xaml">
-                                <ui:InvokeWorkflowFile.Arguments>
-                                  <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
-                                  <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
-                                  <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
-                                </ui:InvokeWorkflowFile.Arguments>
-                              </ui:InvokeWorkflowFile>
-                              <Delay Duration="00:01:00" DisplayName="Wait 1 min after PAYMENT" sap2010:WorkflowViewState.IdRef="Delay_6" />
-                            </Sequence>
-                          </If.Then>
-                          <If.Else>
-                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="659.2,24.8" sap2010:WorkflowViewState.IdRef="Sequence_503">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                            </Sequence>
-                          </If.Else>
-                        </If>
-                        
-                        <If Condition="[System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bCLEAR\b&quot;)]" DisplayName="If CLEAR" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="If_74">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <If.Then>
-                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_CLEAR">
-                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Clear_Process - Invoke Workflow File (Clear_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_CLEAR" UnSafe="False" WorkflowFileName="4_Clear\Clear_Process.xaml">
-                                <ui:InvokeWorkflowFile.Arguments>
-                                  <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
-                                  <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
-                                  <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
-                                </ui:InvokeWorkflowFile.Arguments>
-                              </ui:InvokeWorkflowFile>
-                            </Sequence>
-                          </If.Then>
-                          <If.Else>
-                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="553.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_537">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                            </Sequence>
-                          </If.Else>
-                        </If>
-                        <If Condition="[System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bRECON\b&quot;)]" DisplayName="If RECON" sap2010:WorkflowViewState.IdRef="If_RECON"><If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_RECON"><TryCatch DisplayName="Try Recon" sap2010:WorkflowViewState.IdRef="TryCatch_RECON"><TryCatch.Try><Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_RECON_Try"><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Recon_Process - Invoke Workflow File (Recon_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_RECON" UnSafe="False" WorkflowFileName="7_Reconciliation\Recon_Process.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument><InArgument x:TypeArguments="x:String" x:Key="Config_File">[Path.Combine(Environment.CurrentDirectory, "Excel", "Recon_Config.xlsx")]</InArgument><InArgument x:TypeArguments="x:String" x:Key="Save_Folder">[Path.Combine(Environment.CurrentDirectory, "GL_File", "Recon")]</InArgument><InArgument x:TypeArguments="x:String" x:Key="Report_Name">General Ledger - M&amp;J Report</InArgument><InArgument x:TypeArguments="x:String" x:Key="Sheet_Names">CASH,TT,GRN</InArgument><InArgument x:TypeArguments="x:String" x:Key="Account_Column">ACCOUNT</InArgument><InArgument x:TypeArguments="x:Int32" x:Key="Max_Wait_Minutes">30</InArgument><InArgument x:TypeArguments="x:Int32" x:Key="Extra_Days">0</InArgument><InArgument x:TypeArguments="x:Boolean" x:Key="Write_Back">True</InArgument><OutArgument x:TypeArguments="sd:DataTable" x:Key="Result_Table">[Recon_Table]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="Summary">[Recon_Summary]</OutArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile><Assign DisplayName="Recon_Summary + problem rows" sap2010:WorkflowViewState.IdRef="Assign_RECON"><Assign.To><OutArgument x:TypeArguments="x:String">[Recon_Summary]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[Recon_Summary + If(Recon_Table Is Nothing, &quot;&quot;, String.Concat(Recon_Table.AsEnumerable().Where(Function(r) r(&quot;Recon_Status&quot;).ToString.StartsWith(&quot;Not in GL&quot;) OrElse r(&quot;Recon_Status&quot;).ToString.StartsWith(&quot;GL not&quot;) OrElse r(&quot;Recon_Status&quot;).ToString.Contains(&quot;differs&quot;)).Select(Function(r) vbLf + r(&quot;Sheet&quot;).ToString + &quot; row &quot; + r(&quot;Excel_Row&quot;).ToString + &quot; &quot; + r(&quot;INVOICE_NO&quot;).ToString + &quot;: &quot; + r(&quot;Recon_Status&quot;).ToString)))]</InArgument></Assign.Value></Assign><ui:LogMessage DisplayName="Log recon" Level="Info" Message="[&quot;Recon: &quot; + Recon_Summary]" sap2010:WorkflowViewState.IdRef="LogMessage_RECON" /></Sequence></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_RECON"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exception" /></ActivityAction.Argument><Sequence DisplayName="Recon failed" sap2010:WorkflowViewState.IdRef="Sequence_RECON_Catch"><Assign DisplayName="Recon_Summary = failure" sap2010:WorkflowViewState.IdRef="Assign_RECON2"><Assign.To><OutArgument x:TypeArguments="x:String">[Recon_Summary]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[&quot;Reconciliation failed: &quot; + exception.Message]</InArgument></Assign.Value></Assign><ui:LogMessage DisplayName="Log recon error" Level="Warn" Message="[Recon_Summary]" sap2010:WorkflowViewState.IdRef="LogMessage_RECON2" /></Sequence></ActivityAction></Catch></TryCatch.Catches></TryCatch></Sequence></If.Then></If>
-                        <ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="KillProcess_5" ProcessName="waterfox.exe">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                        </ui:KillProcess>
-                        <Delay Duration="00:01:00" sap:VirtualizedContainerService.HintSize="686,48" sap2010:WorkflowViewState.IdRef="Delay_7">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                        </Delay>
-                      </Sequence>
-                    </TryCatch.Try>
-                    <TryCatch.Catches>
-                      <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_30">
-                        <ActivityAction x:TypeArguments="s:Exception">
-                          <ActivityAction.Argument>
-                            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
-                          </ActivityAction.Argument>
-                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="720,222" sap2010:WorkflowViewState.IdRef="Sequence_330">
-                            <sap:WorkflowViewStateService.ViewState>
-                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                              </scg:Dictionary>
-                            </sap:WorkflowViewStateService.ViewState>
-                            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="CommentOut_96">
-                              <ui:CommentOut.Body>
-                                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,169.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_514">
-                                  <sap:WorkflowViewStateService.ViewState>
-                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                    </scg:Dictionary>
-                                  </sap:WorkflowViewStateService.ViewState>
-                                  <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,109.33333333333333" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;Exception !&quot;]">
-                                    <sap:WorkflowViewStateService.ViewState>
-                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                      </scg:Dictionary>
-                                    </sap:WorkflowViewStateService.ViewState>
-                                  </ui:MessageBox>
-                                </Sequence>
-                              </ui:CommentOut.Body>
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                            </ui:CommentOut>
-                            <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="Screenshot.png" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" OutFile="[Error_Image]" Version="V5">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                            </uix:NTakeScreenshot>
-                            <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="686,48" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
-                              <ui:MultipleAssign.AssignOperations>
-                                <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
-                                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_29">
-                                    <ui:AssignOperation.To>
-                                      <OutArgument x:TypeArguments="x:Boolean">[Err_Exception]</OutArgument>
-                                    </ui:AssignOperation.To>
-                                    <ui:AssignOperation.Value>
-                                      <InArgument x:TypeArguments="x:Boolean">True</InArgument>
-                                    </ui:AssignOperation.Value>
-                                  </ui:AssignOperation>
-                                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_30">
-                                    <ui:AssignOperation.To>
-                                      <OutArgument x:TypeArguments="x:String">[Err_Exception_Msg]</OutArgument>
-                                    </ui:AssignOperation.To>
-                                    <ui:AssignOperation.Value>
-                                      <InArgument x:TypeArguments="x:String">[exception.Source +" : "+ exception.Message]</InArgument>
-                                    </ui:AssignOperation.Value>
-                                  </ui:AssignOperation>
-                                </scg:List>
-                              </ui:MultipleAssign.AssignOperations>
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                            </ui:MultipleAssign>
-                          </Sequence>
-                        </ActivityAction>
-                      </Catch>
-                    </TryCatch.Catches>
-                    <TryCatch.Finally>
-                      <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="720,279" sap2010:WorkflowViewState.IdRef="Sequence_329">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="CommentOut_97">
-                          <ui:CommentOut.Body>
-                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,169" sap2010:WorkflowViewState.IdRef="Sequence_512">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                              <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,109" sap2010:WorkflowViewState.IdRef="MessageBox_4" Text="[&quot;Finally!&quot;]">
-                                <sap:WorkflowViewStateService.ViewState>
-                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                  </scg:Dictionary>
-                                </sap:WorkflowViewStateService.ViewState>
-                              </ui:MessageBox>
-                            </Sequence>
-                          </ui:CommentOut.Body>
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                        </ui:CommentOut>
-                        <Sequence DisplayName="Sequence Report Mail" sap:VirtualizedContainerService.HintSize="650,48" sap2010:WorkflowViewState.IdRef="Sequence_324">
-                                <sap:WorkflowViewStateService.ViewState>
-                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                  </scg:Dictionary>
-                                </sap:WorkflowViewStateService.ViewState>
-                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="True" DisplayName="mail_report_send - Invoke Workflow File (mail_report_send.xaml)" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_86" UnSafe="False" WorkflowFileName="Common\mail_report_send.xaml">
-                                  <ui:InvokeWorkflowFile.Arguments>
-                                    <InArgument x:TypeArguments="x:String" x:Key="Err_Exception_Msg">[Err_Exception_Msg]</InArgument>
-                                    <InArgument x:TypeArguments="x:Boolean" x:Key="Err_Exception">[Err_Exception]</InArgument>
-                                    <InArgument x:TypeArguments="x:String" x:Key="statement_file_report">[CurrentFile.FullName]</InArgument>
-                                    <InArgument x:TypeArguments="x:String" x:Key="mail_to">[sender]</InArgument>
-                                    <InArgument x:TypeArguments="x:String" x:Key="Recon_Summary">[Recon_Summary]</InArgument>
-                                  </ui:InvokeWorkflowFile.Arguments>
-                                  <sap:WorkflowViewStateService.ViewState>
-                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                                    </scg:Dictionary>
-                                  </sap:WorkflowViewStateService.ViewState>
-                                </ui:InvokeWorkflowFile>
-                              </Sequence>
-                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="CommentOut_107">
-                          <ui:CommentOut.Body>
-                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,244" sap2010:WorkflowViewState.IdRef="Sequence_558">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                              <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[&quot;C:\Users\Emon\Desktop\Accounts Payable\Output\&quot;+CurrentFile.Name]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="616,184" sap2010:WorkflowViewState.IdRef="MoveFile_4" Overwrite="True" Path="[CurrentFile.FullName]">
-                                <sap:WorkflowViewStateService.ViewState>
-                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                                  </scg:Dictionary>
-                                </sap:WorkflowViewStateService.ViewState>
-                              </ui:MoveFile>
-                            </Sequence>
-                          </ui:CommentOut.Body>
-                        </ui:CommentOut>
-                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,48" sap2010:WorkflowViewState.IdRef="CommentOut_108">
-                          <ui:CommentOut.Body>
-                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,228" sap2010:WorkflowViewState.IdRef="Sequence_559">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                              <ui:RenameFileX DisplayName="Rename File" FilePath="[&quot;C:\Users\Emon\Desktop\Accounts Payable\Output\&quot;+CurrentFile.Name]" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="RenameFileX_3" KeepExtension="True" NewName="[DateTime.Now.ToString(&quot;d-MMM-yyyy.HH.mm.ss&quot;, System.Globalization.CultureInfo.InvariantCulture)]">
-                                <sap:WorkflowViewStateService.ViewState>
-                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                                  </scg:Dictionary>
-                                </sap:WorkflowViewStateService.ViewState>
-                              </ui:RenameFileX>
-                            </Sequence>
-                          </ui:CommentOut.Body>
-                        </ui:CommentOut>
-                      </Sequence>
-                    </TryCatch.Finally>
-                  </TryCatch>
-                </Sequence>
-              </ActivityAction>
-            </ui:ForEachFileX.Body>
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-          </ui:ForEachFileX>
-          
-          
-        </Sequence>
-      </ui:InterruptibleWhile.Body>
-      <ui:InterruptibleWhile.Condition>
-        <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_1" Value="True" />
-      </ui:InterruptibleWhile.Condition>
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsPinned">True</x:Boolean>
-          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </ui:InterruptibleWhile>
-  </Sequence>
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Activities.System.Text</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>RSalamow.Pdf</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>UiPath.Platform</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>UiPath.Persistence.Activities.Model.TaskTimer</x:String>
+      <x:String>UiPath.Persistence.Activities.Model.Task</x:String>
+      <x:String>UiPath.Persistence.Activities.Tasks</x:String>
+      <x:String>UiPath.Persistence.Activities.FormTask</x:String>
+      <x:String>UiPath.Persistence.Activities.BaseTask</x:String>
+      <x:String>UiPath.Persistence.Activities</x:String>
+      <x:String>UiPath.Studio.Forms.Runtime</x:String>
+      <x:String>UiPath.Forms.Activities</x:String>
+      <x:String>UiPath.Platform.GlobalVariables</x:String>
+      <x:String>UiPath.Forms.Activities.Base</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>UiPath.Shared.Telemetry</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>RSalamow.Pdf.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Persistence.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Forms.Runtime</AssemblyReference>
+      <AssemblyReference>UiPath.Forms.Activities</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1125,2773" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="x" />
+      <Variable x:TypeArguments="x:String" Name="y" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="extract_from_pdf" />
+      <Variable x:TypeArguments="sd:DataTable" Name="InputTable" />
+      <Variable x:TypeArguments="x:String" Name="Result" />
+      <Variable x:TypeArguments="x:Int32" Name="RI" />
+      <Variable x:TypeArguments="x:Boolean" Name="reciept_window" />
+      <Variable x:TypeArguments="x:String" Name="Invoice_Status" />
+      <Variable x:TypeArguments="sd:DataTable" Name="Payment_Table" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Int32)]" Name="myDictionaryModule" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Int32)]" Name="myGRNDictionaryModule" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Int32)]" Name="myTTDictionaryModule" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="sheetList" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Int32)]" Name="myPaymentDictionary" />
+      <Variable x:TypeArguments="x:String" Default="rpa_user" Name="user_name" />
+      <Variable x:TypeArguments="x:String" Default="123456" Name="user_password" />
+      <Variable x:TypeArguments="x:String" Default="rpa_user" Name="bblc_user" />
+      <Variable x:TypeArguments="x:String" Default="123456" Name="bblc_password" />
+      <Variable x:TypeArguments="x:String" Default="http://testebs5.mj-group.com:8010/" Name="prepare_oracle_url" />
+      <Variable x:TypeArguments="x:String" Name="SelectFile" />
+      <Variable x:TypeArguments="sd:DataTable" Name="userForm" />
+      <Variable x:TypeArguments="sd:DataTable" Name="fileGrid" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:BuildDataTable DataTable="[fileGrid]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="826,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;fileName&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;bankName&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;invoiceType&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;makeCheck&quot; msdata:Caption=&quot;&quot; type=&quot;xs:boolean&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;invoiceCheck&quot; msdata:Caption=&quot;&quot; type=&quot;xs:boolean&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;paymentCheck&quot; msdata:Caption=&quot;&quot; type=&quot;xs:boolean&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;clearCheck&quot; msdata:Caption=&quot;&quot; type=&quot;xs:boolean&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:BuildDataTable>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="826,57" sap2010:WorkflowViewState.IdRef="CommentOut_105">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,108" sap2010:WorkflowViewState.IdRef="Sequence_556">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:ForEachFileX DisplayName="For Each File in Folder" Folder="C:\Users\Emon\Desktop\Accounts Payable\Input" sap:VirtualizedContainerService.HintSize="616,48" sap2010:WorkflowViewState.IdRef="ForEachFileX_3" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+            <ui:ForEachFileX.Body>
+              <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
+                <ActivityAction.Argument1>
+                  <DelegateInArgument x:TypeArguments="si:FileInfo" Name="CurrentFile" />
+                </ActivityAction.Argument1>
+                <ActivityAction.Argument2>
+                  <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
+                </ActivityAction.Argument2>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,272" sap2010:WorkflowViewState.IdRef="Sequence_554">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {CurrentFile.Name, &quot;&quot;, &quot;&quot;, False, False, False, False}]" DataTable="[fileGrid]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="616,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:AddDataRow>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEachFileX.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:ForEachFileX>
+        </Sequence>
+      </ui:CommentOut.Body>
+    </ui:CommentOut>
+    <ui:InterruptibleWhile CurrentIndex="{x:Null}" DisplayName="While" sap:VirtualizedContainerService.HintSize="826,2601" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+      <ui:InterruptibleWhile.Body>
+        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="824,2479" sap2010:WorkflowViewState.IdRef="Sequence_325">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="selectBoxes" />
+            <Variable x:TypeArguments="x:String" Name="Action" />
+            <Variable x:TypeArguments="x:String" Name="sender" />
+            <Variable x:TypeArguments="x:String" Default="" Name="mail_body" />
+            <Variable x:TypeArguments="x:Boolean" Name="mail_found" />
+            <Variable x:TypeArguments="x:String" Default="" Name="received_subject" />
+            <Variable x:TypeArguments="x:Boolean" Name="approval_reply" />
+            <Variable x:TypeArguments="x:Boolean" Name="approval_subject" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="790,57" sap2010:WorkflowViewState.IdRef="MultipleAssign_4">
+            <ui:MultipleAssign.AssignOperations>
+              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_18">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[myDictionaryModule]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[New Dictionary(Of String, Int32)]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_19">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[myGRNDictionaryModule]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[New Dictionary(Of String, Int32)]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_20">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[myTTDictionaryModule]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[New Dictionary(Of String, Int32)]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_21">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[myPaymentDictionary]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[New Dictionary(Of String, Int32)]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_22">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="scg:List(x:String)">[sheetList]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String) From {"CASH","TT","GRN"}]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+              </scg:List>
+            </ui:MultipleAssign.AssignOperations>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:MultipleAssign>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Mail_Trigger - Invoke Workflow File (Mail_Trigger.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_85" UnSafe="False" WorkflowFileName="Common\Mail_Trigger.xaml"><ui:InvokeWorkflowFile.Arguments><OutArgument x:TypeArguments="x:String" x:Key="sender">[sender]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="mail_body">[mail_body]</OutArgument><InArgument x:TypeArguments="x:String" x:Key="mail_subject">AUTOMATION</InArgument><OutArgument x:TypeArguments="x:Boolean" x:Key="mail_found">[mail_found]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="received_subject">[received_subject]</OutArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile>
+          <If Condition="[Not mail_found]" DisplayName="If no unread AUTOMATION mail: stop" sap2010:WorkflowViewState.IdRef="If_NoMail"><If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_NoMail"><ui:LogMessage DisplayName="Log no more mail" Level="Info" Message="[&quot;No unread AUTOMATION mail left&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_NoMail" /><ui:Break sap2010:WorkflowViewState.IdRef="Break_NoMail" /></Sequence></If.Then></If>
+          <Assign DisplayName="approval_subject = subject mentions AP APPROVAL" sap2010:WorkflowViewState.IdRef="Assign_Appr1"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[approval_subject]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[If(received_subject, &quot;&quot;).ToUpper.Contains(&quot;AP APPROVAL&quot;)]</InArgument></Assign.Value></Assign>
+          <Assign DisplayName="approval_reply = a REPLY to an AP APPROVAL mail" sap2010:WorkflowViewState.IdRef="Assign_Appr2"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[approval_reply]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[System.Text.RegularExpressions.Regex.IsMatch(If(received_subject, &quot;&quot;), &quot;^\s*(RE|AW|SV)\s*:.*AP APPROVAL&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase)]</InArgument></Assign.Value></Assign>
+          <ui:LogMessage DisplayName="Log mail type" Level="Info" Message="[&quot;Subject: &quot; + received_subject + &quot; | approval reply (PAYMENT+CLEAR on APPROVED rows): &quot; + approval_reply.ToString + &quot; | own AP APPROVAL mail (ignored): &quot; + (approval_subject AndAlso Not approval_reply).ToString]" sap2010:WorkflowViewState.IdRef="LogMessage_Appr" />
+          <ui:LogMessage DisplayName="Log mail" Level="Info" Message="[&quot;AUTOMATION mail from &quot; + sender + &quot;, stages: &quot; + String.Join(&quot;,&quot;, New String() {&quot;MAKE&quot;, &quot;INVOICE&quot;, &quot;PAYMENT&quot;, &quot;CLEAR&quot;, &quot;RECON&quot;}.Where(Function(k) System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\b&quot; + k + &quot;\b&quot;)))]" sap2010:WorkflowViewState.IdRef="LogMessage_Mail" />
+          <ForEach x:TypeArguments="x:String" DisplayName="Dhaka Bank PDF statements: make the Excel (same name .xlsx) so the loop below runs it like any statement" sap2010:WorkflowViewState.IdRef="ForEach_DbPdf_Main" Values="[System.IO.Directory.GetFiles(Path.Combine(Environment.CurrentDirectory, &quot;statements&quot;), &quot;*.pdf&quot;)]"><ActivityAction x:TypeArguments="x:String"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="x:String" Name="pdfFile" /></ActivityAction.Argument><TryCatch DisplayName="Convert one PDF (a PDF that fails the bank total check is not converted)" sap2010:WorkflowViewState.IdRef="TryCatch_DbPdf_Main"><TryCatch.Try><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DB_Pdf_Statement - Invoke Workflow File (DB_Pdf_Statement.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DbPdf_Main" UnSafe="False" WorkflowFileName="1_Prepare_Data\DB_Pdf_Statement.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="x:String" x:Key="in_PdfPath">[pdfFile]</InArgument><OutArgument x:TypeArguments="x:String" x:Key="out_ExcelPath" /></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_DbPdf_Main"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="pdfError" /></ActivityAction.Argument><ui:LogMessage DisplayName="Log PDF not converted" Level="Error" Message="[&quot;Dhaka Bank PDF not converted, not processed: &quot; + Path.GetFileName(pdfFile) + &quot; - &quot; + pdfError.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_DbPdf_Main" /></ActivityAction></Catch></TryCatch.Catches></TryCatch></ActivityAction></ForEach>
+          <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="*.xlsx" Folder="[Path.Combine(Environment.CurrentDirectory, &quot;statements&quot;)]" sap:VirtualizedContainerService.HintSize="790,2200" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+            <ui:ForEachFileX.Body>
+              <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
+                <ActivityAction.Argument1>
+                  <DelegateInArgument x:TypeArguments="si:FileInfo" Name="CurrentFile" />
+                </ActivityAction.Argument1>
+                <ActivityAction.Argument2>
+                  <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
+                </ActivityAction.Argument2>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="756,1903" sap2010:WorkflowViewState.IdRef="Sequence_323">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="722,1843" sap2010:WorkflowViewState.IdRef="TryCatch_30">
+                    <TryCatch.Variables>
+                      <Variable x:TypeArguments="x:Boolean" Name="Err_Exception" />
+                      <Variable x:TypeArguments="x:String" Name="Err_Exception_Msg" />
+                      <Variable x:TypeArguments="upr:ILocalResource" Name="Error_Image" />
+                      <Variable x:TypeArguments="x:String" Default="" Name="Recon_Summary" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="Recon_Table" />
+                    </TryCatch.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <TryCatch.Try>
+                      <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="720,1210" sap2010:WorkflowViewState.IdRef="Sequence_328">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <If Condition="[Not approval_subject AndAlso System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bMAKE\b&quot;)]" DisplayName="If MAKE" sap:VirtualizedContainerService.HintSize="686,703" sap2010:WorkflowViewState.IdRef="If_80">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_MAKE">
+                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Prepare_Process - Invoke Workflow File (Prepare_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_MAKE" UnSafe="False" WorkflowFileName="1_Prepare_Data\Prepare_Process.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="oracle_url">[prepare_oracle_url]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="bblc_user">[bblc_user]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="bblc_password">[bblc_password]</InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                              <Delay Duration="00:01:00" DisplayName="Wait 1 min after MAKE" sap2010:WorkflowViewState.IdRef="Delay_4" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="684,25" sap2010:WorkflowViewState.IdRef="Sequence_519">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        
+                        <If Condition="[Not approval_subject AndAlso System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bINVOICE\b&quot;)]" DisplayName="If INVOICE" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="If_71">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_INVOICE">
+                              <Sequence DisplayName="INVOICE with retry: up to 3 tries, each try re-runs only the rows not done yet" sap2010:WorkflowViewState.IdRef="Sequence_RT_INVOICE">
+                                <Sequence.Variables>
+                                  <Variable x:TypeArguments="x:Int32" Default="0" Name="Try_No" />
+                                  <Variable x:TypeArguments="x:Int32" Default="0" Name="Try_Pending" />
+                                  <Variable x:TypeArguments="x:String" Default="" Name="Try_Summary" />
+                                </Sequence.Variables>
+                                <DoWhile Condition="[Try_Pending &gt; 0 AndAlso Try_No &lt; 3]" DisplayName="Try INVOICE up to 3 times" sap2010:WorkflowViewState.IdRef="DoWhile_RT_INVOICE">
+                                  <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_RT_INVOICE_Body">
+                                    <Assign DisplayName="Try_No + 1" sap2010:WorkflowViewState.IdRef="Assign_RT_INVOICE">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">[Try_No]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">[Try_No + 1]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <If Condition="[Try_No &gt; 1]" DisplayName="If a retry: restart Oracle (kill Java + Waterfox) for a clean screen" sap2010:WorkflowViewState.IdRef="If_RT_INVOICE">
+                                      <If.Then>
+                                        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_RT_INVOICE_Then">
+                                          <ui:LogMessage DisplayName="Log retry" sap2010:WorkflowViewState.IdRef="LogMessage_RT_INVOICE_1" Level="Warn" Message="[&quot;INVOICE retry &quot; + Try_No.ToString + &quot;/3 for &quot; + Try_Pending.ToString + &quot; failed row(s): &quot; + CurrentFile.Name]" />
+                                          <ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill jp2launcher.exe" sap2010:WorkflowViewState.IdRef="KillProcess_RT_INVOICE_1" ProcessName="jp2launcher.exe" />
+                                          <ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill waterfox.exe" sap2010:WorkflowViewState.IdRef="KillProcess_RT_INVOICE_2" ProcessName="waterfox.exe" />
+                                          <Delay Duration="00:00:15" DisplayName="Wait 15 s before the retry" sap2010:WorkflowViewState.IdRef="Delay_RT_INVOICE" />
+                                        </Sequence>
+                                      </If.Then>
+                                    </If>
+                                    <TryCatch DisplayName="Try Invoice_Process (an error ends this try, not the run)" sap2010:WorkflowViewState.IdRef="TryCatch_RT_INVOICE_1">
+                                      <TryCatch.Try>
+                                        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_RT_INVOICE_Try1">
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoice_Process - Invoke Workflow File (Invoice_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_INVOICE" UnSafe="False" WorkflowFileName="2_Invoice\Invoice_Process.xaml">
+
+                                                              <ui:InvokeWorkflowFile.Arguments>
+
+                                                                <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+
+                                                                <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+
+                                                                <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
+
+                                                              </ui:InvokeWorkflowFile.Arguments>
+
+                                                            </ui:InvokeWorkflowFile>
+                                        </Sequence>
+                                      </TryCatch.Try>
+                                      <TryCatch.Catches>
+                                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_RT_INVOICE_1">
+                                          <ActivityAction x:TypeArguments="s:Exception">
+                                            <ActivityAction.Argument>
+                                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                            </ActivityAction.Argument>
+                                            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_RT_INVOICE_Catch1">
+                                              <ui:LogMessage DisplayName="Log Invoice_Process error" sap2010:WorkflowViewState.IdRef="LogMessage_RT_INVOICE_2" Level="Error" Message="[&quot;Invoice_Process try &quot; + Try_No.ToString + &quot;/3 stopped: &quot; + exception.Source + &quot; : &quot; + exception.Message]" />
+                                            </Sequence>
+                                          </ActivityAction>
+                                        </Catch>
+                                      </TryCatch.Catches>
+                                    </TryCatch>
+                                    <TryCatch DisplayName="Step_Retry_Check: note per row + which rows to retry" sap2010:WorkflowViewState.IdRef="TryCatch_RT_INVOICE_2">
+                                      <TryCatch.Try>
+                                        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_RT_INVOICE_Try2">
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Step_Retry_Check - Invoke Workflow File (Step_Retry_Check.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_RT_INVOICE" UnSafe="False" WorkflowFileName="Common\Step_Retry_Check.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
+                                              <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="Step_Name">INVOICE</InArgument>
+                                              <InArgument x:TypeArguments="x:Int32" x:Key="Attempt">[Try_No]</InArgument>
+                                              <InArgument x:TypeArguments="x:Int32" x:Key="Max_Tries">[3]</InArgument>
+                                              <OutArgument x:TypeArguments="x:Int32" x:Key="Pending">[Try_Pending]</OutArgument>
+                                              <OutArgument x:TypeArguments="x:String" x:Key="Summary">[Try_Summary]</OutArgument>
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                          </ui:InvokeWorkflowFile>
+                                        </Sequence>
+                                      </TryCatch.Try>
+                                      <TryCatch.Catches>
+                                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_RT_INVOICE_2">
+                                          <ActivityAction x:TypeArguments="s:Exception">
+                                            <ActivityAction.Argument>
+                                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                            </ActivityAction.Argument>
+                                            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_RT_INVOICE_Catch2">
+                                              <Assign DisplayName="No retry when the check itself fails" sap2010:WorkflowViewState.IdRef="Assign_RT_INVOICE_2">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:Int32">[Try_Pending]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <ui:LogMessage DisplayName="Log check error" sap2010:WorkflowViewState.IdRef="LogMessage_RT_INVOICE_3" Level="Warn" Message="[&quot;Step_Retry_Check failed (INVOICE): &quot; + exception.Message]" />
+                                            </Sequence>
+                                          </ActivityAction>
+                                        </Catch>
+                                      </TryCatch.Catches>
+                                    </TryCatch>
+                                  </Sequence>
+                                </DoWhile>
+                              </Sequence>
+                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="True" DisplayName="Approval_Request - mail the new invoices to the sender for approval" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Approval" UnSafe="False" WorkflowFileName="Common\Approval_Request.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="mail_to">[sender]</InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                              <Delay Duration="00:01:00" DisplayName="Wait 1 min after INVOICE" sap2010:WorkflowViewState.IdRef="Delay_5" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="762,25" sap2010:WorkflowViewState.IdRef="Sequence_486">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        
+                        <If Condition="[approval_reply OrElse (Not approval_subject AndAlso System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bPAYMENT\b&quot;))]" DisplayName="If PAYMENT" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="If_72">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_PAYMENT">
+                              <Sequence DisplayName="PAYMENT with retry: up to 3 tries, each try re-runs only the rows not done yet" sap2010:WorkflowViewState.IdRef="Sequence_RT_PAYMENT">
+                                <Sequence.Variables>
+                                  <Variable x:TypeArguments="x:Int32" Default="0" Name="Try_No" />
+                                  <Variable x:TypeArguments="x:Int32" Default="0" Name="Try_Pending" />
+                                  <Variable x:TypeArguments="x:String" Default="" Name="Try_Summary" />
+                                </Sequence.Variables>
+                                <DoWhile Condition="[Try_Pending &gt; 0 AndAlso Try_No &lt; 3]" DisplayName="Try PAYMENT up to 3 times" sap2010:WorkflowViewState.IdRef="DoWhile_RT_PAYMENT">
+                                  <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_RT_PAYMENT_Body">
+                                    <Assign DisplayName="Try_No + 1" sap2010:WorkflowViewState.IdRef="Assign_RT_PAYMENT">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">[Try_No]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">[Try_No + 1]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <If Condition="[Try_No &gt; 1]" DisplayName="If a retry: restart Oracle (kill Java + Waterfox) for a clean screen" sap2010:WorkflowViewState.IdRef="If_RT_PAYMENT">
+                                      <If.Then>
+                                        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_RT_PAYMENT_Then">
+                                          <ui:LogMessage DisplayName="Log retry" sap2010:WorkflowViewState.IdRef="LogMessage_RT_PAYMENT_1" Level="Warn" Message="[&quot;PAYMENT retry &quot; + Try_No.ToString + &quot;/3 for &quot; + Try_Pending.ToString + &quot; failed row(s): &quot; + CurrentFile.Name]" />
+                                          <ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill jp2launcher.exe" sap2010:WorkflowViewState.IdRef="KillProcess_RT_PAYMENT_1" ProcessName="jp2launcher.exe" />
+                                          <ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill waterfox.exe" sap2010:WorkflowViewState.IdRef="KillProcess_RT_PAYMENT_2" ProcessName="waterfox.exe" />
+                                          <Delay Duration="00:00:15" DisplayName="Wait 15 s before the retry" sap2010:WorkflowViewState.IdRef="Delay_RT_PAYMENT" />
+                                        </Sequence>
+                                      </If.Then>
+                                    </If>
+                                    <TryCatch DisplayName="Try Payment_Process (an error ends this try, not the run)" sap2010:WorkflowViewState.IdRef="TryCatch_RT_PAYMENT_1">
+                                      <TryCatch.Try>
+                                        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_RT_PAYMENT_Try1">
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Payment_Process - Invoke Workflow File (Payment_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_PAYMENT" UnSafe="False" WorkflowFileName="3_Payment\Payment_Process.xaml">
+
+                                                              <ui:InvokeWorkflowFile.Arguments>
+
+                                                                <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+
+                                                                <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+
+                                                                <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
+
+                                                              </ui:InvokeWorkflowFile.Arguments>
+
+                                                            </ui:InvokeWorkflowFile>
+                                        </Sequence>
+                                      </TryCatch.Try>
+                                      <TryCatch.Catches>
+                                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_RT_PAYMENT_1">
+                                          <ActivityAction x:TypeArguments="s:Exception">
+                                            <ActivityAction.Argument>
+                                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                            </ActivityAction.Argument>
+                                            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_RT_PAYMENT_Catch1">
+                                              <ui:LogMessage DisplayName="Log Payment_Process error" sap2010:WorkflowViewState.IdRef="LogMessage_RT_PAYMENT_2" Level="Error" Message="[&quot;Payment_Process try &quot; + Try_No.ToString + &quot;/3 stopped: &quot; + exception.Source + &quot; : &quot; + exception.Message]" />
+                                            </Sequence>
+                                          </ActivityAction>
+                                        </Catch>
+                                      </TryCatch.Catches>
+                                    </TryCatch>
+                                    <TryCatch DisplayName="Step_Retry_Check: note per row + which rows to retry" sap2010:WorkflowViewState.IdRef="TryCatch_RT_PAYMENT_2">
+                                      <TryCatch.Try>
+                                        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_RT_PAYMENT_Try2">
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Step_Retry_Check - Invoke Workflow File (Step_Retry_Check.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_RT_PAYMENT" UnSafe="False" WorkflowFileName="Common\Step_Retry_Check.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
+                                              <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="Step_Name">PAYMENT</InArgument>
+                                              <InArgument x:TypeArguments="x:Int32" x:Key="Attempt">[Try_No]</InArgument>
+                                              <InArgument x:TypeArguments="x:Int32" x:Key="Max_Tries">[3]</InArgument>
+                                              <OutArgument x:TypeArguments="x:Int32" x:Key="Pending">[Try_Pending]</OutArgument>
+                                              <OutArgument x:TypeArguments="x:String" x:Key="Summary">[Try_Summary]</OutArgument>
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                          </ui:InvokeWorkflowFile>
+                                        </Sequence>
+                                      </TryCatch.Try>
+                                      <TryCatch.Catches>
+                                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_RT_PAYMENT_2">
+                                          <ActivityAction x:TypeArguments="s:Exception">
+                                            <ActivityAction.Argument>
+                                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                            </ActivityAction.Argument>
+                                            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_RT_PAYMENT_Catch2">
+                                              <Assign DisplayName="No retry when the check itself fails" sap2010:WorkflowViewState.IdRef="Assign_RT_PAYMENT_2">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:Int32">[Try_Pending]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <ui:LogMessage DisplayName="Log check error" sap2010:WorkflowViewState.IdRef="LogMessage_RT_PAYMENT_3" Level="Warn" Message="[&quot;Step_Retry_Check failed (PAYMENT): &quot; + exception.Message]" />
+                                            </Sequence>
+                                          </ActivityAction>
+                                        </Catch>
+                                      </TryCatch.Catches>
+                                    </TryCatch>
+                                  </Sequence>
+                                </DoWhile>
+                              </Sequence>
+                              <Delay Duration="00:01:00" DisplayName="Wait 1 min after PAYMENT" sap2010:WorkflowViewState.IdRef="Delay_6" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="659.2,24.8" sap2010:WorkflowViewState.IdRef="Sequence_503">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        
+                        <If Condition="[approval_reply OrElse (Not approval_subject AndAlso System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bCLEAR\b&quot;))]" DisplayName="If CLEAR" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="If_74">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_CLEAR">
+                              <Sequence DisplayName="CLEAR with retry: up to 3 tries, each try re-runs only the rows not done yet" sap2010:WorkflowViewState.IdRef="Sequence_RT_CLEAR">
+                                <Sequence.Variables>
+                                  <Variable x:TypeArguments="x:Int32" Default="0" Name="Try_No" />
+                                  <Variable x:TypeArguments="x:Int32" Default="0" Name="Try_Pending" />
+                                  <Variable x:TypeArguments="x:String" Default="" Name="Try_Summary" />
+                                </Sequence.Variables>
+                                <DoWhile Condition="[Try_Pending &gt; 0 AndAlso Try_No &lt; 3]" DisplayName="Try CLEAR up to 3 times" sap2010:WorkflowViewState.IdRef="DoWhile_RT_CLEAR">
+                                  <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_RT_CLEAR_Body">
+                                    <Assign DisplayName="Try_No + 1" sap2010:WorkflowViewState.IdRef="Assign_RT_CLEAR">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">[Try_No]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">[Try_No + 1]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <If Condition="[Try_No &gt; 1]" DisplayName="If a retry: restart Oracle (kill Java + Waterfox) for a clean screen" sap2010:WorkflowViewState.IdRef="If_RT_CLEAR">
+                                      <If.Then>
+                                        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_RT_CLEAR_Then">
+                                          <ui:LogMessage DisplayName="Log retry" sap2010:WorkflowViewState.IdRef="LogMessage_RT_CLEAR_1" Level="Warn" Message="[&quot;CLEAR retry &quot; + Try_No.ToString + &quot;/3 for &quot; + Try_Pending.ToString + &quot; failed row(s): &quot; + CurrentFile.Name]" />
+                                          <ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill jp2launcher.exe" sap2010:WorkflowViewState.IdRef="KillProcess_RT_CLEAR_1" ProcessName="jp2launcher.exe" />
+                                          <ui:KillProcess ContinueOnError="True" Process="{x:Null}" AppliesTo="All" DisplayName="Kill waterfox.exe" sap2010:WorkflowViewState.IdRef="KillProcess_RT_CLEAR_2" ProcessName="waterfox.exe" />
+                                          <Delay Duration="00:00:15" DisplayName="Wait 15 s before the retry" sap2010:WorkflowViewState.IdRef="Delay_RT_CLEAR" />
+                                        </Sequence>
+                                      </If.Then>
+                                    </If>
+                                    <TryCatch DisplayName="Try Clear_Process (an error ends this try, not the run)" sap2010:WorkflowViewState.IdRef="TryCatch_RT_CLEAR_1">
+                                      <TryCatch.Try>
+                                        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_RT_CLEAR_Try1">
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Clear_Process - Invoke Workflow File (Clear_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_CLEAR" UnSafe="False" WorkflowFileName="4_Clear\Clear_Process.xaml">
+
+                                                              <ui:InvokeWorkflowFile.Arguments>
+
+                                                                <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+
+                                                                <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+
+                                                                <InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument>
+
+                                                              </ui:InvokeWorkflowFile.Arguments>
+
+                                                            </ui:InvokeWorkflowFile>
+                                        </Sequence>
+                                      </TryCatch.Try>
+                                      <TryCatch.Catches>
+                                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_RT_CLEAR_1">
+                                          <ActivityAction x:TypeArguments="s:Exception">
+                                            <ActivityAction.Argument>
+                                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                            </ActivityAction.Argument>
+                                            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_RT_CLEAR_Catch1">
+                                              <ui:LogMessage DisplayName="Log Clear_Process error" sap2010:WorkflowViewState.IdRef="LogMessage_RT_CLEAR_2" Level="Error" Message="[&quot;Clear_Process try &quot; + Try_No.ToString + &quot;/3 stopped: &quot; + exception.Source + &quot; : &quot; + exception.Message]" />
+                                            </Sequence>
+                                          </ActivityAction>
+                                        </Catch>
+                                      </TryCatch.Catches>
+                                    </TryCatch>
+                                    <TryCatch DisplayName="Step_Retry_Check: note per row + which rows to retry" sap2010:WorkflowViewState.IdRef="TryCatch_RT_CLEAR_2">
+                                      <TryCatch.Try>
+                                        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_RT_CLEAR_Try2">
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Step_Retry_Check - Invoke Workflow File (Step_Retry_Check.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_RT_CLEAR" UnSafe="False" WorkflowFileName="Common\Step_Retry_Check.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
+                                              <InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="Step_Name">CLEAR</InArgument>
+                                              <InArgument x:TypeArguments="x:Int32" x:Key="Attempt">[Try_No]</InArgument>
+                                              <InArgument x:TypeArguments="x:Int32" x:Key="Max_Tries">[3]</InArgument>
+                                              <OutArgument x:TypeArguments="x:Int32" x:Key="Pending">[Try_Pending]</OutArgument>
+                                              <OutArgument x:TypeArguments="x:String" x:Key="Summary">[Try_Summary]</OutArgument>
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                          </ui:InvokeWorkflowFile>
+                                        </Sequence>
+                                      </TryCatch.Try>
+                                      <TryCatch.Catches>
+                                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_RT_CLEAR_2">
+                                          <ActivityAction x:TypeArguments="s:Exception">
+                                            <ActivityAction.Argument>
+                                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                            </ActivityAction.Argument>
+                                            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_RT_CLEAR_Catch2">
+                                              <Assign DisplayName="No retry when the check itself fails" sap2010:WorkflowViewState.IdRef="Assign_RT_CLEAR_2">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:Int32">[Try_Pending]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <ui:LogMessage DisplayName="Log check error" sap2010:WorkflowViewState.IdRef="LogMessage_RT_CLEAR_3" Level="Warn" Message="[&quot;Step_Retry_Check failed (CLEAR): &quot; + exception.Message]" />
+                                            </Sequence>
+                                          </ActivityAction>
+                                        </Catch>
+                                      </TryCatch.Catches>
+                                    </TryCatch>
+                                  </Sequence>
+                                </DoWhile>
+                              </Sequence>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="553.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_537">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <If Condition="[Not approval_subject AndAlso System.Text.RegularExpressions.Regex.IsMatch(If(mail_body, &quot;&quot;).ToUpper, &quot;\bRECON\b&quot;)]" DisplayName="If RECON" sap2010:WorkflowViewState.IdRef="If_RECON"><If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_Split_RECON"><TryCatch DisplayName="Try Recon" sap2010:WorkflowViewState.IdRef="TryCatch_RECON"><TryCatch.Try><Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_RECON_Try"><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Oracle_Ensure_Open (Recon needs Oracle open)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_FIN_1" UnSafe="False" WorkflowFileName="Common\Oracle_Ensure_Open.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument><InArgument x:TypeArguments="x:String" x:Key="user_password">[user_password]</InArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile><ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Recon_Process - Invoke Workflow File (Recon_Process.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Split_RECON" UnSafe="False" WorkflowFileName="7_Reconciliation\Recon_Process.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="x:String" x:Key="Input_File">[CurrentFile.FullName]</InArgument><InArgument x:TypeArguments="x:String" x:Key="Config_File">[Path.Combine(Environment.CurrentDirectory, "Excel", "Recon_Config.xlsx")]</InArgument><InArgument x:TypeArguments="x:String" x:Key="Save_Folder">[Path.Combine(Environment.CurrentDirectory, "GL_File", "Recon")]</InArgument><InArgument x:TypeArguments="x:String" x:Key="Report_Name">General Ledger - M&amp;J Report</InArgument><InArgument x:TypeArguments="x:String" x:Key="Sheet_Names">CASH,TT,GRN</InArgument><InArgument x:TypeArguments="x:String" x:Key="Account_Column">ACCOUNT</InArgument><InArgument x:TypeArguments="x:Int32" x:Key="Max_Wait_Minutes">30</InArgument><InArgument x:TypeArguments="x:Int32" x:Key="Extra_Days">0</InArgument><InArgument x:TypeArguments="x:Boolean" x:Key="Write_Back">True</InArgument><OutArgument x:TypeArguments="sd:DataTable" x:Key="Result_Table">[Recon_Table]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="Summary">[Recon_Summary]</OutArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile><Assign DisplayName="Recon_Summary + problem rows" sap2010:WorkflowViewState.IdRef="Assign_RECON"><Assign.To><OutArgument x:TypeArguments="x:String">[Recon_Summary]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[Recon_Summary + If(Recon_Table Is Nothing, &quot;&quot;, String.Concat(Recon_Table.AsEnumerable().Where(Function(r) r(&quot;Recon_Status&quot;).ToString.StartsWith(&quot;Not in GL&quot;) OrElse r(&quot;Recon_Status&quot;).ToString.StartsWith(&quot;GL not&quot;) OrElse r(&quot;Recon_Status&quot;).ToString.Contains(&quot;differs&quot;)).Select(Function(r) vbLf + r(&quot;Sheet&quot;).ToString + &quot; row &quot; + r(&quot;Excel_Row&quot;).ToString + &quot; &quot; + r(&quot;INVOICE_NO&quot;).ToString + &quot;: &quot; + r(&quot;Recon_Status&quot;).ToString)))]</InArgument></Assign.Value></Assign><ui:LogMessage DisplayName="Log recon" Level="Info" Message="[&quot;Recon: &quot; + Recon_Summary]" sap2010:WorkflowViewState.IdRef="LogMessage_RECON" /></Sequence></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_RECON"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exception" /></ActivityAction.Argument><Sequence DisplayName="Recon failed" sap2010:WorkflowViewState.IdRef="Sequence_RECON_Catch"><Assign DisplayName="Recon_Summary = failure" sap2010:WorkflowViewState.IdRef="Assign_RECON2"><Assign.To><OutArgument x:TypeArguments="x:String">[Recon_Summary]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[&quot;Reconciliation failed: &quot; + exception.Message]</InArgument></Assign.Value></Assign><ui:LogMessage DisplayName="Log recon error" Level="Warn" Message="[Recon_Summary]" sap2010:WorkflowViewState.IdRef="LogMessage_RECON2" /></Sequence></ActivityAction></Catch></TryCatch.Catches></TryCatch></Sequence></If.Then></If>
+                        <ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="KillProcess_5" ProcessName="waterfox.exe">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:KillProcess>
+                        <Delay Duration="00:01:00" sap:VirtualizedContainerService.HintSize="686,48" sap2010:WorkflowViewState.IdRef="Delay_7">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Delay>
+                      </Sequence>
+                    </TryCatch.Try>
+                    <TryCatch.Catches>
+                      <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_30">
+                        <ActivityAction x:TypeArguments="s:Exception">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="720,222" sap2010:WorkflowViewState.IdRef="Sequence_330">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="CommentOut_96">
+                              <ui:CommentOut.Body>
+                                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,169.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_514">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,109.33333333333333" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;Exception !&quot;]">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </ui:MessageBox>
+                                </Sequence>
+                              </ui:CommentOut.Body>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:CommentOut>
+                            <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="Screenshot.png" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" OutFile="[Error_Image]" Version="V5">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NTakeScreenshot>
+                            <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="686,48" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
+                              <ui:MultipleAssign.AssignOperations>
+                                <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_29">
+                                    <ui:AssignOperation.To>
+                                      <OutArgument x:TypeArguments="x:Boolean">[Err_Exception]</OutArgument>
+                                    </ui:AssignOperation.To>
+                                    <ui:AssignOperation.Value>
+                                      <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                    </ui:AssignOperation.Value>
+                                  </ui:AssignOperation>
+                                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_30">
+                                    <ui:AssignOperation.To>
+                                      <OutArgument x:TypeArguments="x:String">[Err_Exception_Msg]</OutArgument>
+                                    </ui:AssignOperation.To>
+                                    <ui:AssignOperation.Value>
+                                      <InArgument x:TypeArguments="x:String">[exception.Source +" : "+ exception.Message]</InArgument>
+                                    </ui:AssignOperation.Value>
+                                  </ui:AssignOperation>
+                                </scg:List>
+                              </ui:MultipleAssign.AssignOperations>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:MultipleAssign>
+                          </Sequence>
+                        </ActivityAction>
+                      </Catch>
+                    </TryCatch.Catches>
+                    <TryCatch.Finally>
+                      <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="720,279" sap2010:WorkflowViewState.IdRef="Sequence_329">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="CommentOut_97">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,169" sap2010:WorkflowViewState.IdRef="Sequence_512">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,109" sap2010:WorkflowViewState.IdRef="MessageBox_4" Text="[&quot;Finally!&quot;]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:MessageBox>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:CommentOut>
+                        <Sequence DisplayName="Sequence Report Mail" sap:VirtualizedContainerService.HintSize="650,48" sap2010:WorkflowViewState.IdRef="Sequence_324">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="True" DisplayName="mail_report_send - Invoke Workflow File (mail_report_send.xaml)" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_86" UnSafe="False" WorkflowFileName="Common\mail_report_send.xaml">
+                                  <ui:InvokeWorkflowFile.Arguments>
+                                    <InArgument x:TypeArguments="x:String" x:Key="Err_Exception_Msg">[Err_Exception_Msg]</InArgument>
+                                    <InArgument x:TypeArguments="x:Boolean" x:Key="Err_Exception">[Err_Exception]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="statement_file_report">[CurrentFile.FullName]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="mail_to">[sender]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="Recon_Summary">[Recon_Summary]</InArgument>
+                                  </ui:InvokeWorkflowFile.Arguments>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:InvokeWorkflowFile><ui:InvokeCode Language="VBNet" ContinueOnError="True" DisplayName="Keep a copy in Output\&lt;date&gt;" sap2010:WorkflowViewState.IdRef="InvokeCode_FIN_2" Code="Dim d As String = System.IO.Path.Combine(Environment.CurrentDirectory, &quot;Output&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd&quot;))&#xA;System.IO.Directory.CreateDirectory(d)&#xA;Dim t As String = System.IO.Path.Combine(d, DateTime.Now.ToString(&quot;HHmmss&quot;) + &quot;_&quot; + System.IO.Path.GetFileName(f))&#xA;System.IO.File.Copy(f, t, True)&#xA;Console.WriteLine(&quot;Copied to &quot; + t)"><ui:InvokeCode.Arguments><InArgument x:TypeArguments="x:String" x:Key="f">[CurrentFile.FullName]</InArgument></ui:InvokeCode.Arguments></ui:InvokeCode><ui:LogMessage DisplayName="Log copy" Level="Info" Message="[&quot;Workbook kept in Output\&quot; + DateTime.Now.ToString(&quot;yyyy-MM-dd&quot;) + &quot;: &quot; + CurrentFile.Name]" sap2010:WorkflowViewState.IdRef="LogMessage_FIN_3" />
+                              </Sequence>
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="CommentOut_107">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,244" sap2010:WorkflowViewState.IdRef="Sequence_558">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[&quot;C:\Users\Emon\Desktop\Accounts Payable\Output\&quot;+CurrentFile.Name]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="616,184" sap2010:WorkflowViewState.IdRef="MoveFile_4" Overwrite="True" Path="[CurrentFile.FullName]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:MoveFile>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                        </ui:CommentOut>
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,48" sap2010:WorkflowViewState.IdRef="CommentOut_108">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,228" sap2010:WorkflowViewState.IdRef="Sequence_559">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:RenameFileX DisplayName="Rename File" FilePath="[&quot;C:\Users\Emon\Desktop\Accounts Payable\Output\&quot;+CurrentFile.Name]" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="RenameFileX_3" KeepExtension="True" NewName="[DateTime.Now.ToString(&quot;d-MMM-yyyy.HH.mm.ss&quot;, System.Globalization.CultureInfo.InvariantCulture)]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:RenameFileX>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                        </ui:CommentOut>
+                      </Sequence>
+                    </TryCatch.Finally>
+                  </TryCatch>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEachFileX.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:ForEachFileX>
+          
+          
+        </Sequence>
+      </ui:InterruptibleWhile.Body>
+      <ui:InterruptibleWhile.Condition>
+        <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_1" Value="True" />
+      </ui:InterruptibleWhile.Condition>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InterruptibleWhile>
+  </Sequence>
 </Activity>

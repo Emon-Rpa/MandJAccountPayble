@@ -8,6 +8,7 @@
     <x:Property Name="Save_Folder" Type="InArgument(x:String)" />
     <x:Property Name="Saved_File" Type="OutArgument(x:String)" />
     <x:Property Name="File_Name" Type="InArgument(x:String)" />
+    <x:Property Name="Skip_Download" Type="InArgument(x:Boolean)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -577,6 +578,7 @@
         </Sequence>
       </If.Then>
     </If>
+    <If Condition="[Not Skip_Download]" DisplayName="If download wanted" sap2010:WorkflowViewState.IdRef="If_901"><If.Then><Sequence DisplayName="Download output" sap2010:WorkflowViewState.IdRef="Sequence_902">
     <Assign DisplayName="Saved_File" sap2010:WorkflowViewState.IdRef="Assign_156">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[Saved_File]</OutArgument>
@@ -631,5 +633,6 @@
     </ui:TypeInto>
     <Delay Duration="00:00:04" sap2010:WorkflowViewState.IdRef="Delay_162" />
     <ui:LogMessage DisplayName="Log saved file" sap2010:WorkflowViewState.IdRef="LogMessage_163" Level="Info" Message="[&quot;Report saved: &quot; + Saved_File + &quot; (request &quot; + Request_ID + &quot;)&quot;]" />
+    </Sequence></If.Then></If>
   </Sequence>
 </Activity>

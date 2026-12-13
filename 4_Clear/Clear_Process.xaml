@@ -173,7 +173,9 @@
     <Sequence.Variables>
       <Variable x:TypeArguments="si:FileInfo" Default="[New FileInfo(Input_File)]" Name="CurrentFile" />
       <Variable x:TypeArguments="sd:DataTable" Name="Payment_Table" />
+      <Variable x:TypeArguments="x:String" Default="%Dummy A/C%RPA%" Name="EUR_Payment_Bank_Account" />
       <Variable x:TypeArguments="scg:List(x:String)" Default="[New List(Of String) From {&quot;CASH&quot;,&quot;TT&quot;,&quot;GRN&quot;}]" Name="sheetList" />
+      <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="workbookSheets" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -267,7 +269,8 @@
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
       </ui:InvokeWorkflowFile>
-      <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="486.4,557.6" sap2010:WorkflowViewState.IdRef="ForEach`1_34" Values="[sheetList]">
+      <ui:GetSheets DisplayName="Get sheets of the workbook (only CASH/TT/GRN that exist are cleared)" sap2010:WorkflowViewState.IdRef="GetSheets_1" WorkbookPath="[CurrentFile.FullName]" Result="[workbookSheets]" />
+      <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="486.4,557.6" sap2010:WorkflowViewState.IdRef="ForEach`1_34" Values="[sheetList.Where(Function(sn) workbookSheets.Contains(sn)).ToList]">
         <ui:ForEach.Body>
           <ActivityAction x:TypeArguments="x:String">
             <ActivityAction.Argument>
@@ -302,6 +305,12 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </ui:ReadRange>
+                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="If t Is Nothing OrElse Not t.Columns.Contains(&quot;Action&quot;) Then Return&#xA;For Each n As String In New String() {&quot;Pay_Part&quot;, &quot;Pay_Parent&quot;, &quot;Payment_Number&quot;, &quot;Clear_Transaction&quot;, &quot;Report&quot;, &quot;TO_ACCOUNT&quot;, &quot;TT_Payment_Number&quot;, &quot;TT_Clear_Transaction&quot;, &quot;COMMISION_TT_Payment_Number&quot;, &quot;COMMISION_TT_Clear_Transaction&quot;, &quot;EUR_Payment_Number&quot;, &quot;EUR_Clear_Transaction&quot;}&#xA;    If Not t.Columns.Contains(n) Then t.Columns.Add(n, GetType(String))&#xA;Next&#xA;Dim g As Func(Of DataRow, String, String) = Function(r As DataRow, c As String) If(r.Table.Columns.Contains(c) AndAlso Not IsDBNull(r(c)) AndAlso r(c) IsNot Nothing, r(c).ToString.Trim, &quot;&quot;)&#xA;Dim parents As New List(Of DataRow)&#xA;For Each r As DataRow In t.Rows&#xA;    If g(r, &quot;Action&quot;).ToUpper = &quot;INVOICE_TT&quot; AndAlso g(r, &quot;Pay_Part&quot;) = &quot;&quot; Then parents.Add(r)&#xA;Next&#xA;Dim made As Integer = 0&#xA;For Each p As DataRow In parents&#xA;    ' part, payment column, clear column, bank account&#xA;    Dim parts As New List(Of String())&#xA;    &apos; order: EUR, COM, TT (user 2026-12-01: clear in reverse order)&#xA;    If g(p, &quot;Is_EUR&quot;).ToUpper = &quot;Y&quot; Then parts.Add(New String() {&quot;EUR&quot;, &quot;EUR_Payment_Number&quot;, &quot;EUR_Clear_Transaction&quot;, eurBank})&#xA;    parts.Add(New String() {&quot;COM&quot;, &quot;COMMISION_TT_Payment_Number&quot;, &quot;COMMISION_TT_Clear_Transaction&quot;, g(p, &quot;TO_ACCOUNT&quot;)})&#xA;    parts.Add(New String() {&quot;TT&quot;, &quot;TT_Payment_Number&quot;, &quot;TT_Clear_Transaction&quot;, g(p, &quot;TO_ACCOUNT&quot;)})&#xA;    For Each pt As String() In parts&#xA;        If g(p, pt(1)) = &quot;&quot; Then Continue For&#xA;        Dim c As DataRow = t.NewRow()&#xA;        c.ItemArray = p.ItemArray&#xA;        c(&quot;Pay_Part&quot;) = pt(0)&#xA;        c(&quot;Pay_Parent&quot;) = t.Rows.IndexOf(p).ToString&#xA;        c(&quot;Payment_Number&quot;) = g(p, pt(1))&#xA;        c(&quot;Clear_Transaction&quot;) = g(p, pt(2))&#xA;        c(&quot;TO_ACCOUNT&quot;) = pt(3)&#xA;        c(&quot;Report&quot;) = &quot;&quot;&#xA;        t.Rows.Add(c)&#xA;        made += 1&#xA;    Next&#xA;Next&#xA;If made &gt; 0 Then Console.WriteLine(&quot;Clear split: &quot; + made.ToString + &quot; TT/COM/EUR clear rows from &quot; + parents.Count.ToString + &quot; INVOICE_TT rows&quot;)" DisplayName="Split INVOICE_TT rows into TT / COM / EUR clear rows" sap2010:WorkflowViewState.IdRef="InvokeCode_ClearSplit">
+                      <ui:InvokeCode.Arguments>
+                        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="t">[Payment_Table]</InOutArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="eurBank">[EUR_Payment_Bank_Account]</InArgument>
+                      </ui:InvokeCode.Arguments>
+                    </ui:InvokeCode>
                     <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[Payment_Table]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="416,56.8" sap2010:WorkflowViewState.IdRef="ForEachRow_15">
                       <ui:ForEachRow.Body>
                         <ActivityAction x:TypeArguments="sd:DataRow">
@@ -403,7 +412,7 @@
                                     </sap:WorkflowViewStateService.ViewState>
                                     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Clear_Transaction - Invoke Workflow File (Clear_Transaction.xaml)" sap:VirtualizedContainerService.HintSize="472.6666666666667,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_121" UnSafe="False" WorkflowFileName="4_Clear\Clear_Transaction.xaml">
                                       <ui:InvokeWorkflowFile.Arguments>
-                                        <InArgument x:TypeArguments="x:String" x:Key="Account_Number">["%"+PaymentRow(1).ToString.Substring(0, 2) &amp; "%" &amp; PaymentRow(1).ToString.Substring(2, 7) &amp; "%" &amp; PaymentRow(1).ToString.Substring(9, 2)+"%"]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="Account_Number">[If(PaymentRow(1).ToString.Contains(&quot;%&quot;), PaymentRow(1).ToString.Trim, If(PaymentRow(1).ToString.Trim.Length = 11, "%" + PaymentRow(1).ToString.Trim.Substring(0, 2) + "%" + PaymentRow(1).ToString.Trim.Substring(2, 7) + "%" + PaymentRow(1).ToString.Trim.Substring(9, 2) + "%", If(PaymentRow(1).ToString.Trim.Contains("-"), "%" + String.Join("%", PaymentRow(1).ToString.Trim.Split("-"c)) + "%", If(PaymentRow(1).ToString.Trim.Length = 13, "%" + PaymentRow(1).ToString.Trim.Substring(0, 3) + "%" + PaymentRow(1).ToString.Trim.Substring(3, 3) + "%" + PaymentRow(1).ToString.Trim.Substring(6).TrimStart("0"c) + "%", "%" + String.Join("%", Enumerable.Range(0, CInt(Math.Ceiling(PaymentRow(1).ToString.Trim.Length / 3.0))).Select(Function(gi) PaymentRow(1).ToString.Trim.Substring(gi * 3, Math.Min(3, PaymentRow(1).ToString.Trim.Length - gi * 3)))) + "%"))))]</InArgument>
                                         <InArgument x:TypeArguments="x:String" x:Key="payment_number">[PaymentRow("Payment_Number").ToString]</InArgument>
                                         <InArgument x:TypeArguments="x:String" x:Key="Invoice_Date">[PaymentRow("INVOICE_DATE").ToString]</InArgument>
                                         <OutArgument x:TypeArguments="x:Boolean" x:Key="clear_transaction">[clear_bool]</OutArgument>
@@ -554,6 +563,11 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </ui:ForEachRow>
+                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="If t Is Nothing OrElse Not t.Columns.Contains(&quot;Pay_Part&quot;) Then Return&#xA;Dim g As Func(Of DataRow, String, String) = Function(r As DataRow, c As String) If(r.Table.Columns.Contains(c) AndAlso Not IsDBNull(r(c)) AndAlso r(c) IsNot Nothing, r(c).ToString.Trim, &quot;&quot;)&#xA;Dim kids As List(Of DataRow) = t.Rows.Cast(Of DataRow).Where(Function(r) g(r, &quot;Pay_Part&quot;) &lt;&gt; &quot;&quot;).ToList&#xA;For Each k As DataRow In kids&#xA;    Dim p As DataRow = t.Rows(CInt(g(k, &quot;Pay_Parent&quot;)))&#xA;    Dim part As String = g(k, &quot;Pay_Part&quot;)&#xA;    Dim col As String = If(part = &quot;TT&quot;, &quot;TT_Clear_Transaction&quot;, If(part = &quot;COM&quot;, &quot;COMMISION_TT_Clear_Transaction&quot;, &quot;EUR_Clear_Transaction&quot;))&#xA;    Dim cv As String = g(k, &quot;Clear_Transaction&quot;)&#xA;    p(col) = cv&#xA;    Dim note As String = part + &quot; clear: &quot; + If(cv = &quot;&quot;, &quot;not run&quot;, cv)&#xA;    Dim rep As String = g(p, &quot;Report&quot;)&#xA;    Dim kept As List(Of String) = rep.Split(&quot;|&quot;c).Select(Function(x) x.Trim).Where(Function(x) x &lt;&gt; &quot;&quot; AndAlso Not x.StartsWith(part + &quot; clear:&quot;)).ToList&#xA;    kept.Add(note)&#xA;    p(&quot;Report&quot;) = String.Join(&quot; | &quot;, kept)&#xA;Next&#xA;For Each k As DataRow In kids&#xA;    t.Rows.Remove(k)&#xA;Next&#xA;t.Columns.Remove(&quot;Pay_Part&quot;)&#xA;t.Columns.Remove(&quot;Pay_Parent&quot;)" DisplayName="Merge TT / COM / EUR clear results into the INVOICE_TT row" sap2010:WorkflowViewState.IdRef="InvokeCode_ClearMerge">
+                      <ui:InvokeCode.Arguments>
+                        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="t">[Payment_Table]</InOutArgument>
+                      </ui:InvokeCode.Arguments>
+                    </ui:InvokeCode>
                     <ui:WriteRange StartingCell="{x:Null}" WorkbookPathResource="{x:Null}" DataTable="[Payment_Table]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="WriteRange_13" SheetName="[currentText]" WorkbookPath="[CurrentFile.FullName]">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">

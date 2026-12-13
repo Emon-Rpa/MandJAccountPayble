@@ -1,4 +1,4 @@
-﻿<Activity mc:Ignorable="sap sap2010" x:Class="JavaEntry" this:JavaEntry.Description="TT LC- 5636610880 Ref-6630612730 A.J TRADING SRL EUR 174.64" this:JavaEntry.InvoiceAmount="99999" this:JavaEntry.Currency="BDT" this:JavaEntry.LC_CONTEXT="None" this:JavaEntry.LC_NO="411011946098" this:JavaEntry.InvoiceNumber="LC_NO_FEB-2-5" this:JavaEntry.BatchName="%GFL Invoice Preparation%" this:JavaEntry.Type="Standard" this:JavaEntry.TradingPartner="Dhaka Bank Ltd" this:JavaEntry.SupplierSiteName="BANK CHARGES" this:JavaEntry.InvoiceDate="30-DEC-2025" this:JavaEntry.PaymentMethod="Advice" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="JavaEntry" this:JavaEntry.Description="TT LC- 5636610880 Ref-6630612730 A.J TRADING SRL EUR 174.64" this:JavaEntry.InvoiceAmount="99999" this:JavaEntry.Currency="BDT" this:JavaEntry.LC_CONTEXT="None" this:JavaEntry.LC_NO="411011946098" this:JavaEntry.InvoiceNumber="LC_NO_FEB-2-5" this:JavaEntry.BatchName="%GFL Invoice Preparation%" this:JavaEntry.Type="Standard" this:JavaEntry.TradingPartner="Dhaka Bank Ltd" this:JavaEntry.SupplierSiteName="BANK CHARGES" this:JavaEntry.InvoiceDate="30-DEC-2025" this:JavaEntry.PaymentMethod="Advice" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="Result" Type="OutArgument(x:String)" />
     <x:Property Name="Description" Type="InArgument(x:String)" />
@@ -118,7 +118,7 @@
       <AssemblyReference>NPOI.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="JavaEntry" sap:VirtualizedContainerService.HintSize="1321,4391" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="JavaEntry" sap:VirtualizedContainerService.HintSize="1490,4443" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Default="False" Name="LC_NOT_FOUND" />
     </Sequence.Variables>
@@ -127,21 +127,21 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Oracle Applications - TEST2" HealingAgentBehavior="[UiPath.UIAutomationNext.Enums.NHealingAgentBehavior.Disabled]" sap:VirtualizedContainerService.HintSize="558,4368" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="96094f71-f75f-4805-a1b9-90908dd365f2" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Oracle Applications - TEST2" HealingAgentBehavior="[UiPath.UIAutomationNext.Enums.NHealingAgentBehavior.Disabled]" sap:VirtualizedContainerService.HintSize="722,4420" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="96094f71-f75f-4805-a1b9-90908dd365f2" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="556,4122" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="720,4173" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NCheckState DisplayName="Check App State 'Invoice Workbench (GFL …'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="522,4062" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Version="V5">
+            <uix:NCheckState DisplayName="Check App State 'Invoice Workbench (GFL …'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="686,4113" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Version="V5">
               <uix:NCheckState.IfExists>
-                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="520,3551" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="684,3551" sap2010:WorkflowViewState.IdRef="Sequence_5">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="x:Boolean" Name="Invoice_Exists" />
                     <Variable x:TypeArguments="x:Boolean" Name="reciept_window" />
@@ -152,7 +152,7 @@
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Click 'New'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,57.333333333333336" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Timeout="1" Version="V5">
+                  <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Click 'New'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="650,57" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Timeout="1" Version="V5">
                     <uix:NClick.Target>
                       <uix:TargetAnchorable CVScreenId="edb7affe-6587-4447-a11a-d7ceda96a4a6" ContentHash="Xui6X6zBfUafrva5K0sniA" CvElementArea="16, 70, 25, 22" CvType="Icon" DesignTimeRectangle="16, 70, 26, 22" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;java cls='ToolBar' idx='47' role='tool bar' /&gt;&lt;java name='New' role='push button' /&gt;" Guid="041ffaae-e88c-47f1-ad03-c12c341af550" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAB4AAAAaCAYAAACgoey0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAADxSURBVEhL7ZMxEoIwEEVzp7RWFh6FO9FYWnkU7qTz0e/8LEkIOzE2LvMY2EBedglhmqbHLyLgtCzLcIJNjOIv7sY8z5uc0l0MIcDfYseULmLKCHJu8V6rcjICaYxx845SFOeoydhegGu3mK06ItNwiz0yDbdYN0eLLPCY43rv3lxY8Z6Mi0JQGuJLbDtlqYpzQRkWpGHFfLZEk1hlyCdV6vEWf+4r37kqtjIdT6os4RHz22pON9kqRnUKKxbsvE1iK7MLSSaSVtuxHEUxhTVZMlEv8VFa2ps8bxOktVIvRfG3+Z34dr9ukiMI2Lnny2k4T29tr3LZ1rCHAAAAAElFTkSuQmCC" InformativeScreenshot="2fce9c7fc738b5a208a278a30e4504cb.png" Reference="x-dYtJ0CPEyJdZOvmMdbqQ/eY1jsQOe3UySl_Ce0h_7gw" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
                         <uix:TargetAnchorable.Anchors>
@@ -169,7 +169,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </uix:NClick>
-                  <Sequence DisplayName="Sequence Simulate Entry" sap:VirtualizedContainerService.HintSize="486,1370" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                  <Sequence DisplayName="Sequence Simulate Entry" sap:VirtualizedContainerService.HintSize="650,1370" sap2010:WorkflowViewState.IdRef="Sequence_23">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:String" Default="1" Name="entry_intex" />
                       <Variable x:TypeArguments="x:String" Default="VTextField3928" Name="TypeRow" />
@@ -180,7 +180,7 @@
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DeselectAfter="False" DisplayName="Type Into 'Type'" EmptyFieldMode="SingleLine" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_16" InteractionMode="SameAsCard" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Text="[string.Format(&quot;{0}[k(tab)]&quot;, Type)]" Version="V5">
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DeselectAfter="False" DisplayName="Type Into 'Type'" EmptyFieldMode="SingleLine" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_16" InteractionMode="SameAsCard" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Text="[string.Format(&quot;{0}[k(tab)]&quot;, Type)]" Version="V5">
                       <uix:NTypeInto.Target>
                         <uix:TargetAnchorable DesignTimeRectangle="711, 296, 101, 36" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;java name='Invoice Workbench (* Payable Invoice) -*' matching:name='fuzzy' fuzzylevel:name='0.0' role='internal frame' /&gt;&lt;java name='Type RequiredList of Values' role='text' javastate='enabled,focusable,visible,showing,editable,single line' check:text='Standard' /&gt;" Guid="1f2fbe65-d212-4a40-b329-bd90c5b3e45d" InformativeScreenshot="478ad8c1f575c6ced11dd66602e6a861.png" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]">
                           <uix:TargetAnchorable.Anchors>
@@ -191,7 +191,7 @@
                         </uix:TargetAnchorable>
                       </uix:NTypeInto.Target>
                     </uix:NTypeInto>
-                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="[UiPath.UIAutomationNext.Enums.NClickMode.None]" ClipboardMode="Never" DisplayName="Type Into 'Trading Partner'" EmptyFieldMode="SingleLine" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_21" InteractionMode="SameAsCard" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Text="[string.Format(&quot;{0}[k(tab)]&quot;, TradingPartner)]" Version="V5">
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="[UiPath.UIAutomationNext.Enums.NClickMode.None]" ClipboardMode="Never" DisplayName="Type Into 'Trading Partner'" EmptyFieldMode="SingleLine" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_21" InteractionMode="SameAsCard" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Text="[string.Format(&quot;{0}[k(tab)]&quot;, TradingPartner)]" Version="V5">
                       <uix:NTypeInto.Target>
                         <uix:TargetAnchorable DesignTimeRectangle="1044, 320, 273, 36" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzyAccuracy="0.9" FuzzySelectorArgument="&lt;java name='Invoice Workbench (* Payable Invoice) - *' matching:name='fuzzy' fuzzylevel:name='0.0' role='internal frame' /&gt;&lt;java name='Trading Partner RequiredList of Values' matching:name='fuzzy' fuzzylevel:name='0.0' role='text' javastate='enabled,focusable,visible,showing,editable,single line' check:text='' /&gt;" Guid="4cc42d8d-b21a-456f-99bc-2da3aa38d164" InformativeScreenshot="d13fd22dd5fdbbef0de1ff5eb345ce1b.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.None]">
                           <uix:TargetAnchorable.Anchors>
@@ -208,7 +208,7 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </uix:NTypeInto>
-                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ok_pop_up - Invoke Workflow File (ok_pop_up.xaml)" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ok_pop_up - Invoke Workflow File (ok_pop_up.xaml)" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False">
                       <ui:InvokeWorkflowFile.Arguments>
                         <scg:Dictionary x:TypeArguments="x:String, Argument" />
                       </ui:InvokeWorkflowFile.Arguments>
@@ -224,23 +224,32 @@
                         </InArgument>
                       </ui:InvokeWorkflowFile.WorkflowFileName>
                     </ui:InvokeWorkflowFile>
-                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="[UiPath.UIAutomationNext.Enums.NClickMode.Double]" ClipboardMode="Never" ContinueOnError="True" DisplayName="Type Into 'text Supplier Num Requi…'" EmptyFieldMode="SingleLine" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="SameAsCard" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Text="[string.Format(&quot;{0}[k(tab)]&quot;, SupplierSiteName)]" Version="V5">
-                      <uix:NTypeInto.Target>
-                        <uix:TargetAnchorable DesignTimeRectangle="1173, 320, 317, 36" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;java name='Invoice Workbench (* Payable Invoice) - *' matching:name='fuzzy' fuzzylevel:name='0.0' role='internal frame' /&gt;&lt;java name='Supplier Site Name RequiredList of Values' role='text' cls='VTextField' hasTableAncestor='0' javastate='enabled,focusable,visible,showing,editable,single line' check:text='' /&gt;" Guid="06ae43cb-42c6-4fdd-8657-8d055862f5ee" InformativeScreenshot="156abbf01816c8cc9bb9aa4d69031e98.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Complete">
-                          <uix:TargetAnchorable.Anchors>
-                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                              <uix:Target CVScreenId="078744aa-1319-4d4e-9855-b15e539de39f" DesignTimeRectangle="1173, 212, 317, 36" ElementType="Text" FuzzySelectorArgument="&lt;java name='Invoice Workbench (* Payable Invoice) - *' role='internal frame' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;java cls='FolderPrompt' role='text' check:text='Supplier Site Name' /&gt;" Guid="59a2aea2-bf8c-4e78-a275-ba9260f3e7eb" SearchSteps="FuzzySelector" />
-                            </scg:List>
-                          </uix:TargetAnchorable.Anchors>
-                        </uix:TargetAnchorable>
-                      </uix:NTypeInto.Target>
-                      <sap:WorkflowViewStateService.ViewState>
-                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                        </scg:Dictionary>
-                      </sap:WorkflowViewStateService.ViewState>
-                    </uix:NTypeInto>
+                    <If Condition="[Not String.IsNullOrWhiteSpace(SupplierSiteName)]" DisplayName="If a supplier site is given (empty: Oracle default site)">
+                      <If.Then>
+                        <Sequence DisplayName="Then">
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="[UiPath.UIAutomationNext.Enums.NClickMode.Double]" ClipboardMode="Never" ContinueOnError="True" DisplayName="Type Into 'text Supplier Num Requi…'" EmptyFieldMode="SingleLine" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="SameAsCard" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Text="[string.Format(&quot;{0}[k(tab)]&quot;, SupplierSiteName)]" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable DesignTimeRectangle="1173, 320, 317, 36" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;java name='Invoice Workbench (* Payable Invoice) - *' matching:name='fuzzy' fuzzylevel:name='0.0' role='internal frame' /&gt;&lt;java name='Supplier Site Name RequiredList of Values' role='text' cls='VTextField' hasTableAncestor='0' javastate='enabled,focusable,visible,showing,editable,single line' check:text='' /&gt;" Guid="06ae43cb-42c6-4fdd-8657-8d055862f5ee" InformativeScreenshot="156abbf01816c8cc9bb9aa4d69031e98.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Complete">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CVScreenId="078744aa-1319-4d4e-9855-b15e539de39f" DesignTimeRectangle="1173, 212, 317, 36" ElementType="Text" FuzzySelectorArgument="&lt;java name='Invoice Workbench (* Payable Invoice) - *' role='internal frame' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;java cls='FolderPrompt' role='text' check:text='Supplier Site Name' /&gt;" Guid="59a2aea2-bf8c-4e78-a275-ba9260f3e7eb" SearchSteps="FuzzySelector" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NTypeInto.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NTypeInto>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence DisplayName="Else" />
+                      </If.Else>
+                    </If>
                     <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Invoice Date'" EmptyFieldMode="SingleLine" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_17" InteractionMode="SameAsCard" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Text="[string.Format(&quot;{0}[k(tab)]&quot;, InvoiceDate)]" Version="V5">
                       <uix:NTypeInto.Target>
                         <uix:TargetAnchorable DesignTimeRectangle="907, 320, 231, 36" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzyAccuracy="0.7" FuzzySelectorArgument="&lt;java name='Invoice Workbench (* Payable Invoice) - *' matching:name='fuzzy' fuzzylevel:name='0.0' role='internal frame' /&gt;&lt;java name='Invoice Date RequiredList of Values' role='text' cls='VTextField' javastate='enabled,focusable,visible,showing,editable,single line' check:text='' /&gt;" Guid="896544bc-0d9d-4c52-8e8f-9b95022c1de7" InformativeScreenshot="db66fdf4fd0c3aa68b41bf0631c3b7a1.png" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="None" />
@@ -293,7 +302,7 @@
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ok_pop_up - Invoke Workflow File (ok_pop_up.xaml)" sap:VirtualizedContainerService.HintSize="416,61.333333333333336" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Common\ok_pop_up.xaml">
+                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ok_pop_up - Invoke Workflow File (ok_pop_up.xaml)" sap:VirtualizedContainerService.HintSize="416,61.333333333333336" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Common\ok_pop_up.xaml">
                           <ui:InvokeWorkflowFile.Arguments>
                             <scg:Dictionary x:TypeArguments="x:String, Argument" />
                           </ui:InvokeWorkflowFile.Arguments>
@@ -489,7 +498,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </uix:NTypeInto>
-                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ok_pop_up - Invoke Workflow File (ok_pop_up.xaml)" sap:VirtualizedContainerService.HintSize="486,57.333333333333336" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Common\ok_pop_up.xaml">
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ok_pop_up - Invoke Workflow File (ok_pop_up.xaml)" sap:VirtualizedContainerService.HintSize="486,57.333333333333336" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Common\ok_pop_up.xaml">
                     <ui:InvokeWorkflowFile.Arguments>
                       <scg:Dictionary x:TypeArguments="x:String, Argument" />
                     </ui:InvokeWorkflowFile.Arguments>

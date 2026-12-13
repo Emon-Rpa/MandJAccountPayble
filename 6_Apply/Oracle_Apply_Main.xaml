@@ -104,18 +104,24 @@
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="Oracle_Apply_Main" sap:VirtualizedContainerService.HintSize="1471,6053" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:Int32" Default="5" Name="GRN_Limit" />
-      <Variable x:TypeArguments="x:Int32" Default="1" Name="Max_Entries" />
-      <Variable x:TypeArguments="x:String" Default="26-FEB-2026" Name="Invoice_Date" />
-      <Variable x:TypeArguments="x:String" Name="Report_File" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="GRN_Limit" />
+      <Variable x:TypeArguments="x:Int32" Default="2" Name="Max_Entries" />
+      <Variable x:TypeArguments="x:String" Default="30-NOV-2026" Name="Invoice_Date" />
+      <Variable x:TypeArguments="x:Boolean" Default="True" Name="Do_Login" />
+      <Variable x:TypeArguments="x:String" Default="rpa_user" Name="user_name" />
+      <Variable x:TypeArguments="x:String" Default="123456" Name="user_password" />
+      <Variable x:TypeArguments="x:String" Default="GFL" Name="Login_Unit" />
+      <Variable x:TypeArguments="x:Boolean" Name="Java_Open" />
+      <Variable x:TypeArguments="x:Int32" Name="Wait_Count" />
+      <Variable x:TypeArguments="x:String" Default="C:\Users\Emon\Documents\UiPath\Live\AccountsPayableProd\Apply_File\Unit\Prepayment_GFL_AsOn_30-NOV-2026_81460217.xls" Name="Report_File" />
       <Variable x:TypeArguments="x:String" Name="As_On_Date" />
       <Variable x:TypeArguments="x:String" Default="Prepayment Garments Query - M&amp;JIT Report" Name="Report_Name" />
       <Variable x:TypeArguments="x:Boolean" Default="False" Name="Download_New" />
       <Variable x:TypeArguments="x:Boolean" Default="False" Name="Skip_GRN_Search" />
-      <Variable x:TypeArguments="x:String" Name="Only_Invoice" />
+      <Variable x:TypeArguments="x:String" Default="5638611451 Aug-64;5638611451 Sep-99" Name="Only_Invoice" />
       <Variable x:TypeArguments="x:Int32" Default="30" Name="Max_Wait_Minutes" />
-      <Variable x:TypeArguments="x:String" Default="CAL" Name="Unit_Filter" />
-      <Variable x:TypeArguments="x:String" Default="HSBC-BP" Name="Bank_Filter" />
+      <Variable x:TypeArguments="x:String" Default="GFL" Name="Unit_Filter" />
+      <Variable x:TypeArguments="x:String" Default="" Name="Bank_Filter" />
       <Variable x:TypeArguments="x:Int32" Default="3" Name="Max_Errors" />
       <Variable x:TypeArguments="x:String" Name="Log_File" />
       <Variable x:TypeArguments="x:Int32" Default="0" Name="Completed_Count" />
@@ -142,6 +148,8 @@
       <Variable x:TypeArguments="x:String" Name="New_Invoice" />
       <Variable x:TypeArguments="x:String" Name="Create_Status" />
       <Variable x:TypeArguments="x:String" Name="Log_Path" />
+      <Variable x:TypeArguments="x:String" Name="Apply_Report_Msg" />
+      <Variable x:TypeArguments="x:String" Name="Run_Start" />
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="Grn_Cache" />
       <Variable x:TypeArguments="x:Int32" Name="Searched" />
       <Variable x:TypeArguments="x:Int32" Name="Found" />
@@ -222,6 +230,68 @@
       </Assign.Value>
     </Assign>
     <ui:LogMessage DisplayName="Log" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Apply run start | GRN_Limit=&quot; + GRN_Limit.ToString + &quot; | Max_Entries=&quot; + Max_Entries.ToString + &quot; | Invoice_Date=&quot; + Invoice_Date + &quot; | Unit_Filter=&quot; + Unit_Filter + &quot; | Bank_Filter=&quot; + Bank_Filter + &quot; | Report_File=&quot; + Report_File]" />
+    <If Condition="[Do_Login]" DisplayName="Login and open Payable Invoice" sap2010:WorkflowViewState.IdRef="If_Login_1">
+      <If.Then>
+        <Sequence DisplayName="Login" sap2010:WorkflowViewState.IdRef="Sequence_Login_1">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="login - Invoke Workflow File (login.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Login_1" UnSafe="False" WorkflowFileName="Common\login.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="pass">[user_password]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="OpenJava - Invoke Workflow File (OpenJava.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Login_2" UnSafe="False" WorkflowFileName="Common\OpenJava.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="UNIT">[If(String.IsNullOrWhiteSpace(Unit_Filter), Login_Unit, Unit_Filter)]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="WARNINGBOX - Invoke Workflow File (WARNINGBOX.xaml)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Login_3" UnSafe="False" WorkflowFileName="Common\WARNINGBOX.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign sap2010:WorkflowViewState.IdRef="Assign_Login_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[Wait_Count]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <DoWhile Condition="[Not Java_Open AndAlso Wait_Count &lt; 30]" DisplayName="Wait for Oracle Java window (up to ~2.5 min)" sap2010:WorkflowViewState.IdRef="DoWhile_Login_1">
+            <Sequence DisplayName="Check" sap2010:WorkflowViewState.IdRef="Sequence_Login_2">
+              <ui:UiElementExists DisplayName="Element Exists 'Oracle Applications'" Exists="[Java_Open]" sap2010:WorkflowViewState.IdRef="UiElementExists_Login_1">
+                <ui:UiElementExists.Target>
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5d2f8a10-3c4b-4e6f-9a1b-7c8d9e0f1a21" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" TimeoutMS="2000">
+                    <ui:Target.WaitForReady>
+                      <InArgument x:TypeArguments="ui:WaitForReady" />
+                    </ui:Target.WaitForReady>
+                  </ui:Target>
+                </ui:UiElementExists.Target>
+              </ui:UiElementExists>
+              <If Condition="[Not Java_Open]" sap2010:WorkflowViewState.IdRef="If_Login_2">
+                <If.Then>
+                  <Delay Duration="00:00:05" sap2010:WorkflowViewState.IdRef="Delay_Login_1" />
+                </If.Then>
+              </If>
+              <Assign sap2010:WorkflowViewState.IdRef="Assign_Login_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[Wait_Count]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[Wait_Count + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </DoWhile>
+          <If Condition="[Not Java_Open]" sap2010:WorkflowViewState.IdRef="If_Login_3">
+            <If.Then>
+              <Throw Exception="[New System.Exception(&quot;Oracle Java window did not open after login&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_Login_1" />
+            </If.Then>
+          </If>
+          <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_Login_1" Level="Info" Message="[&quot;Logged in as &quot; + user_name + &quot; and opened Payable Invoice&quot;]" />
+        </Sequence>
+      </If.Then>
+    </If>
     <Assign sap2010:WorkflowViewState.IdRef="Assign_42">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[Today_File]</OutArgument>
@@ -282,6 +352,19 @@
         </Assign>
       </If.Else>
     </If>
+    <ui:InvokeCode Code="If Not String.IsNullOrWhiteSpace(p) AndAlso System.IO.File.Exists(p) Then&#xA;    Dim b(3) As Byte&#xA;    Using fs As New System.IO.FileStream(p, System.IO.FileMode.Open, System.IO.FileAccess.Read, System.IO.FileShare.ReadWrite)&#xA;        fs.Read(b, 0, 4)&#xA;    End Using&#xA;    If b(0) = &amp;HD0 AndAlso b(1) = &amp;HCF Then&#xA;        Dim raw As String = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(p), &quot;Raw&quot;, System.IO.Path.GetFileNameWithoutExtension(p) + &quot;.html&quot;)&#xA;        If System.IO.File.Exists(raw) Then p = raw&#xA;    End If&#xA;End If" DisplayName="Use Raw HTML if report was already converted" sap2010:WorkflowViewState.IdRef="InvokeCode_ar1">
+      <ui:InvokeCode.Arguments>
+        <InOutArgument x:TypeArguments="x:String" x:Key="p">[Report_Path]</InOutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <Assign sap2010:WorkflowViewState.IdRef="Assign_ar1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[Run_Start]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Now.ToString("dd-MMM-yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+      </Assign.Value>
+    </Assign>
     <ui:LogMessage DisplayName="Log" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Report file: &quot; + Report_Path]" />
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Oracle_Apply_4a_Read_Report - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="6_Apply\Oracle_Apply_4a_Read_Report.xaml">
       <ui:InvokeWorkflowFile.Arguments>
@@ -341,7 +424,7 @@
                   <OutArgument x:TypeArguments="scg:List(sd:DataRow)">[Unit_Rows]</OutArgument>
                 </Assign.To>
                 <Assign.Value>
-                  <InArgument x:TypeArguments="scg:List(sd:DataRow)">[Row_Table.AsEnumerable().Where(Function(r) r("Unit").ToString = unitItem AndAlso (String.IsNullOrWhiteSpace(Bank_Filter) OrElse r("Bank").ToString.Trim().Equals(Bank_Filter.Trim(), StringComparison.OrdinalIgnoreCase)) AndAlso Not Completed_Keys.Contains(unitItem &amp; "|" &amp; r("Prepayment_Invoice").ToString) AndAlso (String.IsNullOrWhiteSpace(Only_Invoice) OrElse r("Prepayment_Invoice").ToString.Trim().Equals(Only_Invoice.Trim(), StringComparison.OrdinalIgnoreCase)) AndAlso (Not Skip_GRN_Search OrElse Grn_Cache.ContainsKey(unitItem &amp; "|" &amp; r("LC_Number").ToString.Trim.ToUpper))).ToList()]</InArgument>
+                  <InArgument x:TypeArguments="scg:List(sd:DataRow)">[Row_Table.AsEnumerable().Where(Function(r) r("Unit").ToString = unitItem AndAlso (String.IsNullOrWhiteSpace(Bank_Filter) OrElse r("Bank").ToString.Trim().Equals(Bank_Filter.Trim(), StringComparison.OrdinalIgnoreCase)) AndAlso Not Completed_Keys.Contains(unitItem &amp; "|" &amp; r("Prepayment_Invoice").ToString) AndAlso (String.IsNullOrWhiteSpace(Only_Invoice) OrElse Only_Invoice.Split(";"c).Any(Function(oi) r("Prepayment_Invoice").ToString.Trim().Equals(oi.Trim(), StringComparison.OrdinalIgnoreCase))) AndAlso (Not Skip_GRN_Search OrElse Grn_Cache.ContainsKey(unitItem &amp; "|" &amp; r("LC_Number").ToString.Trim.ToUpper))).ToList()]</InArgument>
                 </Assign.Value>
               </Assign>
               <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Unit &quot; + unitItem + &quot;: &quot; + Unit_Rows.Count.ToString + &quot; row(s) to search&quot;]" />
@@ -821,6 +904,16 @@
         <InArgument x:TypeArguments="x:Int32">[Done]</InArgument>
       </Assign.Value>
     </Assign>
+    <ui:InvokeCode Code="msg = &quot;&quot;&#xA;If String.IsNullOrWhiteSpace(path) OrElse Not System.IO.File.Exists(path) Then&#xA;    msg = &quot;Apply report: report file not found&quot;&#xA;Else&#xA;Dim inv As System.Globalization.CultureInfo = System.Globalization.CultureInfo.InvariantCulture&#xA;Dim opts As System.Text.RegularExpressions.RegexOptions = System.Text.RegularExpressions.RegexOptions.Singleline Or System.Text.RegularExpressions.RegexOptions.IgnoreCase&#xA;Dim outPath As String = path&#xA;Dim dirName As String = System.IO.Path.GetDirectoryName(path)&#xA;If System.IO.Path.GetFileName(dirName).Equals(&quot;Raw&quot;, StringComparison.OrdinalIgnoreCase) Then&#xA;    outPath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(dirName), System.IO.Path.GetFileNameWithoutExtension(path) + &quot;.xls&quot;)&#xA;End If&#xA;Dim html As String&#xA;Using fs As New System.IO.FileStream(path, System.IO.FileMode.Open, System.IO.FileAccess.Read, System.IO.FileShare.ReadWrite Or System.IO.FileShare.Delete)&#xA;    Using sr As New System.IO.StreamReader(fs, New System.Text.UTF8Encoding(False), True)&#xA;        html = sr.ReadToEnd()&#xA;    End Using&#xA;End Using&#xA;Dim rawDir As String = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(outPath), &quot;Raw&quot;)&#xA;System.IO.Directory.CreateDirectory(rawDir)&#xA;Dim raw As String = System.IO.Path.Combine(rawDir, System.IO.Path.GetFileNameWithoutExtension(outPath) + &quot;.html&quot;)&#xA;If Not path.Equals(raw, StringComparison.OrdinalIgnoreCase) Then System.IO.File.WriteAllText(raw, html, New System.Text.UTF8Encoding(False))&#xA;Dim wb As New NPOI.HSSF.UserModel.HSSFWorkbook()&#xA;Dim bold As NPOI.SS.UserModel.ICellStyle = wb.CreateCellStyle()&#xA;Dim fnt As NPOI.SS.UserModel.IFont = wb.CreateFont()&#xA;fnt.IsBold = True&#xA;bold.SetFont(fnt)&#xA;Dim num As NPOI.SS.UserModel.ICellStyle = wb.CreateCellStyle()&#xA;num.DataFormat = wb.CreateDataFormat().GetFormat(&quot;#,##0.00&quot;)&#xA;Dim sh As NPOI.SS.UserModel.ISheet = wb.CreateSheet(&quot;Prepayment&quot;)&#xA;Dim ri As Integer = 0&#xA;Dim amtCols As New System.Collections.Generic.HashSet(Of Integer)&#xA;For Each m As System.Text.RegularExpressions.Match In System.Text.RegularExpressions.Regex.Matches(html, &quot;&lt;tr[^&gt;]*&gt;(.*?)&lt;/tr&gt;&quot;, opts)&#xA;    Dim cells As System.Text.RegularExpressions.MatchCollection = System.Text.RegularExpressions.Regex.Matches(m.Groups(1).Value, &quot;&lt;t[dh][^&gt;]*&gt;(.*?)&lt;/t[dh]&gt;&quot;, opts)&#xA;    If cells.Count = 0 Then Continue For&#xA;    Dim vals As New System.Collections.Generic.List(Of String)&#xA;    For Each c As System.Text.RegularExpressions.Match In cells&#xA;        Dim v As String = System.Net.WebUtility.HtmlDecode(System.Text.RegularExpressions.Regex.Replace(c.Groups(1).Value, &quot;&lt;[^&gt;]+&gt;&quot;, &quot; &quot;))&#xA;        vals.Add(System.Text.RegularExpressions.Regex.Replace(v.Replace(ChrW(160), &quot; &quot;), &quot;\s+&quot;, &quot; &quot;).Trim())&#xA;    Next&#xA;    Dim isHdr As Boolean = (vals(0) = &quot;Invoice Id&quot;)&#xA;    If isHdr Then&#xA;        amtCols.Clear()&#xA;        For i As Integer = 0 To vals.Count - 1&#xA;            Dim h As String = vals(i)&#xA;            If h = &quot;Dr&quot; OrElse h = &quot;Cr&quot; OrElse h = &quot;Unapplied&quot; OrElse h = &quot;Paid Amount&quot; OrElse h.StartsWith(&quot;Value&quot;) Then amtCols.Add(i)&#xA;        Next&#xA;    End If&#xA;    Dim xr As NPOI.SS.UserModel.IRow = sh.CreateRow(ri)&#xA;    For i As Integer = 0 To Math.Min(vals.Count, 255) - 1&#xA;        Dim v As String = vals(i)&#xA;        If v = &quot;&quot; Then Continue For&#xA;        Dim cell As NPOI.SS.UserModel.ICell = xr.CreateCell(i)&#xA;        Dim d As Double&#xA;        If Not isHdr AndAlso amtCols.Contains(i) AndAlso Double.TryParse(v.Replace(&quot;,&quot;, &quot;&quot;), System.Globalization.NumberStyles.Any, inv, d) Then&#xA;            cell.SetCellValue(d)&#xA;            cell.CellStyle = num&#xA;        Else&#xA;            If v.Length &gt; 32000 Then v = v.Substring(0, 32000)&#xA;            cell.SetCellValue(v)&#xA;            If isHdr Then cell.CellStyle = bold&#xA;        End If&#xA;    Next&#xA;    ri += 1&#xA;    If ri &gt;= 65000 Then Exit For&#xA;Next&#xA;Dim g As Func(Of System.Data.DataRow, String, String) = Function(r As System.Data.DataRow, cn As String) If(r.Table.Columns.Contains(cn), r(cn).ToString().Trim(), &quot;&quot;)&#xA;Dim rp As NPOI.SS.UserModel.ISheet = wb.CreateSheet(&quot;Apply_Report&quot;)&#xA;Dim t0 As NPOI.SS.UserModel.ICell = rp.CreateRow(0).CreateCell(0)&#xA;t0.SetCellValue(&quot;Prepayment Apply Report - run started &quot; + runStart + &quot;, GL date &quot; + glDate)&#xA;t0.CellStyle = bold&#xA;rp.CreateRow(1).CreateCell(0).SetCellValue(&quot;Report file: &quot; + System.IO.Path.GetFileName(outPath))&#xA;Dim heads As String() = New String() {&quot;Unit&quot;, &quot;Prepayment Invoice&quot;, &quot;Bank&quot;, &quot;LC Number&quot;, &quot;Company&quot;, &quot;Currency&quot;, &quot;Prepayment Amount&quot;, &quot;GRN&quot;, &quot;GRN Supplier&quot;, &quot;GRN Status&quot;, &quot;New Invoice&quot;, &quot;Invoice Status&quot;, &quot;Applied Amount&quot;, &quot;GL Date&quot;}&#xA;Dim hr As NPOI.SS.UserModel.IRow = rp.CreateRow(3)&#xA;For i As Integer = 0 To heads.Length - 1&#xA;    Dim hc As NPOI.SS.UserModel.ICell = hr.CreateCell(i)&#xA;    hc.SetCellValue(heads(i))&#xA;    hc.CellStyle = bold&#xA;Next&#xA;Dim n As Integer = 0, nGrn As Integer = 0, nApplied As Integer = 0, nFail As Integer = 0&#xA;Dim appliedSum As Double = 0&#xA;Dim rr As Integer = 4&#xA;If tbl IsNot Nothing Then&#xA;For Each r As System.Data.DataRow In tbl.Rows&#xA;    Dim gs As String = g(r, &quot;GRN_Status&quot;)&#xA;    Dim ist As String = g(r, &quot;Invoice_Status&quot;)&#xA;    If gs = &quot;&quot; AndAlso ist = &quot;&quot; Then Continue For&#xA;    n += 1&#xA;    If gs = &quot;GRN Found&quot; Then nGrn += 1&#xA;    Dim appliedTxt As String = &quot;&quot;&#xA;    Dim am As System.Text.RegularExpressions.Match = System.Text.RegularExpressions.Regex.Match(ist, &quot;Applied\s+([\d,]+\.?\d*)&quot;)&#xA;    If am.Success Then&#xA;        appliedTxt = am.Groups(1).Value&#xA;        nApplied += 1&#xA;    ElseIf ist &lt;&gt; &quot;&quot; Then&#xA;        nFail += 1&#xA;    End If&#xA;    Dim vals As String() = New String() {g(r, &quot;Unit&quot;), g(r, &quot;Prepayment_Invoice&quot;), g(r, &quot;Bank&quot;), g(r, &quot;LC_Number&quot;), g(r, &quot;Company&quot;), g(r, &quot;Currency&quot;), g(r, &quot;Amount&quot;), g(r, &quot;Receipt_Number&quot;), g(r, &quot;Supplier_Used&quot;), gs, g(r, &quot;New_Invoice&quot;), ist, appliedTxt, If(appliedTxt = &quot;&quot;, &quot;&quot;, glDate)}&#xA;    Dim xr As NPOI.SS.UserModel.IRow = rp.CreateRow(rr)&#xA;    For i As Integer = 0 To vals.Length - 1&#xA;        If vals(i) = &quot;&quot; Then Continue For&#xA;        Dim cell As NPOI.SS.UserModel.ICell = xr.CreateCell(i)&#xA;        Dim d As Double&#xA;        If (i = 6 OrElse i = 12) AndAlso Double.TryParse(vals(i).Replace(&quot;,&quot;, &quot;&quot;), System.Globalization.NumberStyles.Any, inv, d) Then&#xA;            cell.SetCellValue(d)&#xA;            cell.CellStyle = num&#xA;            If i = 12 Then appliedSum += d&#xA;        Else&#xA;            cell.SetCellValue(vals(i))&#xA;        End If&#xA;    Next&#xA;    rr += 1&#xA;Next&#xA;End If&#xA;rr += 1&#xA;For Each kv As String() In New String()() {New String() {&quot;Rows checked&quot;, n.ToString()}, New String() {&quot;GRN found&quot;, nGrn.ToString()}, New String() {&quot;Applied&quot;, nApplied.ToString()}, New String() {&quot;Not applied / error&quot;, nFail.ToString()}, New String() {&quot;Total applied amount&quot;, appliedSum.ToString(&quot;#,##0.00&quot;, inv)}}&#xA;    Dim xr As NPOI.SS.UserModel.IRow = rp.CreateRow(rr)&#xA;    Dim k As NPOI.SS.UserModel.ICell = xr.CreateCell(0)&#xA;    k.SetCellValue(kv(0))&#xA;    k.CellStyle = bold&#xA;    xr.CreateCell(1).SetCellValue(kv(1))&#xA;    rr += 1&#xA;Next&#xA;For i As Integer = 0 To heads.Length - 1&#xA;    rp.SetColumnWidth(i, If(i = 11, 60, 20) * 256)&#xA;Next&#xA;Using fo As New System.IO.FileStream(outPath, System.IO.FileMode.Create, System.IO.FileAccess.Write)&#xA;    wb.Write(fo)&#xA;End Using&#xA;msg = &quot;Apply report written: &quot; + outPath + &quot; (sheets Prepayment + Apply_Report; rows &quot; + n.ToString() + &quot;, applied &quot; + nApplied.ToString() + &quot;; raw HTML &quot; + raw + &quot;)&quot;&#xA;End If" ContinueOnError="True" DisplayName="Write Apply_Report sheet into report file" sap2010:WorkflowViewState.IdRef="InvokeCode_ar2">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="path">[Report_Path]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="tbl">[Row_Table]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="runStart">[Run_Start]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="glDate">[Invoice_Date]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="msg">[Apply_Report_Msg]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log apply report" sap2010:WorkflowViewState.IdRef="LogMessage_ar2" Level="Info" Message="[If(String.IsNullOrEmpty(Apply_Report_Msg), &quot;Apply report NOT written (see error above)&quot;, Apply_Report_Msg)]" />
     <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_18" Level="Info" Message="[&quot;Apply run finished | Completed=&quot; + Done.ToString + &quot; | Errors=&quot; + Errors.ToString + &quot; | Log=&quot; + Log_Path]" />
   </Sequence>
 </Activity>

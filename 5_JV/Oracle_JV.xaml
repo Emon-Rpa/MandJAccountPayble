@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Oracle_JV" this:Oracle_JV.Journal_Name="GFL-Currency Loss\Gain for EUR currency transfer to exchange loss/gain" this:Oracle_JV.Category="GFL Adjustment" this:Oracle_JV.Period="Mar-26" this:Oracle_JV.Effective_Date="31-MAR-2026" this:Oracle_JV.Company_Name="15" this:Oracle_JV.Supporting_Document="1" this:Oracle_JV.Debit_Account="15-15-0000-35107010001-15-0000-0000" this:Oracle_JV.Credit_Account="15-15-0000-15604010010-15-0000-0000" this:Oracle_JV.Amount="108541.20" this:Oracle_JV.Forward_To_Approver="True" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="Oracle_JV" this:Oracle_JV.Journal_Name="GFL-Currency Loss\Gain for EUR currency transfer to exchange loss/gain" this:Oracle_JV.Category="GFL Adjustment" this:Oracle_JV.Period="Mar-26" this:Oracle_JV.Effective_Date="31-MAR-2026" this:Oracle_JV.Company_Name="15" this:Oracle_JV.Supporting_Document="1" this:Oracle_JV.Debit_Account="15-15-0000-35107010001-15-0000-0000" this:Oracle_JV.Credit_Account="15-15-0000-15604010010-15-0000-0000" this:Oracle_JV.Amount="108541.20" this:Oracle_JV.Forward_To_Approver="True" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="Journal_Name" Type="InArgument(x:String)" />
     <x:Property Name="Description" Type="InArgument(x:String)" />
@@ -190,6 +190,15 @@
               </ui:Target>
             </ui:Click.Target>
           </ui:Click>
+          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click 'Expand All' (navigator)" sap2010:WorkflowViewState.IdRef="Click_EXP_1" KeyModifiers="None" MouseButton="BTN_LEFT">
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Navigator - *' role='internal frame' /&gt;&lt;java name='Expand All' role='push button' /&gt;">
+                <ui:Target.TimeoutMS><InArgument x:TypeArguments="x:Int32">5000</InArgument></ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <Delay Duration="00:00:02" sap2010:WorkflowViewState.IdRef="Delay_EXP_2" />
           <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Enter Journals'" sap:VirtualizedContainerService.HintSize="416,119" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT">
             <ui:Click.CursorPosition>
               <ui:CursorPosition Position="Center">
@@ -202,7 +211,7 @@
               </ui:CursorPosition>
             </ui:Click.CursorPosition>
             <ui:Click.Target>
-              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d73ead4f-ccc3-4562-ae40-364c3a06feda" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Navigator - *' role='internal frame' /&gt;&lt;java name='*Enter Journals' role='label' /&gt;" TimeoutMS="15000">
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d73ead4f-ccc3-4562-ae40-364c3a06feda" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Navigator - *' role='internal frame' /&gt;&lt;java matching:name='regex' name='^[\s\-+]*Enter( Journals)?$' role='label' /&gt;" TimeoutMS="15000">
                 <ui:Target.WaitForReady>
                   <InArgument x:TypeArguments="ui:WaitForReady" />
                 </ui:Target.WaitForReady>
@@ -328,6 +337,15 @@
         </ui:Target>
       </ui:TypeInto.Target>
     </ui:TypeInto>
+    <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'Category'" sap:VirtualizedContainerService.HintSize="452,168" sap2010:WorkflowViewState.IdRef="TypeInto_13" Text="[Category + &quot;%[k(tab)]&quot;]">
+      <ui:TypeInto.Target>
+        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="24666a50-8793-4929-828b-6bcb57f3594a" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (*' role='internal frame' /&gt;&lt;java name='Category RequiredList of Values' role='text' /&gt;" TimeoutMS="15000">
+          <ui:Target.WaitForReady>
+            <InArgument x:TypeArguments="ui:WaitForReady" />
+          </ui:Target.WaitForReady>
+        </ui:Target>
+      </ui:TypeInto.Target>
+    </ui:TypeInto>
     <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'Period'" sap:VirtualizedContainerService.HintSize="452,168" sap2010:WorkflowViewState.IdRef="TypeInto_15" Text="[Period + &quot;[k(tab)]&quot;]">
       <ui:TypeInto.Target>
         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="21303593-981f-40b9-a0da-f964dd09612f" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (*' role='internal frame' /&gt;&lt;java name='Period RequiredList of Values' role='text' /&gt;" TimeoutMS="15000">
@@ -340,15 +358,6 @@
     <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'Effective Date'" sap:VirtualizedContainerService.HintSize="452,168" sap2010:WorkflowViewState.IdRef="TypeInto_16" Text="[Effective_Date + &quot;[k(tab)]&quot;]">
       <ui:TypeInto.Target>
         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9d8deacd-2195-476f-87c7-9572dca479c6" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (*' role='internal frame' /&gt;&lt;java name='Effective Date RequiredList of Values' role='text' /&gt;" TimeoutMS="15000">
-          <ui:Target.WaitForReady>
-            <InArgument x:TypeArguments="ui:WaitForReady" />
-          </ui:Target.WaitForReady>
-        </ui:Target>
-      </ui:TypeInto.Target>
-    </ui:TypeInto>
-    <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'Category'" sap:VirtualizedContainerService.HintSize="452,168" sap2010:WorkflowViewState.IdRef="TypeInto_13" Text="[Category + &quot;%[k(tab)]&quot;]">
-      <ui:TypeInto.Target>
-        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="24666a50-8793-4929-828b-6bcb57f3594a" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (*' role='internal frame' /&gt;&lt;java name='Category RequiredList of Values' role='text' /&gt;" TimeoutMS="15000">
           <ui:Target.WaitForReady>
             <InArgument x:TypeArguments="ui:WaitForReady" />
           </ui:Target.WaitForReady>
@@ -434,7 +443,7 @@
     <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="Delay_91" />
     <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'Line 2 Account / Credit'" sap:VirtualizedContainerService.HintSize="452,168" sap2010:WorkflowViewState.IdRef="TypeInto_24" Text="[Credit_Account + &quot;[k(tab)][k(tab)]&quot; + Amount + &quot;[k(tab)]&quot;]">
       <ui:TypeInto.Target>
-        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="562538c7-1d77-4c53-a1d1-7c5c1925e63c" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (Garments Ledger) - GFL-Currency Loss\Gain for EUR currency transfer t' role='internal frame' /&gt;&lt;java idx='2' name='Account RequiredList of Values' role='text' /&gt;" TimeoutMS="15000">
+        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="562538c7-1d77-4c53-a1d1-7c5c1925e63c" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (*' role='internal frame' /&gt;&lt;java idx='2' name='Account RequiredList of Values' role='text' /&gt;" TimeoutMS="15000">
           <ui:Target.WaitForReady>
             <InArgument x:TypeArguments="ui:WaitForReady" />
           </ui:Target.WaitForReady>
@@ -481,7 +490,7 @@
               </ui:CursorPosition>
             </ui:Click.CursorPosition>
             <ui:Click.Target>
-              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f22d500a-813e-4299-8310-95545863dc60" InformativeScreenshot="6d4af8ba723cd25f96bf15feee066ec5" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (Garments Ledger) - GFL-Currency Loss\Gain for EUR currency transfer t' role='internal frame' /&gt;&lt;java name='Decision This action will automatically save your work. Do you want to continue?' role='internal frame' /&gt;&lt;java name='Yes ALT Y' role='push button' /&gt;">
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f22d500a-813e-4299-8310-95545863dc60" InformativeScreenshot="6d4af8ba723cd25f96bf15feee066ec5" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (*' role='internal frame' /&gt;&lt;java name='Decision This action will automatically save your work. Do you want to continue?' role='internal frame' /&gt;&lt;java name='Yes ALT Y' role='push button' /&gt;">
                 <ui:Target.TimeoutMS>
                   <InArgument x:TypeArguments="x:Int32" />
                 </ui:Target.TimeoutMS>
@@ -522,7 +531,7 @@
               </ui:CursorPosition>
             </ui:Click.CursorPosition>
             <ui:Click.Target>
-              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="1b86128d-8d18-41a0-9dd4-5dfbfcfc7777" InformativeScreenshot="54f87499d90ebdc5e0238669e97e121e" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (Garments Ledger) - GFL-Currency Loss\Gain for EUR currency transfer t' role='internal frame' /&gt;&lt;java name='Forms FRM-40400: Transaction complete: 3 records applied and saved.' role='internal frame' /&gt;&lt;java name='FRM-40400: Transaction complete: 3 records applied and saved.' role='option pane' /&gt;&lt;java name='OK ALT O' role='push button' /&gt;">
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="1b86128d-8d18-41a0-9dd4-5dfbfcfc7777" InformativeScreenshot="54f87499d90ebdc5e0238669e97e121e" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (*' role='internal frame' /&gt;&lt;java name='Forms FRM-40400: Transaction complete: 3 records applied and saved.' role='internal frame' /&gt;&lt;java name='FRM-40400: Transaction complete: 3 records applied and saved.' role='option pane' /&gt;&lt;java name='OK ALT O' role='push button' /&gt;">
                 <ui:Target.TimeoutMS>
                   <InArgument x:TypeArguments="x:Int32" />
                 </ui:Target.TimeoutMS>
@@ -545,7 +554,7 @@
               </ui:CursorPosition>
             </ui:Click.CursorPosition>
             <ui:Click.Target>
-              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5561d45d-0894-4236-bdd0-2d599a91dd2a" InformativeScreenshot="c5846b691302bd48ee1ad22bc9f0e2ab" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (Garments Ledger) - GFL-Currency Loss\Gain for EUR currency transfer t' role='internal frame' /&gt;&lt;java name='Note Your transaction(s) passed funds check.' role='internal frame' /&gt;&lt;java name='OK ALT O' role='push button' /&gt;">
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5561d45d-0894-4236-bdd0-2d599a91dd2a" InformativeScreenshot="c5846b691302bd48ee1ad22bc9f0e2ab" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Journals (*' role='internal frame' /&gt;&lt;java name='Note Your transaction(s) passed funds check.' role='internal frame' /&gt;&lt;java name='OK ALT O' role='push button' /&gt;">
                 <ui:Target.TimeoutMS>
                   <InArgument x:TypeArguments="x:Int32" />
                 </ui:Target.TimeoutMS>

@@ -1,0 +1,122 @@
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="Common_Step_Retry_Check" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="Input_File" Type="InArgument(x:String)" />
+    <x:Property Name="Step_Name" Type="InArgument(x:String)" />
+    <x:Property Name="Attempt" Type="InArgument(x:Int32)" />
+    <x:Property Name="Max_Tries" Type="InArgument(x:Int32)" />
+    <x:Property Name="Pending" Type="OutArgument(x:Int32)" />
+    <x:Property Name="Summary" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Step_Retry_Check_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Mail.Outlook.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Step_Retry_Check - after each try: note per row (Invoice_Try / Payment_Try / Clear_Try, Last_OK_Step), clear failure marks, count rows to retry" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="workbookSheets" />
+      <Variable x:TypeArguments="sd:DataTable" Name="sheetTable" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="pendingCount" />
+      <Variable x:TypeArguments="x:String" Name="summaryText">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:String" Value="" />
+        </Variable.Default>
+      </Variable>
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:GetSheets DisplayName="Get sheets of the workbook" sap2010:WorkflowViewState.IdRef="GetSheets_1" Result="[workbookSheets]" WorkbookPath="[Input_File]" />
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For each CASH/TT/GRN sheet that exists" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[New List(Of String) From {&quot;CASH&quot;, &quot;TT&quot;, &quot;GRN&quot;}.Where(Function(sn) workbookSheets.Contains(sn)).ToList]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="sheetName" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[sheetTable]" DisplayName="Read sheet" sap2010:WorkflowViewState.IdRef="ReadRange_1" PreserveFormat="True" SheetName="[sheetName]" WorkbookPath="[Input_File]" />
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim g As System.Func(Of System.Data.DataRow, String, String) = Function(r As System.Data.DataRow, c As String) If(r.Table.Columns.Contains(c) AndAlso Not IsDBNull(r(c)) AndAlso r(c) IsNot Nothing, r(c).ToString.Trim, &quot;&quot;)&#xA;Dim isNum As System.Func(Of String, Boolean) = Function(s As String) System.Text.RegularExpressions.Regex.IsMatch(s, &quot;^\d+$&quot;)&#xA;Dim cut As System.Func(Of String, String) = Function(s As String) If(s.Length &gt; 150, s.Substring(0, 150) + &quot;...&quot;, s)&#xA;Dim stepU As String = stepName.Trim.ToUpper&#xA;Dim noteCol As String = If(stepU = &quot;INVOICE&quot;, &quot;Invoice_Try&quot;, If(stepU = &quot;PAYMENT&quot;, &quot;Payment_Try&quot;, &quot;Clear_Try&quot;))&#xA;For Each n As String In New String() {noteCol, &quot;Last_OK_Step&quot;}&#xA;    If Not t.Columns.Contains(n) Then t.Columns.Add(n, GetType(String))&#xA;Next&#xA;Dim isLast As Boolean = attempt &gt;= maxTry&#xA;Dim okN As Integer = 0&#xA;Dim failN As Integer = 0&#xA;Dim dataN As Integer = 0&#xA;Dim dataMarks() As String = {&quot;Missing:&quot;, &quot;LC NUMBER NOT FOUND&quot;, &quot;Type Not Found&quot;, &quot;Supplier Site Name Not Match&quot;, &quot;skipped: no description&quot;, &quot;Invoice Number Already Exist&quot;, &quot;Invalid GL Period&quot;}&#xA;For Each r As System.Data.DataRow In t.Rows&#xA;    If g(r, &quot;BATCH_NAME&quot;) = &quot;&quot; Then Continue For&#xA;    If g(r, &quot;TT_Part&quot;) &lt;&gt; &quot;&quot; OrElse g(r, &quot;Pay_Part&quot;) &lt;&gt; &quot;&quot; Then Continue For&#xA;    Dim act As String = g(r, &quot;Action&quot;).ToUpper&#xA;    Dim isTT As Boolean = (act = &quot;INVOICE_TT&quot; OrElse act = &quot;INVOICE_TT_SPLIT&quot;)&#xA;    Dim rep As String = g(r, &quot;Report&quot;)&#xA;    Dim state As String = &quot;&quot;&#xA;    Dim why As String = &quot;&quot;&#xA;    Dim reset As New System.Collections.Generic.List(Of String)&#xA;    Dim approved As Boolean = (Not t.Columns.Contains(&quot;Approval&quot;)) OrElse g(r, &quot;Approval&quot;).ToUpper = &quot;APPROVED&quot;&#xA;    Select Case stepU&#xA;        Case &quot;INVOICE&quot;&#xA;            If Not (act = &quot;INVOICE_NORMAL&quot; OrElse act = &quot;INVOICE_GRN&quot; OrElse isTT) Then Continue For&#xA;            Dim done As Boolean&#xA;            If isTT Then&#xA;                done = True&#xA;                If g(r, &quot;TT_Amount&quot;).Replace(&quot;,&quot;, &quot;&quot;) &lt;&gt; &quot;&quot; AndAlso g(r, &quot;TT_Invoice_Voucher_No&quot;) = &quot;&quot; Then done = False&#xA;                If g(r, &quot;COMMISION_TT&quot;).Replace(&quot;,&quot;, &quot;&quot;) &lt;&gt; &quot;&quot; AndAlso g(r, &quot;COMMISION_TT_Invoice_Voucher_No&quot;) = &quot;&quot; Then done = False&#xA;            Else&#xA;                done = g(r, &quot;Invoice_Voucher_No&quot;) &lt;&gt; &quot;&quot; OrElse g(r, &quot;Invoice_Status&quot;) &lt;&gt; &quot;&quot; OrElse (act = &quot;INVOICE_GRN&quot; AndAlso isNum(rep))&#xA;            End If&#xA;            If done Then&#xA;                state = &quot;OK&quot;&#xA;                Dim st As String = g(r, &quot;Invoice_Status&quot;)&#xA;                If st.ToUpper.Contains(&quot;NOT VALID&quot;) OrElse st.ToUpper.Contains(&quot;NEVER&quot;) OrElse rep.Contains(&quot;issue&quot;) Then why = &quot; (created, status: &quot; + st + &quot; - check in Oracle)&quot;&#xA;            ElseIf dataMarks.Any(Function(m) rep.ToUpper.Contains(m.ToUpper)) Then&#xA;                state = &quot;DATA&quot;&#xA;                why = String.Join(&quot; | &quot;, rep.Split(&quot;|&quot;c).Select(Function(x) x.Trim).Where(Function(x) dataMarks.Any(Function(m) x.ToUpper.Contains(m.ToUpper))))&#xA;            Else&#xA;                state = &quot;FAIL&quot;&#xA;                why = If(rep = &quot;&quot; OrElse rep.StartsWith(&quot;Advice&quot;) OrElse rep.StartsWith(&quot;Not needed&quot;), &quot;not entered (the run stopped before this row or a UI error)&quot;, rep)&#xA;            End If&#xA;        Case &quot;PAYMENT&quot;&#xA;            Dim cols As New System.Collections.Generic.List(Of String)&#xA;            If isTT Then&#xA;                If g(r, &quot;TT_Invoice_Voucher_No&quot;) &lt;&gt; &quot;&quot; AndAlso g(r, &quot;TT_INVOICE_NO&quot;) &lt;&gt; &quot;&quot; Then cols.Add(&quot;TT_Payment_Number&quot;)&#xA;                If g(r, &quot;COMMISION_TT_Invoice_Voucher_No&quot;) &lt;&gt; &quot;&quot; AndAlso g(r, &quot;COMMISION_TT_INVOICE_NO&quot;) &lt;&gt; &quot;&quot; Then cols.Add(&quot;COMMISION_TT_Payment_Number&quot;)&#xA;                If g(r, &quot;Is_EUR&quot;).ToUpper = &quot;Y&quot; AndAlso g(r, &quot;EUR_INVOICE_NO&quot;) &lt;&gt; &quot;&quot; AndAlso g(r, &quot;EUR_Amount&quot;) &lt;&gt; &quot;&quot; Then cols.Add(&quot;EUR_Payment_Number&quot;)&#xA;            ElseIf g(r, &quot;Invoice_Status&quot;) = &quot;Unpaid&quot; OrElse g(r, &quot;Invoice_Status&quot;) = &quot;Validated&quot; Then&#xA;                cols.Add(&quot;Payment_Number&quot;)&#xA;            End If&#xA;            If cols.Count = 0 OrElse Not approved Then Continue For&#xA;            Dim bad As New System.Collections.Generic.List(Of String)&#xA;            For Each c As String In cols&#xA;                If Not isNum(g(r, c)) Then&#xA;                    bad.Add(c)&#xA;                    If g(r, c) &lt;&gt; &quot;&quot; Then why += c + &quot;=&quot; + g(r, c) + &quot; &quot;&#xA;                End If&#xA;            Next&#xA;            If bad.Count = 0 Then&#xA;                state = &quot;OK&quot;&#xA;                If rep.Contains(&quot;not applied&quot;) Then why = &quot; (paid, invoice not applied - check in Oracle)&quot; Else why = &quot;&quot;&#xA;            ElseIf rep.ToUpper.Contains(&quot;INVALID GL PERIOD&quot;) Then&#xA;                state = &quot;DATA&quot;&#xA;                why = rep&#xA;            Else&#xA;                state = &quot;FAIL&quot;&#xA;                If why = &quot;&quot; Then why = If(rep = &quot;&quot;, &quot;not run&quot;, rep)&#xA;                reset.AddRange(bad)&#xA;            End If&#xA;        Case &quot;CLEAR&quot;&#xA;            Dim cols As New System.Collections.Generic.List(Of String)&#xA;            If isTT Then&#xA;                If isNum(g(r, &quot;EUR_Payment_Number&quot;)) Then cols.Add(&quot;EUR_Clear_Transaction&quot;)&#xA;                If isNum(g(r, &quot;COMMISION_TT_Payment_Number&quot;)) Then cols.Add(&quot;COMMISION_TT_Clear_Transaction&quot;)&#xA;                If isNum(g(r, &quot;TT_Payment_Number&quot;)) Then cols.Add(&quot;TT_Clear_Transaction&quot;)&#xA;            ElseIf isNum(g(r, &quot;Payment_Number&quot;)) Then&#xA;                cols.Add(&quot;Clear_Transaction&quot;)&#xA;            End If&#xA;            If cols.Count = 0 Then Continue For&#xA;            Dim bad As New System.Collections.Generic.List(Of String)&#xA;            For Each c As String In cols&#xA;                If g(r, c) &lt;&gt; &quot;Success&quot; Then&#xA;                    bad.Add(c)&#xA;                    If g(r, c) &lt;&gt; &quot;&quot; Then why += c + &quot;=&quot; + g(r, c) + &quot; &quot;&#xA;                End If&#xA;            Next&#xA;            If bad.Count = 0 Then&#xA;                state = &quot;OK&quot;&#xA;                why = &quot;&quot;&#xA;            Else&#xA;                state = &quot;FAIL&quot;&#xA;                If why = &quot;&quot; Then why = &quot;not run&quot;&#xA;                reset.AddRange(bad)&#xA;            End If&#xA;        Case Else&#xA;            Continue For&#xA;    End Select&#xA;    Dim prev As String = g(r, noteCol)&#xA;    Select Case state&#xA;        Case &quot;OK&quot;&#xA;            okN += 1&#xA;            If Not prev.StartsWith(&quot;OK&quot;) Then&#xA;                r(noteCol) = &quot;OK on try &quot; + attempt.ToString + &quot;/&quot; + maxTry.ToString + why&#xA;                r(&quot;Last_OK_Step&quot;) = stepU&#xA;            End If&#xA;        Case &quot;DATA&quot;&#xA;            dataN += 1&#xA;            r(noteCol) = &quot;Not retried (data / Oracle issue): &quot; + cut(why)&#xA;        Case &quot;FAIL&quot;&#xA;            failN += 1&#xA;            If isLast Then&#xA;                r(noteCol) = &quot;FAILED after &quot; + attempt.ToString + &quot; tries: &quot; + cut(why.Trim)&#xA;            Else&#xA;                r(noteCol) = &quot;Failed try &quot; + attempt.ToString + &quot;/&quot; + maxTry.ToString + &quot;, retrying: &quot; + cut(why.Trim)&#xA;                For Each c As String In reset&#xA;                    r(c) = &quot;&quot;&#xA;                Next&#xA;            End If&#xA;    End Select&#xA;Next&#xA;If Not isLast Then pending += failN&#xA;summary += sheet + &quot;: &quot; + okN.ToString + &quot; ok, &quot; + failN.ToString + &quot; failed, &quot; + dataN.ToString + &quot; not retried (data). &quot;" DisplayName="Check each row of this step: OK / failed (retry) / data issue (no retry)" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+              <ui:InvokeCode.Arguments>
+                <InOutArgument x:TypeArguments="sd:DataTable" x:Key="t">[sheetTable]</InOutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="sheet">[sheetName]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="stepName">[Step_Name]</InArgument>
+                <InArgument x:TypeArguments="x:Int32" x:Key="attempt">[Attempt]</InArgument>
+                <InArgument x:TypeArguments="x:Int32" x:Key="maxTry">[Max_Tries]</InArgument>
+                <InOutArgument x:TypeArguments="x:Int32" x:Key="pending">[pendingCount]</InOutArgument>
+                <InOutArgument x:TypeArguments="x:String" x:Key="summary">[summaryText]</InOutArgument>
+              </ui:InvokeCode.Arguments>
+            </ui:InvokeCode>
+            <ui:WriteRange StartingCell="{x:Null}" DataTable="[sheetTable]" DisplayName="Write sheet back (notes in the last columns)" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[sheetName]" WorkbookPath="[Input_File]" />
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <Assign DisplayName="Pending" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[Pending]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[pendingCount]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Summary" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[Summary]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Step_Name.ToUpper + " try " + Attempt.ToString + "/" + Max_Tries.ToString + " - " + summaryText.Trim]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log retry check" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[Step_Name.ToUpper + &quot; try &quot; + Attempt.ToString + &quot;/&quot; + Max_Tries.ToString + &quot;: &quot; + summaryText.Trim + &quot; | to retry: &quot; + pendingCount.ToString]" />
+  </Sequence>
+</Activity>

@@ -151,7 +151,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:Click>
-    <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into 'text InvoiceNumberList'" sap:VirtualizedContainerService.HintSize="553.6,188" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[Invoice_Number+ &quot;[k(tab)]&quot;]">
+    <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="3000" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into 'text InvoiceNumberList'" sap:VirtualizedContainerService.HintSize="553.6,188" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[Invoice_Number+ &quot;[k(tab)]&quot;]">
       <ui:TypeInto.Target>
         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="aff42f44-3ece-4066-841a-b6bd9f20b2e9" InformativeScreenshot="d704fdfa77c90df9dd06466e41f789b8" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Invoice&amp;#xA;NumberList of Values' role='text' /&gt;" WaitForReady="COMPLETE">
           <ui:Target.TimeoutMS>

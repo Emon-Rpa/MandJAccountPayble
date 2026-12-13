@@ -608,7 +608,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text 'text  Status'" sap:VirtualizedContainerService.HintSize="452,139" sap2010:WorkflowViewState.IdRef="GetValue_2">
+    <ui:RetryScope NumberOfRetries="3" RetryInterval="00:00:03" DisplayName="Retry Scope: read Status + Approval (Oracle may still be busy after Actions)" sap2010:WorkflowViewState.IdRef="RetryScope_status"><ui:RetryScope.ActivityBody><ActivityAction><Sequence DisplayName="Read Status + Approval" sap2010:WorkflowViewState.IdRef="Sequence_status_retry"><ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text 'text  Status'" sap:VirtualizedContainerService.HintSize="452,139" sap2010:WorkflowViewState.IdRef="GetValue_2">
       <ui:GetValue.Target>
         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="003c19ba-7d3b-44ea-8497-041c220f4f65" InformativeScreenshot="7f9ef5bdc1d5b18aa2f540ae0c4b8b90" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench (* Payable Invoice) - *' role='internal frame' /&gt;&lt;java name='*Status' role='text' idx='1' /&gt;">
           <ui:Target.TimeoutMS>
@@ -637,7 +637,7 @@
       <ui:GetValue.Value>
         <OutArgument x:TypeArguments="x:String">[Approval]</OutArgument>
       </ui:GetValue.Value>
-    </ui:GetValue>
+    </ui:GetValue></Sequence></ActivityAction></ui:RetryScope.ActivityBody></ui:RetryScope>
     <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="CommentOut_6">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,169" sap2010:WorkflowViewState.IdRef="Sequence_10">

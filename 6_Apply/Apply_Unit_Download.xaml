@@ -1,0 +1,326 @@
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="Apply_Unit_Download" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <x:Members>
+    <x:Property Name="As_On_Dates" Type="InArgument(x:String)" />
+    <x:Property Name="Only_Units" Type="InArgument(x:String)" />
+  </x:Members>
+  <Sequence DisplayName="Apply Unit Download" sap2010:WorkflowViewState.IdRef="Sequence_AUD_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="rpa_user" Name="user_name" />
+      <Variable x:TypeArguments="x:String" Default="123456" Name="user_password" />
+      <Variable x:TypeArguments="x:Boolean" Name="Java_Open" />
+      <Variable x:TypeArguments="x:Boolean" Name="Find_Open" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="Wait_Count" />
+      <Variable x:TypeArguments="s:String[]" Default="[New String() {&quot;GFL&quot;, &quot;CGL&quot;, &quot;CWPL&quot;, &quot;CAL&quot;, &quot;GWN&quot;}.Where(Function(u) String.IsNullOrWhiteSpace(Only_Units) OrElse Only_Units.ToUpper.Split(&quot;,&quot;c).Select(Function(x) x.Trim).Contains(u)).ToArray]" Name="Units" />
+      <Variable x:TypeArguments="s:String[]" Name="Job_Unit" />
+      <Variable x:TypeArguments="s:String[]" Name="Job_Date" />
+      <Variable x:TypeArguments="s:String[]" Name="Req_IDs" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="i" />
+      <Variable x:TypeArguments="x:String" Name="Request_ID" />
+      <Variable x:TypeArguments="x:Boolean" Name="Is_Completed" />
+      <Variable x:TypeArguments="x:String" Name="Phase" />
+      <Variable x:TypeArguments="x:String" Name="Dl_Status" />
+      <Variable x:TypeArguments="x:String" Name="Saved_File" />
+      <Variable x:TypeArguments="x:String" Name="Save_Folder" />
+    </Sequence.Variables>
+    <ui:UiElementExists DisplayName="Oracle already open?" Exists="[Java_Open]" sap2010:WorkflowViewState.IdRef="UiElementExists_AUD_0">
+      <ui:UiElementExists.Target>
+        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9c3a4d52-6e7f-4081-acbd-2e3f4a5b6c70" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" TimeoutMS="2000">
+          <ui:Target.WaitForReady>
+            <InArgument x:TypeArguments="ui:WaitForReady" />
+          </ui:Target.WaitForReady>
+        </ui:Target>
+      </ui:UiElementExists.Target>
+    </ui:UiElementExists>
+    <If Condition="[Not Java_Open]" DisplayName="Login if needed" sap2010:WorkflowViewState.IdRef="If_AUD_1">
+      <If.Then>
+        <Sequence DisplayName="Login" sap2010:WorkflowViewState.IdRef="Sequence_AUD_2">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="login" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_AUD_1" UnSafe="False" WorkflowFileName="Common\login.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="user_name">[user_name]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="pass">[user_password]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="OpenJava" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_AUD_2" UnSafe="False" WorkflowFileName="Common\OpenJava.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="UNIT">GFL</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="WARNINGBOX" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_AUD_3" UnSafe="False" WorkflowFileName="Common\WARNINGBOX.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <DoWhile Condition="[Not Java_Open AndAlso Wait_Count &lt; 30]" DisplayName="Wait for Oracle Java window" sap2010:WorkflowViewState.IdRef="DoWhile_AUD_1">
+            <Sequence DisplayName="Check" sap2010:WorkflowViewState.IdRef="Sequence_AUD_3">
+              <ui:UiElementExists DisplayName="Element Exists 'Oracle Applications'" Exists="[Java_Open]" sap2010:WorkflowViewState.IdRef="UiElementExists_AUD_1">
+                <ui:UiElementExists.Target>
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9c3a4d52-6e7f-4081-acbd-2e3f4a5b6c71" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" TimeoutMS="2000">
+                    <ui:Target.WaitForReady>
+                      <InArgument x:TypeArguments="ui:WaitForReady" />
+                    </ui:Target.WaitForReady>
+                  </ui:Target>
+                </ui:UiElementExists.Target>
+              </ui:UiElementExists>
+              <If Condition="[Not Java_Open]" sap2010:WorkflowViewState.IdRef="If_AUD_2">
+                <If.Then>
+                  <Delay Duration="00:00:05" sap2010:WorkflowViewState.IdRef="Delay_AUD_1" />
+                </If.Then>
+              </If>
+              <Assign sap2010:WorkflowViewState.IdRef="Assign_AUD_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[Wait_Count]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[Wait_Count + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </DoWhile>
+        </Sequence>
+      </If.Then>
+    </If>
+    <Assign sap2010:WorkflowViewState.IdRef="Assign_AUD_1">
+      <Assign.To><OutArgument x:TypeArguments="s:String[]">[Job_Unit]</OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="s:String[]">[(From u In Units From d In As_On_Dates.Split(";"c) Select u).ToArray()]</InArgument></Assign.Value>
+    </Assign>
+    <Assign sap2010:WorkflowViewState.IdRef="Assign_AUD_2">
+      <Assign.To><OutArgument x:TypeArguments="s:String[]">[Job_Date]</OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="s:String[]">[(From u In Units From d In As_On_Dates.Split(";"c) Select d.Trim).ToArray()]</InArgument></Assign.Value>
+    </Assign>
+    <Assign sap2010:WorkflowViewState.IdRef="Assign_AUD_3">
+      <Assign.To><OutArgument x:TypeArguments="s:String[]">[Req_IDs]</OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="s:String[]">[New String(Job_Unit.Length - 1) {}]</InArgument></Assign.Value>
+    </Assign>
+    <Delay Duration="00:00:10" DisplayName="Let Oracle settle" sap2010:WorkflowViewState.IdRef="Delay_AUD_9" />
+    <Assign sap2010:WorkflowViewState.IdRef="Assign_AUD_9">
+      <Assign.To><OutArgument x:TypeArguments="x:String">[Save_Folder]</OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Apply_File", "Unit")]</InArgument></Assign.Value>
+    </Assign>
+    <While Condition="[i &lt; Job_Unit.Length]" DisplayName="Submit one request per unit" sap2010:WorkflowViewState.IdRef="While_AUD_1">
+      <Sequence DisplayName="Submit" sap2010:WorkflowViewState.IdRef="Sequence_AUD_10">
+        <TryCatch DisplayName="Try submit" sap2010:WorkflowViewState.IdRef="TryCatch_AUD_1">
+          <TryCatch.Try>
+            <Sequence sap2010:WorkflowViewState.IdRef="Sequence_AUD_11">
+              <If Condition="[i = 0 OrElse Job_Unit(i) &lt;&gt; Job_Unit(i - 1)]" DisplayName="Switch responsibility when unit changes" sap2010:WorkflowViewState.IdRef="If_AUD_5">
+                <If.Then>
+                  <Sequence sap2010:WorkflowViewState.IdRef="Sequence_AUD_5">
+                    <ui:UiElementExists DisplayName="Find Requests dialog open?" Exists="[Find_Open]" sap2010:WorkflowViewState.IdRef="UiElementExists_AUD_6">
+                      <ui:UiElementExists.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9c3a4d52-6e7f-4081-acbd-2e3f4a5b6c90" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Find Requests' role='internal frame' /&gt;&lt;java name='Find alt i' role='push button' /&gt;" TimeoutMS="2000">
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:UiElementExists.Target>
+                    </ui:UiElementExists>
+                    <If Condition="[Find_Open]" DisplayName="Close Find Requests (click Find)" sap2010:WorkflowViewState.IdRef="If_AUD_6">
+                      <If.Then>
+                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_AUD_6">
+                          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click 'Find'" sap2010:WorkflowViewState.IdRef="Click_AUD_6" KeyModifiers="None" MouseButton="BTN_LEFT">
+                            <ui:Click.CursorPosition>
+                              <ui:CursorPosition Position="Center">
+                                <ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX>
+                                <ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY>
+                              </ui:CursorPosition>
+                            </ui:Click.CursorPosition>
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9c3a4d52-6e7f-4081-acbd-2e3f4a5b6c91" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Find Requests' role='internal frame' /&gt;&lt;java name='Find alt i' role='push button' /&gt;" TimeoutMS="5000" />
+                            </ui:Click.Target>
+                          </ui:Click>
+                          <Delay Duration="00:00:03" sap2010:WorkflowViewState.IdRef="Delay_AUD_6" />
+                          <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_AUD_6" Level="Info" Message="Closed Find Requests dialog before switching responsibility" />
+                        </Sequence>
+                      </If.Then>
+                    </If>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Oracle_Apply_4_Open_Unit" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_AUD_5" UnSafe="False" WorkflowFileName="6_Apply\Oracle_Apply_4_Open_Unit.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="Unit">[Job_Unit(i)]</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_AUD_5" Level="Info" Message="[&quot;Switched to &quot; + Job_Unit(i) + &quot; Payable Invoice&quot;]" />
+                  </Sequence>
+                </If.Then>
+              </If>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Oracle_Apply_1_Request" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_AUD_10" UnSafe="False" WorkflowFileName="6_Apply\Oracle_Apply_1_Request.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="Report_Name">Prepayment Garments Query - M&amp;JIT Report</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="As_On_Date">[Job_Date(i)]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="Unit">[Job_Unit(i)]</InArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="Request_ID">[Request_ID]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <Assign sap2010:WorkflowViewState.IdRef="Assign_AUD_10">
+                <Assign.To><OutArgument x:TypeArguments="x:String">[Req_IDs(i)]</OutArgument></Assign.To>
+                <Assign.Value><InArgument x:TypeArguments="x:String">[Request_ID]</InArgument></Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_AUD_10" Level="Info" Message="[&quot;Apply request &quot; + Job_Unit(i) + &quot; as on &quot; + Job_Date(i) + &quot; = &quot; + Request_ID]" />
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_AUD_1">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exSub" /></ActivityAction.Argument>
+                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_AUD_12">
+                  <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_AUD_11" Level="Error" Message="[&quot;Apply request failed for &quot; + Job_Unit(i) + &quot; &quot; + Job_Date(i) + &quot;: &quot; + exSub.Message]" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="True" DisplayName="Oracle_Cancel_Submit_Request" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_AUD_11" UnSafe="False" WorkflowFileName="Common\Oracle_Cancel_Submit_Request.xaml">
+                    <ui:InvokeWorkflowFile.Arguments><scg:Dictionary x:TypeArguments="x:String, Argument" /></ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+        <Assign sap2010:WorkflowViewState.IdRef="Assign_AUD_11">
+          <Assign.To><OutArgument x:TypeArguments="x:Int32">[i]</OutArgument></Assign.To>
+          <Assign.Value><InArgument x:TypeArguments="x:Int32">[i + 1]</InArgument></Assign.Value>
+        </Assign>
+      </Sequence>
+    </While>
+    <Assign sap2010:WorkflowViewState.IdRef="Assign_AUD_12">
+      <Assign.To><OutArgument x:TypeArguments="x:Int32">[i]</OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:Int32">[0]</InArgument></Assign.Value>
+    </Assign>
+    <While Condition="[i &lt; Job_Unit.Length]" DisplayName="Download each request" sap2010:WorkflowViewState.IdRef="While_AUD_2">
+      <Sequence DisplayName="Download" sap2010:WorkflowViewState.IdRef="Sequence_AUD_20">
+        <If Condition="[Not String.IsNullOrWhiteSpace(Req_IDs(i))]" sap2010:WorkflowViewState.IdRef="If_AUD_20">
+          <If.Then>
+            <TryCatch DisplayName="Try download" sap2010:WorkflowViewState.IdRef="TryCatch_AUD_2">
+              <TryCatch.Try>
+                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_AUD_21">
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Oracle_Request_Download" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_AUD_20" UnSafe="False" WorkflowFileName="Common\Oracle_Request_Download.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="Request_ID">[Req_IDs(i)]</InArgument>
+                      <InArgument x:TypeArguments="x:Int32" x:Key="Max_Wait_Minutes">[30]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="Save_Folder">[Save_Folder]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="File_Name">["Prepayment_" + Job_Unit(i) + "_AsOn_" + Job_Date(i) + "_" + Req_IDs(i) + ".xls"]</InArgument>
+                      <OutArgument x:TypeArguments="x:Boolean" x:Key="Is_Completed">[Is_Completed]</OutArgument>
+                      <OutArgument x:TypeArguments="x:String" x:Key="Phase">[Phase]</OutArgument>
+                      <OutArgument x:TypeArguments="x:String" x:Key="Status">[Dl_Status]</OutArgument>
+                      <OutArgument x:TypeArguments="x:String" x:Key="Saved_File">[Saved_File]</OutArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                  <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_AUD_20" Level="Info" Message="[&quot;Apply downloaded &quot; + Job_Unit(i) + &quot; &quot; + Job_Date(i) + &quot; | request &quot; + Req_IDs(i) + &quot; | &quot; + Phase + &quot;/&quot; + Dl_Status + &quot; | &quot; + Saved_File]" />
+                </Sequence>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_AUD_2">
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exDl" /></ActivityAction.Argument>
+                    <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_AUD_21" Level="Error" Message="[&quot;Apply download failed for &quot; + Job_Unit(i) + &quot; &quot; + Job_Date(i) + &quot; request &quot; + Req_IDs(i) + &quot;: &quot; + exDl.Message]" />
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+          </If.Then>
+        </If>
+        <Assign sap2010:WorkflowViewState.IdRef="Assign_AUD_21">
+          <Assign.To><OutArgument x:TypeArguments="x:Int32">[i]</OutArgument></Assign.To>
+          <Assign.Value><InArgument x:TypeArguments="x:Int32">[i + 1]</InArgument></Assign.Value>
+        </Assign>
+      </Sequence>
+    </While>
+  </Sequence>
+</Activity>

@@ -1,0 +1,214 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="DB_Pdf_Statement" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:uast="clr-namespace:UiPath.Activities.System.Text;assembly=UiPath.System.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:upap="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_PdfPath" Type="InArgument(x:String)" />
+    <x:Property Name="out_ExcelPath" Type="OutArgument(x:String)" />
+  </x:Members>
+  
+  
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>DB_Pdf_Statement_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.PDF.ExtractPDFText</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.PDF</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.PDF.GetPDFPageCount</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Activities.System.Text</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.Shared.Telemetry</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Persistence.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="DB_Pdf_Statement - Dhaka Bank PDF statement to the Dhaka Excel layout (account no. + currency in row 1)" sap2010:WorkflowViewState.IdRef="Sequence_DbPdf_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="pdfText" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtStmt" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtInfo" />
+      <Variable x:TypeArguments="x:String" Name="acctNo" />
+      <Variable x:TypeArguments="x:String" Name="acctCcy" />
+      <Variable x:TypeArguments="x:String" Name="acctType" />
+      <Variable x:TypeArguments="x:String" Name="acctPeriod" />
+      <Variable x:TypeArguments="x:Boolean" Name="isDhaka" />
+      <Variable x:TypeArguments="x:String" Name="summaryText" />
+    </Sequence.Variables>
+    <Assign DisplayName="No Excel yet" sap2010:WorkflowViewState.IdRef="Assign_DbPdf_1">
+      <Assign.To><OutArgument x:TypeArguments="x:String">[out_ExcelPath]</OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String">[""]</InArgument></Assign.Value>
+    </Assign>
+    <ui:ReadPDFText PreserveFormatting="{x:Null}" ResourceFile="{x:Null}" DisplayName="Read PDF Text" FileName="[in_PdfPath]" sap2010:WorkflowViewState.IdRef="ReadPDFText_DbPdf_1" Range="All" Text="[pdfText]">
+      <ui:ReadPDFText.Item>
+        <upap:ItemArgument x:TypeArguments="upr:IResource" ResourceFile="{x:Null}" FileName="[in_PdfPath]" />
+      </ui:ReadPDFText.Item>
+    </ui:ReadPDFText>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim inv As System.Globalization.CultureInfo = System.Globalization.CultureInfo.InvariantCulture&#xA;Dim tbl As New System.Data.DataTable(&quot;Statement&quot;)&#xA;For Each c As String In New String() {&quot;TXN DATE&quot;, &quot;VALUE DATE&quot;, &quot;TXN BRN&quot;, &quot;DESCRIPTION&quot;}&#xA;    tbl.Columns.Add(c, GetType(String))&#xA;Next&#xA;For Each c As String In New String() {&quot;DEBIT&quot;, &quot;CREDIT&quot;, &quot;BALANCE&quot;}&#xA;    tbl.Columns.Add(c, GetType(Double))&#xA;Next&#xA;acct = &quot;&quot;&#xA;ccy = &quot;&quot;&#xA;acctType = &quot;&quot;&#xA;period = &quot;&quot;&#xA;summary = &quot;&quot;&#xA;Dim t As String = If(text, &quot;&quot;)&#xA;dt = tbl&#xA;isDhaka = t.IndexOf(&quot;Dhaka Bank&quot;, StringComparison.OrdinalIgnoreCase) &gt;= 0 AndAlso t.IndexOf(&quot;Statement of Account&quot;, StringComparison.OrdinalIgnoreCase) &gt;= 0 AndAlso System.Text.RegularExpressions.Regex.IsMatch(t, &quot;Account No\s*:&quot;)&#xA;If Not isDhaka Then Return&#xA;Dim amtRx As New System.Text.RegularExpressions.Regex(&quot;^\(?-?[\d,]*\d\.\d{2}\)?$&quot;)&#xA;Dim startRx As New System.Text.RegularExpressions.Regex(&quot;^(\d{2}-\d{2}-\d{4})\s+(\d{2}-\d{2}-\d{4})\s+(\S+)\s*(.*)$&quot;)&#xA;Dim keyRx As New System.Text.RegularExpressions.Regex(&quot;^(?:Page \d+ of \d+)?\s*(Print Date|Account No|Account Type|Currency|Period|Opening Balance|Total Debit Amount|Total Credit Amount|Closing Balance|Dr Count|Cr Count)\s*:\s*(.*)$&quot;)&#xA;Dim toNum As Func(Of String, Double) = Function(v As String)&#xA;    Dim neg As Boolean = v.StartsWith(&quot;(&quot;) OrElse v.StartsWith(&quot;-&quot;)&#xA;    Dim n As Double = Double.Parse(v.Trim(&quot;(&quot;c, &quot;)&quot;c).Replace(&quot;,&quot;, &quot;&quot;).TrimStart(&quot;-&quot;c), inv)&#xA;    Return If(neg, -n, n)&#xA;End Function&#xA;Dim info As New System.Collections.Generic.Dictionary(Of String, String)&#xA;Dim problems As New System.Collections.Generic.List(Of String)&#xA;Dim inHead As Boolean = True&#xA;Dim inSummary As Boolean = False&#xA;Dim curStart As String() = Nothing&#xA;Dim curText As String = &quot;&quot;&#xA;Dim prevBal As Double = 0&#xA;Dim havePrev As Boolean = False&#xA;Dim lastThreeAmounts As Func(Of String(), Boolean) = Function(tk As String())&#xA;    Return tk.Length &gt;= 3 AndAlso amtRx.IsMatch(tk(tk.Length - 3)) AndAlso amtRx.IsMatch(tk(tk.Length - 2)) AndAlso amtRx.IsMatch(tk(tk.Length - 1))&#xA;End Function&#xA;Dim isDone As Func(Of String, Boolean) = Function(v As String)&#xA;    Dim tk As String() = v.Split(New Char() {&quot; &quot;c}, StringSplitOptions.RemoveEmptyEntries)&#xA;    If Not lastThreeAmounts(tk) Then Return False&#xA;    If Not havePrev Then Return True&#xA;    Return Math.Abs(prevBal - toNum(tk(tk.Length - 3)) + toNum(tk(tk.Length - 2)) - toNum(tk(tk.Length - 1))) &lt; 0.005&#xA;End Function&#xA;Dim closeRec As Action = Sub()&#xA;    Dim tk As String() = curText.Split(New Char() {&quot; &quot;c}, StringSplitOptions.RemoveEmptyEntries)&#xA;    If Not lastThreeAmounts(tk) Then&#xA;        problems.Add(&quot;no debit / credit / balance: &quot; &amp; curStart(0) &amp; &quot; &quot; &amp; curText)&#xA;    Else&#xA;        Dim d As Double = toNum(tk(tk.Length - 3))&#xA;        Dim c As Double = toNum(tk(tk.Length - 2))&#xA;        Dim b As Double = toNum(tk(tk.Length - 1))&#xA;        If havePrev AndAlso Math.Abs(prevBal - d + c - b) &gt;= 0.005 Then&#xA;            problems.Add(&quot;balance does not add up: &quot; &amp; curStart(0) &amp; &quot; &quot; &amp; curText)&#xA;        End If&#xA;        tbl.Rows.Add(curStart(0), curStart(1), curStart(2), String.Join(&quot; &quot;, tk, 0, tk.Length - 3), d, c, b)&#xA;        prevBal = b&#xA;        havePrev = True&#xA;    End If&#xA;    curStart = Nothing&#xA;    curText = &quot;&quot;&#xA;End Sub&#xA;For Each raw As String In t.Replace(ControlChars.Cr, &quot;&quot;).Split(ControlChars.Lf)&#xA;    Dim s As String = raw.Trim&#xA;    If s = &quot;&quot; Then Continue For&#xA;    If System.Text.RegularExpressions.Regex.IsMatch(s, &quot;^Page \d+ of \d+&quot;) Then inHead = True&#xA;    Dim km As System.Text.RegularExpressions.Match = keyRx.Match(s)&#xA;    If km.Success Then&#xA;        If Not info.ContainsKey(km.Groups(1).Value) Then info(km.Groups(1).Value) = km.Groups(2).Value.Trim&#xA;        If km.Groups(1).Value = &quot;Opening Balance&quot; Then inSummary = True&#xA;        Continue For&#xA;    End If&#xA;    If inSummary Then Continue For&#xA;    If s.StartsWith(&quot;DESCRIPTION DEBIT CREDIT BALANCE&quot;) Then&#xA;        inHead = False&#xA;        Continue For&#xA;    End If&#xA;    If inHead Then Continue For&#xA;    Dim sm As System.Text.RegularExpressions.Match = startRx.Match(s)&#xA;    If sm.Success Then&#xA;        If curStart IsNot Nothing Then&#xA;            problems.Add(&quot;line not complete before the next one: &quot; &amp; curStart(0) &amp; &quot; &quot; &amp; curText)&#xA;            closeRec()&#xA;        End If&#xA;        curStart = New String() {sm.Groups(1).Value, sm.Groups(2).Value, sm.Groups(3).Value}&#xA;        curText = sm.Groups(4).Value.Trim&#xA;    ElseIf curStart IsNot Nothing Then&#xA;        curText = (curText &amp; &quot; &quot; &amp; s).Trim&#xA;    Else&#xA;        problems.Add(&quot;text outside a transaction: &quot; &amp; s)&#xA;        Continue For&#xA;    End If&#xA;    If isDone(curText) Then closeRec()&#xA;Next&#xA;If curStart IsNot Nothing Then&#xA;    problems.Add(&quot;last line not complete: &quot; &amp; curText)&#xA;    closeRec()&#xA;End If&#xA;Dim want As Func(Of String, String) = Function(k As String) If(info.ContainsKey(k), info(k), &quot;&quot;)&#xA;acct = want(&quot;Account No&quot;).Replace(&quot; &quot;, &quot;&quot;)&#xA;ccy = want(&quot;Currency&quot;)&#xA;acctType = want(&quot;Account Type&quot;)&#xA;period = want(&quot;Period&quot;)&#xA;If acct = &quot;&quot; Then problems.Add(&quot;Account No not found&quot;)&#xA;Dim drN As Integer = 0&#xA;Dim crN As Integer = 0&#xA;Dim drT As Double = 0&#xA;Dim crT As Double = 0&#xA;For Each r As System.Data.DataRow In tbl.Rows&#xA;    If CDbl(r(&quot;DEBIT&quot;)) &gt; 0 Then&#xA;        drN += 1&#xA;        drT += CDbl(r(&quot;DEBIT&quot;))&#xA;    End If&#xA;    If CDbl(r(&quot;CREDIT&quot;)) &gt; 0 Then&#xA;        crN += 1&#xA;        crT += CDbl(r(&quot;CREDIT&quot;))&#xA;    End If&#xA;Next&#xA;If want(&quot;Dr Count&quot;) = &quot;&quot; OrElse want(&quot;Cr Count&quot;) = &quot;&quot; OrElse want(&quot;Total Debit Amount&quot;) = &quot;&quot; OrElse want(&quot;Total Credit Amount&quot;) = &quot;&quot; OrElse want(&quot;Closing Balance&quot;) = &quot;&quot; Then&#xA;    problems.Add(&quot;bank totals (Dr Count, Cr Count, Total Debit / Credit Amount, Closing Balance) not found&quot;)&#xA;Else&#xA;    If CInt(want(&quot;Dr Count&quot;).Replace(&quot;,&quot;, &quot;&quot;)) &lt;&gt; drN Then problems.Add(&quot;debit lines &quot; &amp; drN.ToString &amp; &quot; but bank Dr Count &quot; &amp; want(&quot;Dr Count&quot;))&#xA;    If CInt(want(&quot;Cr Count&quot;).Replace(&quot;,&quot;, &quot;&quot;)) &lt;&gt; crN Then problems.Add(&quot;credit lines &quot; &amp; crN.ToString &amp; &quot; but bank Cr Count &quot; &amp; want(&quot;Cr Count&quot;))&#xA;    If Math.Abs(toNum(want(&quot;Total Debit Amount&quot;)) - drT) &gt;= 0.005 Then problems.Add(&quot;debit total &quot; &amp; drT.ToString(&quot;0.00&quot;, inv) &amp; &quot; but bank Total Debit Amount &quot; &amp; want(&quot;Total Debit Amount&quot;))&#xA;    If Math.Abs(toNum(want(&quot;Total Credit Amount&quot;)) - crT) &gt;= 0.005 Then problems.Add(&quot;credit total &quot; &amp; crT.ToString(&quot;0.00&quot;, inv) &amp; &quot; but bank Total Credit Amount &quot; &amp; want(&quot;Total Credit Amount&quot;))&#xA;    If tbl.Rows.Count = 0 OrElse Math.Abs(toNum(want(&quot;Closing Balance&quot;)) - CDbl(tbl.Rows(tbl.Rows.Count - 1)(&quot;BALANCE&quot;))) &gt;= 0.005 Then problems.Add(&quot;last balance is not the bank Closing Balance &quot; &amp; want(&quot;Closing Balance&quot;))&#xA;End If&#xA;If problems.Count &gt; 0 Then&#xA;    Throw New Exception(&quot;Dhaka Bank PDF statement &quot; &amp; System.IO.Path.GetFileName(pdf) &amp; &quot; was not read correctly, nothing converted: &quot; &amp; String.Join(&quot; | &quot;, problems.GetRange(0, Math.Min(5, problems.Count)).ToArray))&#xA;End If&#xA;summary = &quot;Dhaka Bank PDF &quot; &amp; System.IO.Path.GetFileName(pdf) &amp; &quot;: account &quot; &amp; acct &amp; &quot; &quot; &amp; ccy &amp; &quot; (&quot; &amp; acctType &amp; &quot;), &quot; &amp; period &amp; &quot;, &quot; &amp; tbl.Rows.Count.ToString &amp; &quot; lines, debit &quot; &amp; drN.ToString &amp; &quot; = &quot; &amp; drT.ToString(&quot;0.00&quot;, inv) &amp; &quot;, credit &quot; &amp; crN.ToString &amp; &quot; = &quot; &amp; crT.ToString(&quot;0.00&quot;, inv) &amp; &quot; - same as the bank totals&quot;" DisplayName="Read the statement lines and check them against the bank totals (stops on any difference)" sap2010:WorkflowViewState.IdRef="InvokeCode_DbPdf_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="text">[pdfText]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="pdf">[in_PdfPath]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt">[dtStmt]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="acct">[acctNo]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="ccy">[acctCcy]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="acctType">[acctType]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="period">[acctPeriod]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="isDhaka">[isDhaka]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="summary">[summaryText]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <If Condition="[isDhaka]" DisplayName="Dhaka Bank statement?" sap2010:WorkflowViewState.IdRef="If_DbPdf_1">
+      <If.Then>
+        <Sequence DisplayName="Write the Excel next to the PDF" sap2010:WorkflowViewState.IdRef="Sequence_DbPdf_2">
+          <Assign DisplayName="Excel path = PDF path with .xlsx" sap2010:WorkflowViewState.IdRef="Assign_DbPdf_2">
+            <Assign.To><OutArgument x:TypeArguments="x:String">[out_ExcelPath]</OutArgument></Assign.To>
+            <Assign.Value><InArgument x:TypeArguments="x:String">[System.IO.Path.ChangeExtension(in_PdfPath, ".xlsx")]</InArgument></Assign.Value>
+          </Assign>
+          <If Condition="[System.IO.File.Exists(out_ExcelPath)]" DisplayName="Excel already made (earlier run)?" sap2010:WorkflowViewState.IdRef="If_DbPdf_2">
+            <If.Then>
+              <ui:LogMessage DisplayName="Log reuse" Level="Info" Message="[&quot;Dhaka Bank PDF: Excel already exists, used as it is: &quot; + out_ExcelPath]" sap2010:WorkflowViewState.IdRef="LogMessage_DbPdf_1" />
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Write row 1 (account) + statement from row 2" sap2010:WorkflowViewState.IdRef="Sequence_DbPdf_3">
+                <ui:InvokeCode ContinueOnError="{x:Null}" Code="info = New System.Data.DataTable(&quot;Info&quot;)&#xA;For i As Integer = 1 To 8&#xA;    info.Columns.Add(&quot;C&quot; &amp; i.ToString, GetType(String))&#xA;Next&#xA;info.Rows.Add(&quot;Account No&quot;, acct, &quot;Currency&quot;, ccy, &quot;Account Type&quot;, acctType, &quot;Period&quot;, period)" DisplayName="Row 1: Account No, Currency, Account Type, Period" sap2010:WorkflowViewState.IdRef="InvokeCode_DbPdf_2">
+                  <ui:InvokeCode.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="acct">[acctNo]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="ccy">[acctCcy]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="acctType">[acctType]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="period">[acctPeriod]</InArgument>
+                    <OutArgument x:TypeArguments="sd:DataTable" x:Key="info">[dtInfo]</OutArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+                <ui:WriteRange WorkbookPathResource="{x:Null}" AddHeaders="False" DataTable="[dtInfo]" DisplayName="Write row 1" SheetName="Statement" StartingCell="A1" WorkbookPath="[out_ExcelPath]" sap2010:WorkflowViewState.IdRef="WriteRange_DbPdf_1" />
+                <ui:WriteRange WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dtStmt]" DisplayName="Write the statement (headers in row 2, same as the bank Excel)" SheetName="Statement" StartingCell="A2" WorkbookPath="[out_ExcelPath]" sap2010:WorkflowViewState.IdRef="WriteRange_DbPdf_2" />
+              </Sequence>
+            </If.Else>
+          </If>
+          <ui:LogMessage DisplayName="Log summary" Level="Info" Message="[summaryText + &quot; -&gt; &quot; + out_ExcelPath]" sap2010:WorkflowViewState.IdRef="LogMessage_DbPdf_2" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <ui:LogMessage DisplayName="Log not Dhaka" Level="Info" Message="[&quot;Not a Dhaka Bank statement PDF, left as it is: &quot; + System.IO.Path.GetFileName(in_PdfPath)]" sap2010:WorkflowViewState.IdRef="LogMessage_DbPdf_3" />
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>
