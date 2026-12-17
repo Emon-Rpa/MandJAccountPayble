@@ -10,14 +10,17 @@
   <sap2010:WorkflowViewState.IdRef>Approval_Request_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
-      <x:String>System.Activities</x:String>
-      <x:String>System.Activities.Statements</x:String>
-      <x:String>System.Activities.Expressions</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
       <x:String>Microsoft.VisualBasic</x:String>
       <x:String>Microsoft.VisualBasic.Activities</x:String>
       <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
       <x:String>System.Collections</x:String>
       <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
       <x:String>System.Data</x:String>
       <x:String>System.IO</x:String>
       <x:String>System.Linq</x:String>
@@ -27,8 +30,8 @@
       <x:String>UiPath.Excel.Activities</x:String>
       <x:String>UiPath.Mail</x:String>
       <x:String>UiPath.Mail.Activities.Enums</x:String>
-      <x:String>UiPath.Shared.Activities.Utils</x:String>
       <x:String>UiPath.Mail.Outlook.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -50,16 +53,27 @@
       <AssemblyReference>UiPath.Mail</AssemblyReference>
       <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="Approval_Request" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="workbookSheets" />
       <Variable x:TypeArguments="sd:DataTable" Name="sheetTable" />
-      <Variable x:TypeArguments="x:String" Default="" Name="rowsHtml" />
+      <Variable x:TypeArguments="x:String" Name="rowsHtml">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:String" Value="" />
+        </Variable.Default>
+      </Variable>
       <Variable x:TypeArguments="x:Int32" Default="0" Name="rowCount" />
     </Sequence.Variables>
-    <ui:GetSheets DisplayName="Get sheets of the workbook" sap2010:WorkflowViewState.IdRef="GetSheets_1" WorkbookPath="[Input_File]" Result="[workbookSheets]" />
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:GetSheets DisplayName="Get sheets of the workbook" sap2010:WorkflowViewState.IdRef="GetSheets_1" Result="[workbookSheets]" WorkbookPath="[Input_File]" />
     <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For each CASH/TT/GRN sheet that exists" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[New List(Of String) From {&quot;CASH&quot;, &quot;TT&quot;, &quot;GRN&quot;}.Where(Function(sn) workbookSheets.Contains(sn)).ToList]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
@@ -67,8 +81,8 @@
             <DelegateInArgument x:TypeArguments="x:String" Name="sheetName" />
           </ActivityAction.Argument>
           <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_2">
-            <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[sheetTable]" DisplayName="Read sheet" sap2010:WorkflowViewState.IdRef="ReadRange_1" PreserveFormat="True" SheetName="[sheetName]" WorkbookPath="[Input_File]" />
-            <ui:InvokeCode ContinueOnError="{x:Null}" Code="If Not t.Columns.Contains(&quot;Approval&quot;) Then t.Columns.Add(&quot;Approval&quot;, GetType(String))&#xA;Dim g As System.Func(Of System.Data.DataRow, String, String) = Function(r As System.Data.DataRow, c As String) If(r.Table.Columns.Contains(c), r(c).ToString.Trim, &quot;&quot;)&#xA;For Each r As System.Data.DataRow In t.Rows&#xA;    Dim v As String = g(r, &quot;Invoice_Voucher_No&quot;)&#xA;    If v = &quot;&quot; Then v = g(r, &quot;TT_Invoice_Voucher_No&quot;)&#xA;    If v = &quot;&quot; OrElse g(r, &quot;Approval&quot;).ToUpper = &quot;APPROVED&quot; Then Continue For&#xA;    count += 1&#xA;    html += &quot;&lt;tr&gt;&lt;td&gt;&quot; + sheet + &quot;&lt;/td&gt;&lt;td&gt;&quot; + g(r, &quot;BATCH_NAME&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + g(r, &quot;INVOICE_NO&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + v + &quot;&lt;/td&gt;&lt;td&gt;&quot; + g(r, &quot;CURRENCY&quot;) + &quot; &quot; + g(r, &quot;AMOUNT&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + g(r, &quot;DESCRIPTION&quot;) + &quot;&lt;/td&gt;&lt;/tr&gt;&quot;&#xA;Next" DisplayName="Add Approval column and list the new invoices" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[sheetTable]" DisplayName="Read sheet" sap2010:WorkflowViewState.IdRef="ReadRange_1" PreserveFormat="True" SheetName="[sheetName]" WorkbookPath="[Input_File]" />
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="If Not t.Columns.Contains(&quot;Approval&quot;) Then t.Columns.Add(&quot;Approval&quot;, GetType(String))&#xA;Dim g As System.Func(Of System.Data.DataRow, String, String) = Function(r As System.Data.DataRow, c As String) If(r.Table.Columns.Contains(c), r(c).ToString.Trim, &quot;&quot;)&#xA;For Each r As System.Data.DataRow In t.Rows&#xA;    Dim v As String = g(r, &quot;Invoice_Voucher_No&quot;)&#xA;    If v = &quot;&quot; Then v = g(r, &quot;TT_Invoice_Voucher_No&quot;)&#xA;    If v = &quot;&quot; AndAlso g(r, &quot;Action&quot;).ToUpper = &quot;PAYMENT&quot; Then v = g(r, &quot;INVOICE_NO&quot;)&#xA;    If v = &quot;&quot; OrElse g(r, &quot;Approval&quot;).ToUpper = &quot;APPROVED&quot; Then Continue For&#xA;    count += 1&#xA;    html += &quot;&lt;tr&gt;&lt;td&gt;&quot; + sheet + &quot;&lt;/td&gt;&lt;td&gt;&quot; + g(r, &quot;BATCH_NAME&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + g(r, &quot;INVOICE_NO&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + v + &quot;&lt;/td&gt;&lt;td&gt;&quot; + g(r, &quot;CURRENCY&quot;) + &quot; &quot; + g(r, &quot;AMOUNT&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + g(r, &quot;DESCRIPTION&quot;) + &quot;&lt;/td&gt;&lt;/tr&gt;&quot;&#xA;Next" DisplayName="Add Approval column and list the new invoices" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
               <ui:InvokeCode.Arguments>
                 <InOutArgument x:TypeArguments="sd:DataTable" x:Key="t">[sheetTable]</InOutArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="sheet">[sheetName]</InArgument>
@@ -92,7 +106,7 @@
     <If Condition="[rowCount &gt; 0 AndAlso Not String.IsNullOrWhiteSpace(mail_to)]" DisplayName="If there are invoices to approve" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
-          <ui:SendOutlookMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" UseRichTextEditor="{x:Null}" Account="rpa_center@mj-group.com" Body="[&quot;&lt;p&gt;&lt;b&gt;Accounts Payable RPA - invoices waiting for approval&lt;/b&gt;&lt;/p&gt;&lt;p&gt;File: &quot; + Path.GetFileName(Input_File) + &quot; - &quot; + rowCount.ToString + &quot; invoice(s) created and validated in Oracle.&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Approve the invoices in Oracle.&lt;/li&gt;&lt;li&gt;In the attached Excel, write &lt;b&gt;APPROVED&lt;/b&gt; in the &lt;b&gt;Approval&lt;/b&gt; column (last column) of every row that may be paid.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Reply to this mail with the Excel attached.&lt;/b&gt; The robot will then make the payment and clear it for the APPROVED rows only.&lt;/li&gt;&lt;/ol&gt;&lt;table border='1' cellpadding='4' style='border-collapse:collapse'&gt;&lt;tr&gt;&lt;th&gt;Sheet&lt;/th&gt;&lt;th&gt;Unit&lt;/th&gt;&lt;th&gt;Invoice No&lt;/th&gt;&lt;th&gt;Voucher&lt;/th&gt;&lt;th&gt;Amount&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;&quot; + rowsHtml + &quot;&lt;/table&gt;&lt;p&gt;This is an automated email generated by the RPA process.&lt;/p&gt;&quot;]" ConnectionMode="LegacyConfiguration" DisplayName="Send AP APPROVAL mail with the workbook" sap2010:WorkflowViewState.IdRef="SendOutlookMail_1" Importance="Normal" IsBodyHtml="True" IsDraft="False" Sensitivity="Normal" Subject="[&quot;AP APPROVAL - &quot; + Path.GetFileName(Input_File)]" To="[mail_to]" UseISConnection="False">
+          <ui:SendOutlookMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" UseRichTextEditor="{x:Null}" Account="rpa_center@mj-group.com" Body="[&quot;&lt;p&gt;&lt;b&gt;Accounts Payable RPA - invoices waiting for approval&lt;/b&gt;&lt;/p&gt;&lt;p&gt;File: &quot; + Path.GetFileName(Input_File) + &quot; - &quot; + rowCount.ToString + &quot; invoice(s) created and validated in Oracle.&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Approve the invoices in Oracle.&lt;/li&gt;&lt;li&gt;In the attached Excel, the &lt;b&gt;Approval&lt;/b&gt; column (last column) can stay empty: an empty cell counts as approved. To hold a row back, write something else there, e.g. &lt;b&gt;HOLD&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Reply to this mail with the Excel attached.&lt;/b&gt; The robot will then make the payment and clear it for every row that is not held back.&lt;/li&gt;&lt;/ol&gt;&lt;table border='1' cellpadding='4' style='border-collapse:collapse'&gt;&lt;tr&gt;&lt;th&gt;Sheet&lt;/th&gt;&lt;th&gt;Unit&lt;/th&gt;&lt;th&gt;Invoice No&lt;/th&gt;&lt;th&gt;Voucher&lt;/th&gt;&lt;th&gt;Amount&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;&quot; + rowsHtml + &quot;&lt;/table&gt;&lt;p&gt;This is an automated email generated by the RPA process.&lt;/p&gt;&quot;]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="False" DisplayName="Send AP APPROVAL mail with the workbook" sap2010:WorkflowViewState.IdRef="SendOutlookMail_1" Importance="Normal" IsBodyHtml="True" IsDraft="False" Sensitivity="Normal" Subject="[&quot;AP APPROVAL - &quot; + Path.GetFileName(Input_File)]" To="[mail_to]" UseISConnection="False">
             <ui:SendOutlookMail.ConnectionDetailsBackupSlot>
               <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
                 <usau:BackupSlot.BackupValues>

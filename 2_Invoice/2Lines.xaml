@@ -116,6 +116,10 @@
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="reciept_window" />
       <Variable x:TypeArguments="x:String" Name="Prepay_Line_Amount" Default="" />
+      <Variable x:TypeArguments="x:Int32" Name="Row_Idx" Default="1" />
+      <Variable x:TypeArguments="x:Int32" Name="Scan_Idx" Default="1" />
+      <Variable x:TypeArguments="x:String" Name="Scan_Amount" Default="#" />
+      <Variable x:TypeArguments="x:Boolean" Name="Row_Found" Default="False" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -175,6 +179,138 @@
         </ui:Target>
       </ui:Click.Target>
     </ui:Click>
+    <If Condition="[line_no &gt; 1]" DisplayName="Another line (line_no &gt; 1): click + (New Record), then use the first empty row (GRN match can add several rows - never a fixed position)" sap2010:WorkflowViewState.IdRef="If_NewRow">
+      <If.Then>
+        <Sequence DisplayName="New row" sap2010:WorkflowViewState.IdRef="Sequence_NewRow">
+          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click 'Amount Required' row 1 (focus in the lines block)" sap2010:WorkflowViewState.IdRef="Click_NewRowFocus" KeyModifiers="None" MouseButton="BTN_LEFT">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a3c1f0d2-5b7e-4e21-9c44-2d6f8e1b7a10" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications - *' /&gt;&lt;java name='Invoice Workbench *' role='internal frame' /&gt;&lt;java name='Amount Required' role='text' /&gt;" TimeoutMS="5000">
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click '+' New Record (toolbar 'New')" sap2010:WorkflowViewState.IdRef="Click_NewRecord" KeyModifiers="None" MouseButton="BTN_LEFT">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b4d2e1f3-6c8f-4f32-8d55-3e7f9f2c8b21" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java cls='ToolBar' idx='47' role='tool bar' /&gt;&lt;java name='New' role='push button' /&gt;">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <Delay Duration="00:00:01" DisplayName="Wait for the new row" sap2010:WorkflowViewState.IdRef="Delay_NewRow" />
+          <Assign DisplayName="Scan_Idx = 1" sap2010:WorkflowViewState.IdRef="Assign_ScanStart">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[Scan_Idx]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">1</InArgument>
+            </Assign.Value>
+          </Assign>
+          <DoWhile Condition="[Not Row_Found AndAlso Scan_Idx &lt;= 12]" DisplayName="Find the first empty line row (= the new row)" sap2010:WorkflowViewState.IdRef="DoWhile_ScanRow">
+            <Sequence DisplayName="Check one row" sap2010:WorkflowViewState.IdRef="Sequence_ScanRow">
+              <Assign DisplayName="Scan_Amount = # (not read)" sap2010:WorkflowViewState.IdRef="Assign_ScanReset">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[Scan_Amount]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">#</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:GetValue ContinueOnError="True" DisplayName="Get Text 'Amount Required' (row Scan_Idx)" sap2010:WorkflowViewState.IdRef="GetValue_ScanRow">
+                <ui:GetValue.Target>
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c5e3f2a4-7d9a-4a43-9e66-4f8a0a3d9c32" Selector="[&quot;&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications - *' /&gt;&lt;java name='Invoice Workbench *' role='internal frame' /&gt;&lt;java name='Amount Required' role='text' idx='&quot; + Scan_Idx.ToString + &quot;' /&gt;&quot;]" TimeoutMS="2000">
+                    <ui:Target.WaitForReady>
+                      <InArgument x:TypeArguments="ui:WaitForReady" />
+                    </ui:Target.WaitForReady>
+                  </ui:Target>
+                </ui:GetValue.Target>
+                <ui:GetValue.Value>
+                  <OutArgument x:TypeArguments="x:String">[Scan_Amount]</OutArgument>
+                </ui:GetValue.Value>
+              </ui:GetValue>
+              <If Condition="[If(Scan_Amount, &quot;&quot;).Trim = &quot;&quot;]" DisplayName="Empty row? -&gt; this is the new row" sap2010:WorkflowViewState.IdRef="If_ScanEmpty">
+                <If.Then>
+                  <Sequence DisplayName="Use this row" sap2010:WorkflowViewState.IdRef="Sequence_ScanHit">
+                    <Assign DisplayName="Row_Idx = Scan_Idx" sap2010:WorkflowViewState.IdRef="Assign_RowIdx">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Int32">[Row_Idx]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Int32">[Scan_Idx]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign DisplayName="Row_Found = True" sap2010:WorkflowViewState.IdRef="Assign_RowFound">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Boolean">[Row_Found]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <If Condition="[Scan_Amount = &quot;#&quot;]" DisplayName="Row not on screen -&gt; stop scanning" sap2010:WorkflowViewState.IdRef="If_ScanMissing">
+                    <If.Then>
+                      <Assign DisplayName="Scan_Idx = 99 (stop)" sap2010:WorkflowViewState.IdRef="Assign_ScanStop">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Int32">[Scan_Idx]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Int32">99</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </If.Then>
+                    <If.Else>
+                      <Assign DisplayName="Scan_Idx + 1" sap2010:WorkflowViewState.IdRef="Assign_ScanNext">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Int32">[Scan_Idx]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Int32">[Scan_Idx + 1]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </If.Else>
+                  </If>
+                </If.Else>
+              </If>
+            </Sequence>
+          </DoWhile>
+          <ui:LogMessage DisplayName="Log new row" sap2010:WorkflowViewState.IdRef="LogMessage_NewRow" Level="Info" Message="[&quot;2Lines: line &quot; + line_no.ToString + &quot; -&gt; + clicked, new row on screen = &quot; + If(Row_Found, Row_Idx.ToString, &quot;NOT FOUND&quot;) + &quot; | amount &quot; + amount + &quot; | account &quot; + Natural_Account]" />
+          <If Condition="[Not Row_Found]" DisplayName="No empty row after + -&gt; stop (never overwrite a GRN-match row)" sap2010:WorkflowViewState.IdRef="If_NoNewRow">
+            <If.Then>
+              <Throw DisplayName="Throw new row not found" Exception="[New Exception(&quot;2Lines: no empty line row after clicking + (line &quot; + line_no.ToString + &quot;, amount &quot; + amount + &quot;)&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_NoNewRow" />
+            </If.Then>
+          </If>
+        </Sequence>
+      </If.Then>
+    </If>
     <If Condition="[skip_distribution]" DisplayName="Prepayment: read the line Amount Oracle filled by default" sap2010:WorkflowViewState.IdRef="If_PrepayRead">
       <If.Then>
         <ui:GetValue ContinueOnError="True" DisplayName="Get Text 'Amount Required' (Prepayment default line)" sap2010:WorkflowViewState.IdRef="GetValue_PrepayAmt">
@@ -198,9 +334,9 @@
     <If Condition="[True]" DisplayName="Enter the line amount (every invoice); distribution only when not Prepayment (user 2026-12-10: Prepayment distribution is filled by Oracle by default)">
       <If.Then>
         <Sequence DisplayName="Then">
-          <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="[line_no &gt; 1]" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'text  Amount Required'" sap:VirtualizedContainerService.HintSize="450,188" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[amount.Trim]">
+          <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="[Row_Idx &gt; 1]" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into 'text  Amount Required'" sap:VirtualizedContainerService.HintSize="450,188" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[amount.Trim]">
             <ui:TypeInto.Target>
-              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2f3586a1-7764-493f-b45d-0eed339d7184" InformativeScreenshot="b1c33121cb431dab2864f4ac805bc5af" Selector="[&quot;&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications - *' /&gt;&lt;java name='Invoice Workbench *' role='internal frame' /&gt;&lt;java name='Amount Required' role='text'&quot; + If(line_no &gt; 1, &quot; idx='&quot; + line_no.ToString + &quot;'&quot;, &quot;&quot;) + &quot; /&gt;&quot;]">
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2f3586a1-7764-493f-b45d-0eed339d7184" InformativeScreenshot="b1c33121cb431dab2864f4ac805bc5af" Selector="[&quot;&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications - *' /&gt;&lt;java name='Invoice Workbench *' role='internal frame' /&gt;&lt;java name='Amount Required' role='text'&quot; + If(Row_Idx &gt; 1, &quot; idx='&quot; + Row_Idx.ToString + &quot;'&quot;, &quot;&quot;) + &quot; /&gt;&quot;]">
                 <ui:Target.TimeoutMS>
                   <InArgument x:TypeArguments="x:Int32" />
                 </ui:Target.TimeoutMS>
@@ -210,9 +346,9 @@
               </ui:Target>
             </ui:TypeInto.Target>
           </ui:TypeInto>
-          <If Condition="[Not skip_distribution]" DisplayName="If not Prepayment: type the distribution (Prepayment: Oracle default)"><If.Then><Sequence DisplayName="Distribution"><ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into 'text Default'" EmptyField="[line_no &lt;= 1]" sap:VirtualizedContainerService.HintSize="450,189.33333333333334" sap2010:WorkflowViewState.IdRef="TypeInto_2" Text="[distribution_unit+ &quot;[k(tab)]&quot;]">
+          <If Condition="[Not skip_distribution]" DisplayName="If not Prepayment: type the distribution (Prepayment: Oracle default)"><If.Then><Sequence DisplayName="Distribution"><ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into 'text Default'" EmptyField="[Row_Idx &lt;= 1]" sap:VirtualizedContainerService.HintSize="450,189.33333333333334" sap2010:WorkflowViewState.IdRef="TypeInto_2" Text="[distribution_unit+ &quot;[k(tab)]&quot;]">
             <ui:TypeInto.Target>
-              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6d2e3ad1-41e0-4fd5-947c-ea1a357dcec7" InformativeScreenshot="fdaca0cf418b341745885544eb6ec061" Selector="[&quot;&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Default Distribution Account*' role='text*' idx='&quot; + If(line_no &gt; 1, line_no, 1).ToString + &quot;' /&gt;&quot;]">
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6d2e3ad1-41e0-4fd5-947c-ea1a357dcec7" InformativeScreenshot="fdaca0cf418b341745885544eb6ec061" Selector="[&quot;&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Default Distribution Account*' role='text*' idx='&quot; + If(Row_Idx &gt; 1, Row_Idx, 1).ToString + &quot;' /&gt;&quot;]">
                 <ui:Target.TimeoutMS>
                   <InArgument x:TypeArguments="x:Int32" />
                 </ui:Target.TimeoutMS>

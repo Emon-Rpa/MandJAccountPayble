@@ -245,6 +245,33 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </uix:NTypeInto>
+<Sequence DisplayName="Site not found for this supplier: Spare Part -&gt; Asset Supplier (user rule), else stop the row">
+<Sequence.Variables><Variable x:TypeArguments="x:Boolean" Name="Site_List_Open" /></Sequence.Variables>
+<Delay Duration="00:00:01" DisplayName="Wait for the site check" />
+<ui:UiElementExists DisplayName="Supplier Sites list open? (typed site not found)" Exists="[Site_List_Open]"><ui:UiElementExists.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;" TimeoutMS="3000" /></ui:UiElementExists.Target></ui:UiElementExists>
+<If Condition="[Site_List_Open]" DisplayName="If the site list opened">
+<If.Then><Sequence DisplayName="Site not found">
+<ui:LogMessage Level="Warn" DisplayName="Log site not found" Message="[&quot;JavaEntry: supplier site '&quot; &amp; SupplierSiteName &amp; &quot;' not found for this supplier - Supplier Sites list opened&quot;]" />
+<If Condition="[SupplierSiteName.ToUpper.Contains(&quot;SPARE&quot;)]" DisplayName="Spare Part site? then pick Asset Supplier">
+<If.Then><Sequence DisplayName="Pick Asset Supplier">
+<ui:TypeInto Activate="True" ClickBeforeTyping="True" EmptyField="True" DisplayName="Type Asset Supplier in the list Find box (cleared first: Oracle pre-fills the typed site)" Text="Asset Supplier[k(enter)]"><ui:TypeInto.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;&lt;java role='text' /&gt;" TimeoutMS="5000" /></ui:TypeInto.Target></ui:TypeInto>
+<Delay Duration="00:00:02" DisplayName="Wait for the pick" />
+<ui:UiElementExists DisplayName="Site list still open? (Asset Supplier not found either)" Exists="[Site_List_Open]"><ui:UiElementExists.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;" TimeoutMS="3000" /></ui:UiElementExists.Target></ui:UiElementExists>
+<If Condition="[Site_List_Open]" DisplayName="Still open: select the found row with OK">
+<If.Then><Sequence DisplayName="Press OK">
+<ui:Click ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click OK in the Supplier Sites list" MouseButton="BTN_LEFT" KeyModifiers="None"><ui:Click.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;&lt;java name='OK*' role='push button' /&gt;" TimeoutMS="5000" /></ui:Click.Target></ui:Click>
+<Delay Duration="00:00:02" DisplayName="Wait after OK" />
+<ui:UiElementExists DisplayName="Site list still open after OK?" Exists="[Site_List_Open]"><ui:UiElementExists.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;" TimeoutMS="3000" /></ui:UiElementExists.Target></ui:UiElementExists>
+</Sequence></If.Then></If>
+<ui:LogMessage Level="Info" DisplayName="Log Asset Supplier" Message="[&quot;JavaEntry: site Asset Supplier used instead of &quot; &amp; SupplierSiteName &amp; If(Site_List_Open, &quot; - NOT found either&quot;, &quot;&quot;)]" />
+</Sequence></If.Then></If>
+<If Condition="[Site_List_Open]" DisplayName="Still no site: cancel and stop this row">
+<If.Then><Sequence DisplayName="Stop row">
+<ui:Click ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Cancel the Supplier Sites list" MouseButton="BTN_LEFT" KeyModifiers="None"><ui:Click.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;&lt;java name='Cancel' role='push button' /&gt;" TimeoutMS="5000" /></ui:Click.Target></ui:Click>
+<Throw DisplayName="Supplier site not found" Exception="[New Exception(&quot;Supplier site '&quot; &amp; SupplierSiteName &amp; &quot;' not found for this supplier&quot; &amp; If(SupplierSiteName.ToUpper.Contains(&quot;SPARE&quot;), &quot; (Asset Supplier not found either)&quot;, &quot;&quot;))]" />
+</Sequence></If.Then></If>
+</Sequence></If.Then></If>
+</Sequence>
                     <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Invoice Date'" EmptyFieldMode="SingleLine" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_17" InteractionMode="SameAsCard" ScopeIdentifier="96094f71-f75f-4805-a1b9-90908dd365f2" Text="[string.Format(&quot;{0}[k(tab)]&quot;, InvoiceDate)]" Version="V5">
                       <uix:NTypeInto.Target>
                         <uix:TargetAnchorable DesignTimeRectangle="907, 320, 231, 36" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzyAccuracy="0.7" FuzzySelectorArgument="&lt;java name='Invoice Workbench (* Payable Invoice) - *' matching:name='fuzzy' fuzzylevel:name='0.0' role='internal frame' /&gt;&lt;java name='Invoice Date RequiredList of Values' role='text' cls='VTextField' javastate='enabled,focusable,visible,showing,editable,single line' check:text='' /&gt;" Guid="896544bc-0d9d-4c52-8e8f-9b95022c1de7" InformativeScreenshot="db66fdf4fd0c3aa68b41bf0631c3b7a1.png" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="None" />

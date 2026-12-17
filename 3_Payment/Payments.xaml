@@ -10,6 +10,7 @@
     <x:Property Name="Amount" Type="InArgument(x:String)" />
     <x:Property Name="GL_PERIOD" Type="OutArgument(x:Boolean)" />
     <x:Property Name="Description" Type="InArgument(x:String)" />
+    <x:Property Name="Payment_Currency" Type="InArgument(x:String)" />
   </x:Members>
   <this:Payments.Amount>
     <InArgument x:TypeArguments="x:String" />
@@ -556,6 +557,47 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:TypeInto>
+          <If Condition="[Not String.IsNullOrWhiteSpace(Payment_Currency)]" DisplayName="EUR part (user 2026-12-15): Payment Currency = EUR (payment from Dummy A/C - RPA)" sap2010:WorkflowViewState.IdRef="If_PayCurrency">
+            <If.Then>
+              <Sequence DisplayName="Set payment currency" sap2010:WorkflowViewState.IdRef="Sequence_PayCurrency">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:String" Name="Currency_Read" Default="" />
+                </Sequence.Variables>
+                <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ClickBeforeTyping="True" EmptyField="True" DisplayName="Type Into 'Payment Currency'" sap2010:WorkflowViewState.IdRef="TypeInto_PayCurrency" Text="[Payment_Currency.Trim.ToUpper + &quot;[k(tab)]&quot;]">
+                  <ui:TypeInto.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e7a5b4c6-9fbc-4c65-b088-6bac2c5fbed4" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Payments (Payments)' role='internal frame' /&gt;&lt;java name='Payment Currency*' role='text' /&gt;">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                      <ui:Target.WaitForReady>
+                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                      </ui:Target.WaitForReady>
+                    </ui:Target>
+                  </ui:TypeInto.Target>
+                </ui:TypeInto>
+                <Delay Duration="00:00:01" DisplayName="Wait for the rate" sap2010:WorkflowViewState.IdRef="Delay_PayCurrency" />
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="True" DisplayName="ok_pop_up - close a rate / currency note if shown" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_PayCurrencyOk" UnSafe="False" WorkflowFileName="Common\ok_pop_up.xaml" />
+                <ui:GetValue ContinueOnError="True" DisplayName="Get Text 'Payment Currency' (check)" sap2010:WorkflowViewState.IdRef="GetValue_PayCurrency">
+                  <ui:GetValue.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f8b6c5d7-0acd-4d76-a199-7cbd3d6c0fe5" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Payments (Payments)' role='internal frame' /&gt;&lt;java name='Payment Currency*' role='text' /&gt;" TimeoutMS="5000">
+                      <ui:Target.WaitForReady>
+                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                      </ui:Target.WaitForReady>
+                    </ui:Target>
+                  </ui:GetValue.Target>
+                  <ui:GetValue.Value>
+                    <OutArgument x:TypeArguments="x:String">[Currency_Read]</OutArgument>
+                  </ui:GetValue.Value>
+                </ui:GetValue>
+                <ui:LogMessage DisplayName="Log payment currency" Level="Info" sap2010:WorkflowViewState.IdRef="LogMessage_PayCurrency" Message="[&quot;Payments: payment currency wanted &quot; + Payment_Currency + &quot;, field shows '&quot; + If(Currency_Read, &quot;&quot;) + &quot;'&quot;]" />
+                <If Condition="[Not If(Currency_Read, &quot;&quot;).Trim.ToUpper.StartsWith(Payment_Currency.Trim.ToUpper)]" DisplayName="Currency not set -&gt; stop (never pay an EUR invoice in BDT)" sap2010:WorkflowViewState.IdRef="If_PayCurrencyCheck">
+                  <If.Then>
+                    <Throw DisplayName="Throw payment currency not set" Exception="[New Exception(&quot;Payment currency could not be set to &quot; + Payment_Currency + &quot; (field shows '&quot; + If(Currency_Read, &quot;&quot;) + &quot;')&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_PayCurrency" />
+                  </If.Then>
+                </If>
+              </Sequence>
+            </If.Then>
+          </If>
         </Sequence>
       </If.Then>
       <If.Else>

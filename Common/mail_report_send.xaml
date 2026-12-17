@@ -115,7 +115,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="488,817.3333333333334" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[{&quot;CASH&quot;,&quot;TT&quot;,&quot;GRN&quot;}]">
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="488,817.3333333333334" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[{&quot;CASH&quot;}]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
           <ActivityAction.Argument>
@@ -153,7 +153,7 @@
                       <OutArgument x:TypeArguments="x:String">[mail_report]</OutArgument>
                     </Assign.To>
                     <Assign.Value>
-                      <InArgument x:TypeArguments="x:String" xml:space="preserve">[mail_report + "&lt;br&gt;&lt;b&gt;" + currentText + "&lt;/b&gt;&lt;br&gt;"  + " :" + "&lt;/b&gt;&lt;br&gt;" + Report + "&lt;/b&gt;&lt;br&gt;" + "================================" +  "&lt;/b&gt;&lt;br&gt;"]</InArgument>
+                      <InArgument x:TypeArguments="x:String" xml:space="preserve">[mail_report + "&lt;br&gt;&lt;b&gt;File: " + System.IO.Path.GetFileName(statement_file_report) + "&lt;/b&gt;&lt;br&gt;" + Report + "&lt;br&gt;================================&lt;br&gt;"]</InArgument>
                     </Assign.Value>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -170,7 +170,7 @@
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                     </ActivityAction.Argument>
-                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_7"><Assign DisplayName="mail_report + read error" sap2010:WorkflowViewState.IdRef="Assign_ReportErr"><Assign.To><OutArgument x:TypeArguments="x:String">[mail_report]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[mail_report + "&lt;br&gt;&lt;b&gt;Could not read sheet " + currentText + " of " + System.IO.Path.GetFileName(statement_file_report) + ":&lt;/b&gt; " + System.Net.WebUtility.HtmlEncode(exception.Message) + "&lt;br&gt;"]</InArgument></Assign.Value></Assign>
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>

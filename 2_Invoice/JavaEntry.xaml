@@ -244,6 +244,33 @@
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                           </uix:NTypeInto>
+<Sequence DisplayName="Site not found for this supplier: Spare Part -&gt; Asset Supplier (user rule), else stop the row">
+<Sequence.Variables><Variable x:TypeArguments="x:Boolean" Name="Site_List_Open" /></Sequence.Variables>
+<Delay Duration="00:00:01" DisplayName="Wait for the site check" />
+<ui:UiElementExists DisplayName="Supplier Sites list open? (typed site not found)" Exists="[Site_List_Open]"><ui:UiElementExists.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;" TimeoutMS="3000" /></ui:UiElementExists.Target></ui:UiElementExists>
+<If Condition="[Site_List_Open]" DisplayName="If the site list opened">
+<If.Then><Sequence DisplayName="Site not found">
+<ui:LogMessage Level="Warn" DisplayName="Log site not found" Message="[&quot;JavaEntry: supplier site '&quot; &amp; SupplierSiteName &amp; &quot;' not found for this supplier - Supplier Sites list opened&quot;]" />
+<If Condition="[SupplierSiteName.ToUpper.Contains(&quot;SPARE&quot;)]" DisplayName="Spare Part site? then pick Asset Supplier">
+<If.Then><Sequence DisplayName="Pick Asset Supplier">
+<ui:TypeInto Activate="True" ClickBeforeTyping="True" EmptyField="True" DisplayName="Type Asset Supplier in the list Find box (cleared first: Oracle pre-fills the typed site)" Text="Asset Supplier[k(enter)]"><ui:TypeInto.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;&lt;java role='text' /&gt;" TimeoutMS="5000" /></ui:TypeInto.Target></ui:TypeInto>
+<Delay Duration="00:00:02" DisplayName="Wait for the pick" />
+<ui:UiElementExists DisplayName="Site list still open? (Asset Supplier not found either)" Exists="[Site_List_Open]"><ui:UiElementExists.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;" TimeoutMS="3000" /></ui:UiElementExists.Target></ui:UiElementExists>
+<If Condition="[Site_List_Open]" DisplayName="Still open: select the found row with OK">
+<If.Then><Sequence DisplayName="Press OK">
+<ui:Click ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click OK in the Supplier Sites list" MouseButton="BTN_LEFT" KeyModifiers="None"><ui:Click.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;&lt;java name='OK*' role='push button' /&gt;" TimeoutMS="5000" /></ui:Click.Target></ui:Click>
+<Delay Duration="00:00:02" DisplayName="Wait after OK" />
+<ui:UiElementExists DisplayName="Site list still open after OK?" Exists="[Site_List_Open]"><ui:UiElementExists.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;" TimeoutMS="3000" /></ui:UiElementExists.Target></ui:UiElementExists>
+</Sequence></If.Then></If>
+<ui:LogMessage Level="Info" DisplayName="Log Asset Supplier" Message="[&quot;JavaEntry: site Asset Supplier used instead of &quot; &amp; SupplierSiteName &amp; If(Site_List_Open, &quot; - NOT found either&quot;, &quot;&quot;)]" />
+</Sequence></If.Then></If>
+<If Condition="[Site_List_Open]" DisplayName="Still no site: cancel and stop this row">
+<If.Then><Sequence DisplayName="Stop row">
+<ui:Click ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Cancel the Supplier Sites list" MouseButton="BTN_LEFT" KeyModifiers="None"><ui:Click.Target><ui:Target Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Supplier Site*' role='internal frame' /&gt;&lt;java name='Cancel' role='push button' /&gt;" TimeoutMS="5000" /></ui:Click.Target></ui:Click>
+<Throw DisplayName="Supplier site not found" Exception="[New Exception(&quot;Supplier site '&quot; &amp; SupplierSiteName &amp; &quot;' not found for this supplier&quot; &amp; If(SupplierSiteName.ToUpper.Contains(&quot;SPARE&quot;), &quot; (Asset Supplier not found either)&quot;, &quot;&quot;))]" />
+</Sequence></If.Then></If>
+</Sequence></If.Then></If>
+</Sequence>
                         </Sequence>
                       </If.Then>
                       <If.Else>
@@ -275,7 +302,7 @@
                   </Sequence>
                   <ui:UiElementExists DisplayName="Element Exists 'Invoice Number Already Exist&quot;" Exists="[Invoice_Exists]" sap:VirtualizedContainerService.HintSize="486,139" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
                     <ui:UiElementExists.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="02d8a0e5-47a3-4802-948b-9f5882bc7c18" InformativeScreenshot="d34f88057c770ae4e674dd1e4ae82274" Selector="&lt;java name='Invoice Workbench (GFL Payable Invoice) - *' role='internal frame' /&gt;&lt;java name='Error APP-SQLAP-10024: This value already exists.  &amp;#xA;&amp;#xA;Re-enter.' role='internal frame' /&gt;&lt;java name='APP-SQLAP-10024: This value already exists.  &amp;#xA;&amp;#xA;Re-enter.' role='label' /&gt;" TimeoutMS="2000">
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="02d8a0e5-47a3-4802-948b-9f5882bc7c18" InformativeScreenshot="d34f88057c770ae4e674dd1e4ae82274" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench (* Payable Invoice)*' role='internal frame' /&gt;&lt;java name='Error APP-SQLAP-10024*' role='internal frame' /&gt;" TimeoutMS="2000">
                         <ui:Target.WaitForReady>
                           <InArgument x:TypeArguments="ui:WaitForReady" />
                         </ui:Target.WaitForReady>
@@ -325,7 +352,7 @@
                             </ui:CursorPosition>
                           </ui:Click.CursorPosition>
                           <ui:Click.Target>
-                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4cfc006c-f7a6-437b-8010-46d7b70cad36" InformativeScreenshot="0c6c1d1a9623c0b63802255b653e2abb" Selector="&lt;java cls='ToolBar' idx='47' role='tool bar' /&gt;&lt;java name='Clear Record' role='push button' /&gt;">
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4cfc006c-f7a6-437b-8010-46d7b70cad36" InformativeScreenshot="0c6c1d1a9623c0b63802255b653e2abb" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java cls='ToolBar' idx='47' role='tool bar' /&gt;&lt;java name='Clear Record' role='push button' /&gt;">
                               <ui:Target.TimeoutMS>
                                 <InArgument x:TypeArguments="x:Int32" />
                               </ui:Target.TimeoutMS>
@@ -404,7 +431,7 @@
                     </uix:NTypeInto>
                     <ui:UiElementExists DisplayName="Element Exists 'internal frame'" Exists="[LC_NOT_FOUND]" sap:VirtualizedContainerService.HintSize="452,139" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
                       <ui:UiElementExists.Target>
-                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6da01512-3767-48b2-b751-63d6c577f7e8" InformativeScreenshot="e03d192aaa99da104f7ed0adb9fcc358" Selector="&lt;java name='Invoice Workbench (GFL Payable Invoice) - SCB INVOICE PREPARATION RPA' role='internal frame' /&gt;&lt;java name='LC/TT No.' role='internal frame' /&gt;" TimeoutMS="2000">
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6da01512-3767-48b2-b751-63d6c577f7e8" InformativeScreenshot="e03d192aaa99da104f7ed0adb9fcc358" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='LC/TT No.' role='internal frame' /&gt;" TimeoutMS="3000">
                           <ui:Target.WaitForReady>
                             <InArgument x:TypeArguments="ui:WaitForReady" />
                           </ui:Target.WaitForReady>
@@ -419,44 +446,25 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                       <If.Then>
-                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_27">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'push button'" sap:VirtualizedContainerService.HintSize="450,139.33333333333334" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT">
-                            <ui:Click.CursorPosition>
-                              <ui:CursorPosition Position="Center">
-                                <ui:CursorPosition.OffsetX>
-                                  <InArgument x:TypeArguments="x:Int32" />
-                                </ui:CursorPosition.OffsetX>
-                                <ui:CursorPosition.OffsetY>
-                                  <InArgument x:TypeArguments="x:Int32" />
-                                </ui:CursorPosition.OffsetY>
-                              </ui:CursorPosition>
-                            </ui:Click.CursorPosition>
-                            <ui:Click.Target>
-                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b9a31c34-fa2b-4433-ac5a-838ab763a725" InformativeScreenshot="0ddff71c56a9e740e77ae488ce335e73" Selector="&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='LC/TT No.' role='internal frame' /&gt;&lt;java cls='ToolBar' role='tool bar' /&gt;&lt;java role='push button' /&gt;">
-                                <ui:Target.TimeoutMS>
-                                  <InArgument x:TypeArguments="x:Int32" />
-                                </ui:Target.TimeoutMS>
-                                <ui:Target.WaitForReady>
-                                  <InArgument x:TypeArguments="ui:WaitForReady" />
-                                </ui:Target.WaitForReady>
-                              </ui:Target>
-                            </ui:Click.Target>
+                        <Sequence DisplayName="LC not in Oracle list = LC not found in BBLC" sap2010:WorkflowViewState.IdRef="Sequence_LcNotFound">
+                          <ui:LogMessage DisplayName="Log LC not found" Level="Warn" Message="[&quot;LC not found in BBLC (not in Oracle LC/TT list): &quot; + LC_NO]" sap2010:WorkflowViewState.IdRef="LogMessage_LcNotFound" />
+                          <ui:Click ContinueOnError="True" AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Cancel LC/TT list" sap2010:WorkflowViewState.IdRef="Click_LcListCancel" KeyModifiers="None" MouseButton="BTN_LEFT">
+                            <ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition>
+                            <ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='LC/TT No.' role='internal frame' /&gt;&lt;java name='Cancel' role='push button' /&gt;" TimeoutMS="5000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target>
                           </ui:Click>
-                          <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,52" sap2010:WorkflowViewState.IdRef="Sequence_29">
-                            <sap:WorkflowViewStateService.ViewState>
-                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                              </scg:Dictionary>
-                            </sap:WorkflowViewStateService.ViewState>
-                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,171.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Payable Invoices Not Found2&quot;]" />
-                          </Sequence>
+                          <ui:Click ContinueOnError="True" AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Cancel flexfield window" sap2010:WorkflowViewState.IdRef="Click_LcFlexCancel" KeyModifiers="None" MouseButton="BTN_LEFT">
+                            <ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition>
+                            <ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Invoice Workbench*' role='internal frame' /&gt;&lt;java name='Invoice' role='internal frame' /&gt;&lt;java name='Cancel' role='push button' /&gt;" TimeoutMS="5000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target>
+                          </ui:Click>
+                          <ui:Click ContinueOnError="True" AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Clear Record (drop the half-entered invoice)" sap2010:WorkflowViewState.IdRef="Click_LcClearRecord" KeyModifiers="None" MouseButton="BTN_LEFT">
+                            <ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition>
+                            <ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java cls='ToolBar' role='tool bar' /&gt;&lt;java name='Clear Record' role='push button' /&gt;" TimeoutMS="5000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target>
+                          </ui:Click>
+                          <Assign sap2010:WorkflowViewState.IdRef="Assign_LcNotFound">
+                            <Assign.To><OutArgument x:TypeArguments="x:String">[Result]</OutArgument></Assign.To>
+                            <Assign.Value><InArgument x:TypeArguments="x:String">["LC not found in BBLC"]</InArgument></Assign.Value>
+                          </Assign>
+                          <ui:Return sap2010:WorkflowViewState.IdRef="Return_LcNotFound" />
                         </Sequence>
                       </If.Then>
                       <If.Else>

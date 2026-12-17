@@ -970,5 +970,6 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:InterruptibleWhile>
+    <ui:InvokeCode Language="VBNet" ContinueOnError="True" Code="&#x27; Restore display scale: Oracle Forms only fit the screen at 100% Windows scaling (see Common\Set_Display_Scale.ps1)&#xA;Dim ps As String = System.IO.Path.GetFullPath(&quot;Common\Set_Display_Scale.ps1&quot;)&#xA;If System.IO.File.Exists(ps) Then&#xA;  Dim p As New System.Diagnostics.Process()&#xA;  p.StartInfo.FileName = &quot;powershell.exe&quot;&#xA;  p.StartInfo.Arguments = &quot;-NoProfile -ExecutionPolicy Bypass -File &quot;&quot;&quot; &amp; ps &amp; &quot;&quot;&quot; -Mode Restore&quot;&#xA;  p.StartInfo.UseShellExecute = False&#xA;  p.StartInfo.RedirectStandardOutput = True&#xA;  p.StartInfo.CreateNoWindow = True&#xA;  p.Start()&#xA;  Dim o As String = p.StandardOutput.ReadToEnd()&#xA;  p.WaitForExit(60000)&#xA;  Console.WriteLine(&quot;Display scale (Restore): &quot; &amp; o.Trim)&#xA;Else&#xA;  Console.WriteLine(&quot;Display scale: script not found &quot; &amp; ps)&#xA;End If" DisplayName="Restore display scale" sap2010:WorkflowViewState.IdRef="InvokeCode_ScaleRestore"><ui:InvokeCode.Arguments /></ui:InvokeCode>
   </Sequence>
 </Activity>

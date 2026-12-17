@@ -7,6 +7,7 @@
     <x:Property Name="Invoice_Match" Type="OutArgument(x:Boolean)" />
     <x:Property Name="Match_Invoice" Type="InArgument(x:String)" />
     <x:Property Name="payment_voucher" Type="OutArgument(x:String)" />
+    <x:Property Name="Invoice_Note" Type="OutArgument(x:String)" />
   </x:Members>
   <this:Enter_Adjust_Invoice.account>
     <InArgument x:TypeArguments="x:String">
@@ -120,6 +121,7 @@
   <Sequence DisplayName="Enter_Adjust_Invoice" sap:VirtualizedContainerService.HintSize="982.8000000000001,3472" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Default="15232" Name="Check_Amount" />
+      <Variable x:TypeArguments="x:Boolean" Name="Invalid_Invoice" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -165,7 +167,7 @@
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-    </ui:TypeInto>
+    </ui:TypeInto><Assign DisplayName="Invoice_Note = empty" sap2010:WorkflowViewState.IdRef="Assign_NoteEmpty"><Assign.To><OutArgument x:TypeArguments="x:String">[Invoice_Note]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[""]</InArgument></Assign.Value></Assign><ui:UiElementExists DisplayName="Oracle error popup after invoice number? (APP-SQLAP-97126 = not approved / already paid)" Exists="[Invalid_Invoice]" sap2010:WorkflowViewState.IdRef="UiElementExists_InvErr"><ui:UiElementExists.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="593d390c-ca29-45d7-acf8-37d354865030" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Error APP-SQLAP-*' role='internal frame' /&gt;" TimeoutMS="3000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:UiElementExists.Target></ui:UiElementExists><If Condition="[Invalid_Invoice]" DisplayName="If invoice not accepted by Oracle" sap2010:WorkflowViewState.IdRef="If_InvErr"><If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_InvErr"><Assign DisplayName="Invoice_Note" sap2010:WorkflowViewState.IdRef="Assign_NoteInv"><Assign.To><OutArgument x:TypeArguments="x:String">[Invoice_Note]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">["Invoice not valid in Oracle (not approved or already paid): " + Invoice_Number]</InArgument></Assign.Value></Assign><ui:LogMessage DisplayName="Log invalid invoice" Level="Warn" Message="[Invoice_Note]" sap2010:WorkflowViewState.IdRef="LogMessage_InvErr" /><ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click OK on 'Error APP-SQLAP' popup" KeyModifiers="None" MouseButton="BTN_LEFT" sap2010:WorkflowViewState.IdRef="Click_ErrOk1"><ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition><ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="61713d3f-5a72-435c-8091-070de11ce02a" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Error APP-SQLAP-*' role='internal frame' /&gt;&lt;java name='OK*' role='push button' /&gt;" TimeoutMS="5000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target></ui:Click></Sequence></If.Then></If>
     <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text 'text  PaymentAmount'" sap:VirtualizedContainerService.HintSize="553.6,139.2" sap2010:WorkflowViewState.IdRef="GetValue_1">
       <ui:GetValue.Target>
         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8b6f6aea-cc4c-4643-90c4-18a8def032f5" InformativeScreenshot="2fea0a7272247841db431196762fb72b" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Payment&amp;#xA;Amount' role='text' idx='1' /&gt;" WaitForReady="COMPLETE">
@@ -810,62 +812,7 @@
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into 'text InvoiceNumberList'" EmptyField="True" sap:VirtualizedContainerService.HintSize="416,188" sap2010:WorkflowViewState.IdRef="TypeInto_2" SimulateType="False" Text="[Nothing]">
-                    <ui:TypeInto.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a2874a68-0528-4e6f-9043-2d08ae6c7959" InformativeScreenshot="dc186a3f1a8569c06e0b4f688db229f4" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments) - *, Standard Chartered Bank-BP' role='internal frame' /&gt;&lt;java name='Invoice&amp;#xA;NumberList of Values' role='text' /&gt;">
-                        <ui:Target.TimeoutMS>
-                          <InArgument x:TypeArguments="x:Int32" />
-                        </ui:Target.TimeoutMS>
-                        <ui:Target.WaitForReady>
-                          <InArgument x:TypeArguments="ui:WaitForReady" />
-                        </ui:Target.WaitForReady>
-                      </ui:Target>
-                    </ui:TypeInto.Target>
-                  </ui:TypeInto>
-                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Cleare Unmatched Invoice pop x button'" sap:VirtualizedContainerService.HintSize="416,139.2" sap2010:WorkflowViewState.IdRef="Click_13" KeyModifiers="None" MouseButton="BTN_LEFT">
-                    <ui:Click.CursorPosition>
-                      <ui:CursorPosition Position="Center">
-                        <ui:CursorPosition.OffsetX>
-                          <InArgument x:TypeArguments="x:Int32" />
-                        </ui:CursorPosition.OffsetX>
-                        <ui:CursorPosition.OffsetY>
-                          <InArgument x:TypeArguments="x:Int32" />
-                        </ui:CursorPosition.OffsetY>
-                      </ui:CursorPosition>
-                    </ui:Click.CursorPosition>
-                    <ui:Click.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="501e5a33-445e-4212-879e-ebd9c0a089a7" InformativeScreenshot="10ac2ad3b73d2fb9b56bc20d48f40a1e" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments) - *' role='internal frame' /&gt;&lt;java cls='ToolBar' role='tool bar' /&gt;&lt;java idx='3' role='push button' /&gt;">
-                        <ui:Target.TimeoutMS>
-                          <InArgument x:TypeArguments="x:Int32" />
-                        </ui:Target.TimeoutMS>
-                        <ui:Target.WaitForReady>
-                          <InArgument x:TypeArguments="ui:WaitForReady" />
-                        </ui:Target.WaitForReady>
-                      </ui:Target>
-                    </ui:Click.Target>
-                  </ui:Click>
-                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="False" DisplayName="Click 'Save/ Discard Button in invoice match(Payment)'" sap:VirtualizedContainerService.HintSize="416,130.4" sap2010:WorkflowViewState.IdRef="Click_14" KeyModifiers="None" MouseButton="BTN_LEFT">
-                    <ui:Click.CursorPosition>
-                      <ui:CursorPosition Position="Center">
-                        <ui:CursorPosition.OffsetX>
-                          <InArgument x:TypeArguments="x:Int32" />
-                        </ui:CursorPosition.OffsetX>
-                        <ui:CursorPosition.OffsetY>
-                          <InArgument x:TypeArguments="x:Int32" />
-                        </ui:CursorPosition.OffsetY>
-                      </ui:CursorPosition>
-                    </ui:Click.CursorPosition>
-                    <ui:Click.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9de96748-5094-4aad-a94c-c0b0b273177d" InformativeScreenshot="341201cd95e6bedd02d2f2643b5085cb" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments) - *' role='internal frame' /&gt;&lt;java name='Decision Please commit or clear your changes before continuing.' role='internal frame' /&gt;&lt;java name='Discard ALT D' role='push button' /&gt;">
-                        <ui:Target.TimeoutMS>
-                          <InArgument x:TypeArguments="x:Int32" />
-                        </ui:Target.TimeoutMS>
-                        <ui:Target.WaitForReady>
-                          <InArgument x:TypeArguments="ui:WaitForReady" />
-                        </ui:Target.WaitForReady>
-                      </ui:Target>
-                    </ui:Click.Target>
-                  </ui:Click>
+                  <Sequence DisplayName="Invoice not accepted: close error, clear invoice number, close window" sap2010:WorkflowViewState.IdRef="Sequence_CleanupA"><ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click OK on 'Error APP-SQLAP' popup (if shown)" KeyModifiers="None" MouseButton="BTN_LEFT" sap2010:WorkflowViewState.IdRef="Click_ErrOk2A"><ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition><ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a886e303-9203-47ae-a852-f4403da92920" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Error APP-SQLAP-*' role='internal frame' /&gt;&lt;java name='OK*' role='push button' /&gt;" TimeoutMS="2000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target></ui:Click><ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" ClickBeforeTyping="True" ContinueOnError="True" DisplayName="Clear invoice number field" EmptyField="True" SimulateType="False" Text="[&quot;&quot;]" sap2010:WorkflowViewState.IdRef="TypeInto_ClearInvA"><ui:TypeInto.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="19fe5a76-973a-4f53-8478-97f6153b5ec2" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Invoice&amp;#xA;NumberList of Values' role='text' /&gt;" TimeoutMS="5000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:TypeInto.Target></ui:TypeInto><ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Close Select Invoices window (x)" KeyModifiers="None" MouseButton="BTN_LEFT" sap2010:WorkflowViewState.IdRef="Click_CloseSelA"><ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition><ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="df2e9654-553b-4d61-89d6-ba7b6485f62e" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java cls='ToolBar' role='tool bar' /&gt;&lt;java idx='3' role='push button' /&gt;" TimeoutMS="5000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target></ui:Click><ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Discard if Oracle still asks to commit or clear" KeyModifiers="None" MouseButton="BTN_LEFT" sap2010:WorkflowViewState.IdRef="Click_DiscardA"><ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition><ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a4f6e26e-1e94-490c-9716-b7366a447f26" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Decision*' role='internal frame' /&gt;&lt;java name='Discard*' role='push button' /&gt;" TimeoutMS="3000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target></ui:Click></Sequence>
                 </Sequence>
               </If.Else>
             </If>
@@ -884,74 +831,7 @@
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" ClickBeforeTyping="True" ContinueOnError="True" DisplayName="Type Into 'text InvoiceNumberList'" EmptyField="True" sap:VirtualizedContainerService.HintSize="518.4,56.8" sap2010:WorkflowViewState.IdRef="TypeInto_5" SimulateType="False" Text="[Nothing]">
-                <ui:TypeInto.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a2874a68-0528-4e6f-9043-2d08ae6c7959" InformativeScreenshot="dc186a3f1a8569c06e0b4f688db229f4" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments) - *, Standard Chartered Bank-BP' role='internal frame' /&gt;&lt;java name='Invoice&amp;#xA;NumberList of Values' role='text' /&gt;">
-                    <ui:Target.TimeoutMS>
-                      <InArgument x:TypeArguments="x:Int32" />
-                    </ui:Target.TimeoutMS>
-                    <ui:Target.WaitForReady>
-                      <InArgument x:TypeArguments="ui:WaitForReady" />
-                    </ui:Target.WaitForReady>
-                  </ui:Target>
-                </ui:TypeInto.Target>
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-              </ui:TypeInto>
-              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click 'Cleare Unmatched Invoice pop x button'" sap:VirtualizedContainerService.HintSize="518.4,56.8" sap2010:WorkflowViewState.IdRef="Click_19" KeyModifiers="None" MouseButton="BTN_LEFT">
-                <ui:Click.CursorPosition>
-                  <ui:CursorPosition Position="Center">
-                    <ui:CursorPosition.OffsetX>
-                      <InArgument x:TypeArguments="x:Int32" />
-                    </ui:CursorPosition.OffsetX>
-                    <ui:CursorPosition.OffsetY>
-                      <InArgument x:TypeArguments="x:Int32" />
-                    </ui:CursorPosition.OffsetY>
-                  </ui:CursorPosition>
-                </ui:Click.CursorPosition>
-                <ui:Click.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="501e5a33-445e-4212-879e-ebd9c0a089a7" InformativeScreenshot="10ac2ad3b73d2fb9b56bc20d48f40a1e" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments) - *' role='internal frame' /&gt;&lt;java cls='ToolBar' role='tool bar' /&gt;&lt;java idx='3' role='push button' /&gt;">
-                    <ui:Target.TimeoutMS>
-                      <InArgument x:TypeArguments="x:Int32" />
-                    </ui:Target.TimeoutMS>
-                    <ui:Target.WaitForReady>
-                      <InArgument x:TypeArguments="ui:WaitForReady" />
-                    </ui:Target.WaitForReady>
-                  </ui:Target>
-                </ui:Click.Target>
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-              </ui:Click>
-              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Save/ Discard Button in invoice match(Payment)'" sap:VirtualizedContainerService.HintSize="518.4,130.4" sap2010:WorkflowViewState.IdRef="Click_20" KeyModifiers="None" MouseButton="BTN_LEFT">
-                <ui:Click.CursorPosition>
-                  <ui:CursorPosition Position="Center">
-                    <ui:CursorPosition.OffsetX>
-                      <InArgument x:TypeArguments="x:Int32" />
-                    </ui:CursorPosition.OffsetX>
-                    <ui:CursorPosition.OffsetY>
-                      <InArgument x:TypeArguments="x:Int32" />
-                    </ui:CursorPosition.OffsetY>
-                  </ui:CursorPosition>
-                </ui:Click.CursorPosition>
-                <ui:Click.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9de96748-5094-4aad-a94c-c0b0b273177d" InformativeScreenshot="341201cd95e6bedd02d2f2643b5085cb" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments) - *' role='internal frame' /&gt;&lt;java name='Decision Please commit or clear your changes before continuing.' role='internal frame' /&gt;&lt;java name='Discard ALT D' role='push button' /&gt;">
-                    <ui:Target.TimeoutMS>
-                      <InArgument x:TypeArguments="x:Int32" />
-                    </ui:Target.TimeoutMS>
-                    <ui:Target.WaitForReady>
-                      <InArgument x:TypeArguments="ui:WaitForReady" />
-                    </ui:Target.WaitForReady>
-                  </ui:Target>
-                </ui:Click.Target>
-              </ui:Click>
+              <Sequence DisplayName="Invoice not accepted: close error, clear invoice number, close window" sap2010:WorkflowViewState.IdRef="Sequence_CleanupB"><ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click OK on 'Error APP-SQLAP' popup (if shown)" KeyModifiers="None" MouseButton="BTN_LEFT" sap2010:WorkflowViewState.IdRef="Click_ErrOk2B"><ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition><ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0cce54ef-898c-431b-b42a-2e0eac393b8c" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Error APP-SQLAP-*' role='internal frame' /&gt;&lt;java name='OK*' role='push button' /&gt;" TimeoutMS="2000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target></ui:Click><ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" ClickBeforeTyping="True" ContinueOnError="True" DisplayName="Clear invoice number field" EmptyField="True" SimulateType="False" Text="[&quot;&quot;]" sap2010:WorkflowViewState.IdRef="TypeInto_ClearInvB"><ui:TypeInto.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="965ee9de-d729-43f0-bc94-33ac9d426dc9" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Invoice&amp;#xA;NumberList of Values' role='text' /&gt;" TimeoutMS="5000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:TypeInto.Target></ui:TypeInto><ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Close Select Invoices window (x)" KeyModifiers="None" MouseButton="BTN_LEFT" sap2010:WorkflowViewState.IdRef="Click_CloseSelB"><ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition><ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f04be670-b0f8-4946-940b-47a085de4949" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java cls='ToolBar' role='tool bar' /&gt;&lt;java idx='3' role='push button' /&gt;" TimeoutMS="5000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target></ui:Click><ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Discard if Oracle still asks to commit or clear" KeyModifiers="None" MouseButton="BTN_LEFT" sap2010:WorkflowViewState.IdRef="Click_DiscardB"><ui:Click.CursorPosition><ui:CursorPosition Position="Center"><ui:CursorPosition.OffsetX><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetX><ui:CursorPosition.OffsetY><InArgument x:TypeArguments="x:Int32" /></ui:CursorPosition.OffsetY></ui:CursorPosition></ui:Click.CursorPosition><ui:Click.Target><ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ecaccef9-5390-445d-abec-551e9dc1206d" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='Oracle Applications*' /&gt;&lt;java name='Select Invoices (Payments)*' role='internal frame' /&gt;&lt;java name='Decision*' role='internal frame' /&gt;&lt;java name='Discard*' role='push button' /&gt;" TimeoutMS="3000"><ui:Target.WaitForReady><InArgument x:TypeArguments="ui:WaitForReady" /></ui:Target.WaitForReady></ui:Target></ui:Click.Target></ui:Click></Sequence>
             </Sequence>
           </ActivityAction>
         </Catch>
